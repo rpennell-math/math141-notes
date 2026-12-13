@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5: Proportional Reasoning · MATH 141 Lecture Notes</title>
+<meta name="description" content="MATH 141 lecture notes, Chapter 5 (Proportional Reasoning), as an accessible web page: definitions, theorems with proofs, strategies and examples.">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], macros: { N:'\\mathbb{N}', W:'\\mathbb{W}', Z:'\\mathbb{Z}', Q:'\\mathbb{Q}', R:'\\mathbb{R}', card:['n(#1)',1], GCF:'\\operatorname{GCF}', LCM:'\\operatorname{LCM}', dollar:'\\$' } },
+  output: { linebreaks: { inline: true } }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+<style>
+  :root { --ink:#1d2433; --muted:#545d6e; --line:#e3e6ec; --bg:#fafbfc; --accent:#006648; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  .skip { position:absolute; left:-999px; top:0; background:#fff; color:var(--accent); padding:.5rem 1rem; z-index:10; font-family:system-ui,sans-serif; }
+  .skip:focus { left:1rem; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  header { background:#006648; color:#fff; padding:2.4rem 1.25rem 2rem; }
+  .wrap { max-width:800px; margin:0 auto; }
+  header .course { font-family:system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; font-size:.85rem; margin:0; }
+  header a { color:#fff; }
+  header h1 { font-size:2.1rem; margin:.3rem 0 .4rem; font-weight:normal; }
+  header p { margin:.2rem 0; }
+  .btns { margin-top:1.2rem; display:flex; gap:.75rem; flex-wrap:wrap; }
+  .btn { font-family:system-ui,sans-serif; display:inline-block; padding:.6rem 1.05rem; border-radius:6px; text-decoration:none; font-weight:600; font-size:.95rem; }
+  .btn.primary { background:#fff; color:#006648; }
+  .btn.ghost { border:1px solid #fff; color:#fff; }
+  main { padding:1.6rem 1.25rem 3rem; font-size:1.07rem; }
+  nav.toc, .key { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.9rem 1.25rem; margin-bottom:1.2rem; font-size:.97rem; }
+  nav.toc h2, .key h2 { font-family:system-ui,sans-serif; font-size:.85rem; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin:0 0 .4rem; font-weight:600; border:0; padding:0; }
+  nav.toc ol { margin:0; padding-left:0; list-style:none; }
+  nav.toc ol ol { padding-left:1.4rem; }
+  .nw { white-space:nowrap; }
+  nav.toc ol ol { columns:2; column-gap:2rem; font-size:.93rem; }
+  @media (max-width:600px) { nav.toc ol ol { columns:1; } }
+  .key ul { margin:0; padding-left:1.2rem; }
+  .key .sw { display:inline-block; width:.9rem; height:.9rem; border-radius:2px; vertical-align:-.1rem; margin-right:.3rem; border:1px solid; }
+  h2 { font-weight:normal; font-size:1.6rem; margin:2.4rem 0 .4rem; border-bottom:2px solid var(--accent); padding-bottom:.25rem; }
+  h3 { font-weight:normal; font-size:1.22rem; margin:1.8rem 0 .5rem; }
+  .num { font-family:system-ui,sans-serif; color:var(--accent); font-size:.85em; margin-right:.35rem; }
+  a.up { font-family:system-ui,sans-serif; font-size:.8rem; text-decoration:none; color:var(--muted); margin-left:.3rem; }
+  .box { background:var(--card); border:1px solid var(--line); border-left:5px solid; border-radius:6px; padding:.75rem 1.1rem .4rem; margin:1rem 0; scroll-margin-top:1rem; }
+  .box h4 { font-family:system-ui,sans-serif; font-size:.98rem; margin:0 0 .35rem; }
+  .box p { margin:.35rem 0 .55rem; }
+  .def   { border-left-color:#2b4c9b; background:#f6f8fd; } .def h4 { color:#2b4c9b; }
+  .thm   { border-left-color:#8a2323; background:#fdf7f7; } .thm h4 { color:#8a2323; }
+  .ax    { border-left-color:#8a4b00; background:#fdf8f1; } .ax h4 { color:#8a4b00; }
+  .alg   { border-left-color:#1f6b33; background:#f5faf6; } .alg h4 { color:#1f6b33; }
+  .model { border-left-color:#6b7280; background:#f6f7f8; } .model h4 { color:#4b5563; }
+  .ex, .rem { border-left-color:#c3c8d1; } .ex h4, .rem h4 { color:var(--muted); }
+  .proof { margin:-.3rem 0 1.2rem 1.1rem; }
+  .proof p { margin:.3rem 0; }
+  .qed { margin-left:.4rem; }
+  .supp { color:#8a4b00; }
+  .gd { font-family:system-ui,sans-serif; font-size:.75rem; color:#0b5e5e; border:1px solid #0b5e5e; border-radius:4px; padding:0 .3rem; font-weight:600; }
+  ol.alpha { list-style:lower-alpha; } ol.alpha li::marker { content:"(" counter(list-item, lower-alpha) ") "; }
+  .sc { font-variant:small-caps; }
+  figure { margin:1.2rem 0; text-align:center; }
+  figure img { width:100%; height:auto; }
+  figcaption { font-size:.95rem; color:var(--muted); margin-top:.4rem; text-align:left; }
+  .tablewrap mjx-container, .tablewrap mjx-container * { white-space:nowrap !important; }
+  .tablewrap { overflow-x:auto; }
+  table { border-collapse:collapse; margin:.6rem 0 .8rem; }
+  th, td { border-bottom:1px solid var(--line); padding:.35rem .9rem; text-align:left; white-space:nowrap; }
+  thead th { border-bottom:2px solid var(--ink); font-weight:600; font-family:system-ui,sans-serif; font-size:.95rem; }
+  a { color:var(--accent); }
+  :focus-visible { outline:3px solid #f2b705; outline-offset:2px; }
+  mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin-top:2.5rem; font-family:system-ui,sans-serif; font-size:.95rem; }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; padding:0 1rem 2.5rem; font-family:system-ui,sans-serif; }
+  @media print { header { background:none; color:var(--ink); } header a, .btns, .skip, a.up { display:none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the notes</a>
+<header>
+  <div class="wrap">
+    <p class="course"><a href="./">&larr; MATH 141 Lecture Notes</a></p>
+    <p class="course">Chapter 5</p>
+    <h1>Proportional Reasoning</h1>
+    <p>Ryan Pennell · Ivy Tech Community College, Bloomington</p>
+    <div class="btns">
+      <a class="btn primary" href="MATH141-Lecture-Notes.pdf#page=58">This chapter in the PDF</a>
+      <a class="btn ghost" href="./">All chapters</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="toc" id="contents" aria-labelledby="toc-h">
+<h2 id="toc-h">Contents</h2>
+<ol><li><a href="#s5-1">5.1 Ratio and Proportion</a><ol><li><a href="#s5-1-1">5.1.1 Ratios</a></li><li><a href="#s5-1-2">5.1.2 Proportions</a></li></ol></li><li><a href="#s5-2">5.2 Percents</a><ol><li><a href="#s5-2-1">5.2.1 Percent</a></li><li><a href="#s5-2-2">5.2.2 Calculations with Percents</a></li><li><a href="#s5-2-3">5.2.3 Mental Calculations with Percents</a></li><li><a href="#s5-2-4">5.2.4 Estimation with Percents</a></li></ol></li></ol>
+</nav>
+
+<div class="key">
+<h2>How to read this page</h2>
+<ul>
+<li>Every numbered item is labeled by type (Definition, Theorem, Strategy, and so on). The colored edge repeats the label: <span class="sw" style="background:#f6f8fd;border-color:#2b4c9b"></span>definitions, <span class="sw" style="background:#fdf7f7;border-color:#8a2323"></span>theorems, <span class="sw" style="background:#f5faf6;border-color:#1f6b33"></span>algorithms and strategies, <span class="sw" style="background:#f6f7f8;border-color:#6b7280"></span>remarks on models and pedagogy.</li>
+<li><span class="supp">&#9733;</span> marks a supplementary item that is not in the textbook. <span class="gd">GD&nbsp;n</span> marks an item added for standard n of the MATH 141 Guiding Document.</li>
+<li>Math is written so screen readers can read it aloud. Right-click (or long-press) any formula for zoom and speech options.</li>
+</ul>
+</div>
+
+<h2 id="s5-1"><span class="num">5.1</span> Ratio and Proportion</h2>
+
+<h3 id="s5-1-1"><span class="num">5.1.1</span> Ratios <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n5-1-1" aria-labelledby="hn5-1-1"><h4 id="hn5-1-1">Definition 5.1.1 (Ratio).</h4>
+<p>For positive numbers $a$ and <span class="nw">$b$,</span> the <em>ratio</em> of $a$ to <span class="nw">$b$,</span> written <span class="nw">$a:b$,</span> is the quotient <span class="nw">$\frac ab$.</span> A ratio can compare part to part, part to whole, or two different kinds of quantity. A ratio of quantities with different units is a <em>rate</em> (miles per hour, price per pound).</p>
+</section>
+
+<section class="box def" id="n5-1-2" aria-labelledby="hn5-1-2"><h4 id="hn5-1-2">Definition 5.1.2 (Equal ratios).</h4>
+<p>The ratios $a:b$ and $c:d$ are <em>equal</em> if <span class="nw">$\frac ab=\frac cd$.</span> Equal ratios can be produced with Theorem <a href="MATH141-Lecture-Notes.pdf#page=18" title="Opens the PDF notes">2.2.10</a>, for example in a ratio table.</p>
+</section>
+
+<h3 id="s5-1-2"><span class="num">5.1.2</span> Proportions <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n5-1-3" aria-labelledby="hn5-1-3"><h4 id="hn5-1-3">Definition 5.1.3 (Proportion).</h4>
+<p>A <em>proportion</em> is an equation stating that two ratios are equal: <span class="nw">$\dfrac ab=\dfrac cd$.</span></p>
+</section>
+
+<section class="box thm" id="n5-1-4" aria-labelledby="hn5-1-4"><h4 id="hn5-1-4">Theorem 5.1.4 (Cross-product property).</h4>
+<p>For <span class="nw">$b,d\neq0$:</span> &emsp; <span class="nw">$\dfrac ab=\dfrac cd\iff ad=bc$.</span> Hence, if $b,c\ne0$ and <span class="nw">$\frac ab=\frac xd$,</span> then <span class="nw">$x=\frac{ad}{b}$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Multiply both sides by $bd$ (or by <span class="nw">$(bd)^{-1}$)</span> and use Theorem <a href="MATH141-Lecture-Notes.pdf#page=64" title="Opens the PDF notes">6.2.4</a>(b). For the last statement, solve $ad=bx$ for <span class="nw">$x$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box def" id="n5-1-5" aria-labelledby="hn5-1-5"><h4 id="hn5-1-5">Definition 5.1.5 (Proportional quantities). <span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span></h4>
+<p>Quantities $y$ and $x$ are <em>proportional</em> (vary directly) if $y/x=k$ for a constant <span class="nw">$k$,</span> the <em>constant of proportionality</em>. Then <span class="nw">$y=kx$,</span> which is a linear function with $b=0$ whose graph passes through the origin (Section 6.3).</p>
+</section>
+
+<section class="box thm" id="n5-1-6" aria-labelledby="hn5-1-6"><h4 id="hn5-1-6">Theorem 5.1.6 (Tests for proportionality). <span class="gd" title="Added for MATH 141 Guiding Document standard 16">GD&nbsp;16</span></h4>
+<p>Suppose a relationship between $x$ and $y$ is given by pairs $(x_1,y_1),(x_2,y_2),\dots$ with every <span class="nw">$x_i\neq0$.</span> The following are equivalent:</p>
+<ol class="alpha"><li>the relationship is proportional;</li><li>all the ratios $y_i/x_i$ are equal (a ratio table has a constant ratio);</li><li>all the points $(x_i,y_i)$ lie on one line through the origin.</li></ol>
+</section>
+
+<div class="proof"><p><em>Proof.</em> (a)$\iff$(b) is the definition, with $k$ the common ratio. (b)$\Rightarrow$(c): the points lie on <span class="nw">$y=kx$.</span> (c)$\Rightarrow$(b): a non-vertical line through the origin has equation $y=kx$ (Theorem <a href="MATH141-Lecture-Notes.pdf#page=66" title="Opens the PDF notes">6.3.8</a> with <span class="nw">$b=0$),</span> so $y_i/x_i=k$ for every <span class="nw">$i$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box def" id="n5-1-7" aria-labelledby="hn5-1-7"><h4 id="hn5-1-7">Definition 5.1.7 (Non-proportional relationships). <span class="gd" title="Added for MATH 141 Guiding Document standard 16">GD&nbsp;16</span></h4>
+<p>A relationship is <em>non-proportional</em> if the ratios $y/x$ are not all equal. Common examples are linear relationships with a starting amount, $y=mx+b$ with $b\neq0$ (a taxi fare of $\dollar{}3$ plus $\dollar{}2$ per mile), and additive relationships, in which one quantity is always a fixed amount more than the other (the ages of two siblings).</p>
+</section>
+
+<section class="box ex" id="n5-1-8" aria-labelledby="hn5-1-8"><h4 id="hn5-1-8">Example 5.1.8 (Proportional or not?). <span class="gd" title="Added for MATH 141 Guiding Document standard 16">GD&nbsp;16</span></h4>
+<p>Pencils at $\dollar{}0.25$ each: the pairs <span class="nw">$(4,1.00)$,</span> <span class="nw">$(8,2.00)$,</span> $(12,3.00)$ all have ratio $\dollar{}0.25$ per pencil, so cost is proportional to the number of pencils. A taxi fare of $\dollar{}3$ plus $\dollar{}2$ per mile: the pairs <span class="nw">$(1,5)$,</span> <span class="nw">$(2,7)$,</span> $(3,9)$ have ratios <span class="nw">$5$,</span> <span class="nw">$3.5$,</span> and <span class="nw">$3$,</span> so the fare is linear but not proportional. Sisters aged $4$ and $7$ will later be $8$ and <span class="nw">$11$.</span> Their difference stays <span class="nw">$3$,</span> but <span class="nw">$\frac47\neq\frac8{11}$,</span> so setting up a proportion would give a wrong answer.</p>
+</section>
+
+<section class="box def" id="n5-1-9" aria-labelledby="hn5-1-9"><h4 id="hn5-1-9">Definition 5.1.9 (Scale factor). <span class="gd" title="Added for MATH 141 Guiding Document standard 16">GD&nbsp;16</span></h4>
+<p>If every length in a figure, or every quantity in a recipe or model, is multiplied by the same number <span class="nw">$k&gt;0$,</span> then $k$ is the <em>scale factor</em>. If $k&gt;1$ the result is an enlargement (scaling up), and if $0&lt;k&lt;1$ it is a reduction (scaling down). A map scale such as $1$&thinsp;in : $50$&thinsp;mi is a ratio of corresponding lengths.</p>
+</section>
+
+<section class="box ex" id="n5-1-10" aria-labelledby="hn5-1-10"><h4 id="hn5-1-10">Example 5.1.10 (Scale-factor applications). <span class="gd" title="Added for MATH 141 Guiding Document standard 16">GD&nbsp;16</span></h4>
+<p>A recipe for $4$ servings uses $6$ eggs. For $10$ servings the scale factor is <span class="nw">$\frac{10}4=2.5$,</span> so $15$ eggs. On a map with scale $1$&thinsp;in : $50$&thinsp;mi, two cities $3.4$&thinsp;in apart are $3.4\times50=170$&thinsp;mi apart. Scaling a $4\times6$-inch photo by $150\%$ (scale factor <span class="nw">$1.5$)</span> gives a $6\times9$-inch photo.</p>
+</section>
+
+<h2 id="s5-2"><span class="num">5.2</span> Percents</h2>
+
+<h3 id="s5-2-1"><span class="num">5.2.1</span> Percent <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n5-2-1" aria-labelledby="hn5-2-1"><h4 id="hn5-2-1">Definition 5.2.1 (Percent).</h4>
+<p><em>Percent</em> (Latin <em>per centum</em>, &ldquo;out of a hundred&rdquo;) means hundredths: $r\%=\dfrac{r}{100}$ for any real number <span class="nw">$r\ge0$.</span> Percents greater than $100$ and less than $1$ are allowed, for example $250\%=2.5$ and <span class="nw">$\tfrac12\%=0.005$.</span></p>
+</section>
+
+<section class="box alg" id="n5-2-2" aria-labelledby="hn5-2-2"><h4 id="hn5-2-2">Algorithm 5.2.2 (Converting among forms).</h4>
+<p>Percent to decimal: divide by $100$ (move the point two places left). Decimal to percent: multiply by <span class="nw">$100$.</span> Fraction to percent: divide to get a decimal, or find an equal fraction with denominator <span class="nw">$100$.</span></p>
+</section>
+
+<section class="box model" id="n5-2-3" aria-labelledby="hn5-2-3"><h4 id="hn5-2-3">Model & Pedagogy Remark 5.2.3.</h4>
+<p>A $10\times10$ grid (or the hundredths Decimal Square) shows a percent as a number of the $100$ small squares. Percents above $100$ need more than one grid. The <em>percent bar</em> (a bar labelled $0\%$ to $100\%$ on one side and $0$ to the whole on the other) is a double number line that turns percent problems into proportions.</p>
+</section>
+
+<h3 id="s5-2-2"><span class="num">5.2.2</span> Calculations with Percents <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box thm" id="n5-2-4" aria-labelledby="hn5-2-4"><h4 id="hn5-2-4">Theorem 5.2.4 (Three types of percent problems).</h4>
+<p>Let $W$ be the whole, $P$ the part, and $r\%$ the percent, related by <span class="nw">$P=\frac{r}{100}\cdot W$,</span> equivalently <span class="nw">$\frac{P}{W}=\frac{r}{100}$.</span> Then:</p>
+<ol class="alpha"><li><em>whole and percent given</em>: $P=\frac{r}{100}W$ (&ldquo;What is $r\%$ of $W$?&rdquo;);</li><li><em>part and whole given</em>: $r=100\cdot\frac{P}{W}$ (&ldquo;What percent of $W$ is $P$?&rdquo;);</li><li><em>part and percent given</em>: $W=\frac{100P}{r}$ for $r\neq0$ (&ldquo;$P$ is $r\%$ of what?&rdquo;).</li></ol>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Solve the proportion $\frac PW=\frac r{100}$ for each unknown in turn (Theorem <a href="#n5-1-4">5.1.4</a>). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box def" id="n5-2-5" aria-labelledby="hn5-2-5"><h4 id="hn5-2-5">Definition 5.2.5 (Percent change).</h4>
+<p>If a quantity changes from $A$ to $B$ (with <span class="nw">$A&gt;0$),</span> the <em>percent increase</em> (if <span class="nw">$B&gt;A$)</span> or <em>percent decrease</em> (if <span class="nw">$B&lt;A$)</span> is <span class="nw">$100\cdot\frac{|B-A|}{A}$.</span> The change is always measured relative to the <em>original</em> amount <span class="nw">$A$.</span></p>
+</section>
+
+<section class="box rem" id="n5-2-6" aria-labelledby="hn5-2-6"><h4 id="hn5-2-6">Remark 5.2.6.</h4>
+<p>A $p\%$ increase followed by a $p\%$ decrease does not return to the start: $(1+\frac p{100})(1-\frac p{100})=1-\frac{p^2}{10^4}&lt;1$.</p>
+</section>
+
+<section class="box def" id="n5-2-7" aria-labelledby="hn5-2-7"><h4 id="hn5-2-7">Definition 5.2.7 (Simple and compound interest).</h4>
+<p>For a principal $P$ at annual rate $r$ (as a decimal) for $t$ years: <em>simple interest</em> is <span class="nw">$I=Prt$.</span> With interest <em>compounded</em> $n$ times per year, the balance after $t$ years is <span class="nw">$A=P\big(1+\tfrac rn\big)^{nt}$,</span> a geometric sequence in the number of periods (Theorem <a href="MATH141-Lecture-Notes.pdf#page=62" title="Opens the PDF notes">6.1.10</a>).</p>
+</section>
+
+<h3 id="s5-2-3"><span class="num">5.2.3</span> Mental Calculations with Percents <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box alg" id="n5-2-8" aria-labelledby="hn5-2-8"><h4 id="hn5-2-8">Strategy 5.2.8.</h4>
+<p>Use benchmark percents and their fraction equivalents (<span class="nw">$50\%=\frac12$,</span> <span class="nw">$25\%=\frac14$,</span> <span class="nw">$10\%=\frac1{10}$,</span> <span class="nw">$33\frac13\%=\frac13$).</span> Build other percents from $10\%$ and <span class="nw">$1\%$,</span> for example <span class="nw">$15\%=10\%+5\%$.</span> Use substitution, as in $98\%$ of $40$ is <span class="nw">$40-0.8$.</span> Use commutativity: $r\%$ of $s$ equals $s\%$ of <span class="nw">$r$,</span> so $8\%$ of $50=50\%$ of <span class="nw">$8=4$.</span></p>
+</section>
+
+<section class="box ex" id="n5-2-9" aria-labelledby="hn5-2-9"><h4 id="hn5-2-9">Example 5.2.9 (Tips and sales tax). <span class="gd" title="Added for MATH 141 Guiding Document standard 9">GD&nbsp;9</span></h4>
+<p>A $20\%$ tip on <span class="nw">$\dollar{}56$:</span> $10\%$ is <span class="nw">$\dollar{}5.60$,</span> so $20\%$ is <span class="nw">$\dollar{}11.20$.</span> A $15\%$ tip on <span class="nw">$\dollar{}42$:</span> $10\%$ is $\dollar{}4.20$ and $5\%$ is half of that, <span class="nw">$\dollar{}2.10$,</span> for a total of <span class="nw">$\dollar{}6.30$.</span> A $7\%$ sales tax on <span class="nw">$\dollar{}30$:</span> $1\%$ is <span class="nw">$\dollar{}0.30$,</span> so $7\%$ is <span class="nw">$\dollar{}2.10$,</span> and the total cost is <span class="nw">$\dollar{}32.10$.</span> For a $6.5\%$ tax, take $6\%$ plus half of <span class="nw">$1\%$.</span></p>
+</section>
+
+<h3 id="s5-2-4"><span class="num">5.2.4</span> Estimation with Percents <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box rem" id="n5-2-10" aria-labelledby="hn5-2-10"><h4 id="hn5-2-10">Remark 5.2.10.</h4>
+<p>Replace the percent, the whole, or both by compatible numbers ($32\%$ of <span class="nw">$61\approx\frac13\cdot60=20$),</span> and state whether the estimate is high or low.</p>
+</section>
+
+<nav class="pager" aria-label="Chapters"><a href="chapter-4.html">&larr; Chapter 4</a><a href="#contents">Back to contents &uarr;</a><a href="chapter-6.html">Chapter 6 &rarr;</a></nav>
+</main>
+<footer>MATH 141 · Ryan Pennell · Ivy Tech Community College, Bloomington. Following Bassarear &amp; Moss, <em>Mathematics for Elementary School Teachers</em>, 7th ed.</footer>
+</body>
+</html>

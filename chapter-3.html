@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3: Understanding Addition and Subtraction · MATH 141 Lecture Notes</title>
+<meta name="description" content="MATH 141 lecture notes, Chapter 3 (Understanding Addition and Subtraction), as an accessible web page: definitions, theorems with proofs, strategies and examples.">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], macros: { N:'\\mathbb{N}', W:'\\mathbb{W}', Z:'\\mathbb{Z}', Q:'\\mathbb{Q}', R:'\\mathbb{R}', card:['n(#1)',1], GCF:'\\operatorname{GCF}', LCM:'\\operatorname{LCM}', dollar:'\\$' } },
+  output: { linebreaks: { inline: true } }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+<style>
+  :root { --ink:#1d2433; --muted:#545d6e; --line:#e3e6ec; --bg:#fafbfc; --accent:#006648; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  .skip { position:absolute; left:-999px; top:0; background:#fff; color:var(--accent); padding:.5rem 1rem; z-index:10; font-family:system-ui,sans-serif; }
+  .skip:focus { left:1rem; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  header { background:#006648; color:#fff; padding:2.4rem 1.25rem 2rem; }
+  .wrap { max-width:800px; margin:0 auto; }
+  header .course { font-family:system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; font-size:.85rem; margin:0; }
+  header a { color:#fff; }
+  header h1 { font-size:2.1rem; margin:.3rem 0 .4rem; font-weight:normal; }
+  header p { margin:.2rem 0; }
+  .btns { margin-top:1.2rem; display:flex; gap:.75rem; flex-wrap:wrap; }
+  .btn { font-family:system-ui,sans-serif; display:inline-block; padding:.6rem 1.05rem; border-radius:6px; text-decoration:none; font-weight:600; font-size:.95rem; }
+  .btn.primary { background:#fff; color:#006648; }
+  .btn.ghost { border:1px solid #fff; color:#fff; }
+  main { padding:1.6rem 1.25rem 3rem; font-size:1.07rem; }
+  nav.toc, .key { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.9rem 1.25rem; margin-bottom:1.2rem; font-size:.97rem; }
+  nav.toc h2, .key h2 { font-family:system-ui,sans-serif; font-size:.85rem; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin:0 0 .4rem; font-weight:600; border:0; padding:0; }
+  nav.toc ol { margin:0; padding-left:0; list-style:none; }
+  nav.toc ol ol { padding-left:1.4rem; }
+  .nw { white-space:nowrap; }
+  nav.toc ol ol { columns:2; column-gap:2rem; font-size:.93rem; }
+  @media (max-width:600px) { nav.toc ol ol { columns:1; } }
+  .key ul { margin:0; padding-left:1.2rem; }
+  .key .sw { display:inline-block; width:.9rem; height:.9rem; border-radius:2px; vertical-align:-.1rem; margin-right:.3rem; border:1px solid; }
+  h2 { font-weight:normal; font-size:1.6rem; margin:2.4rem 0 .4rem; border-bottom:2px solid var(--accent); padding-bottom:.25rem; }
+  h3 { font-weight:normal; font-size:1.22rem; margin:1.8rem 0 .5rem; }
+  .num { font-family:system-ui,sans-serif; color:var(--accent); font-size:.85em; margin-right:.35rem; }
+  a.up { font-family:system-ui,sans-serif; font-size:.8rem; text-decoration:none; color:var(--muted); margin-left:.3rem; }
+  .box { background:var(--card); border:1px solid var(--line); border-left:5px solid; border-radius:6px; padding:.75rem 1.1rem .4rem; margin:1rem 0; scroll-margin-top:1rem; }
+  .box h4 { font-family:system-ui,sans-serif; font-size:.98rem; margin:0 0 .35rem; }
+  .box p { margin:.35rem 0 .55rem; }
+  .def   { border-left-color:#2b4c9b; background:#f6f8fd; } .def h4 { color:#2b4c9b; }
+  .thm   { border-left-color:#8a2323; background:#fdf7f7; } .thm h4 { color:#8a2323; }
+  .ax    { border-left-color:#8a4b00; background:#fdf8f1; } .ax h4 { color:#8a4b00; }
+  .alg   { border-left-color:#1f6b33; background:#f5faf6; } .alg h4 { color:#1f6b33; }
+  .model { border-left-color:#6b7280; background:#f6f7f8; } .model h4 { color:#4b5563; }
+  .ex, .rem { border-left-color:#c3c8d1; } .ex h4, .rem h4 { color:var(--muted); }
+  .proof { margin:-.3rem 0 1.2rem 1.1rem; }
+  .proof p { margin:.3rem 0; }
+  .qed { margin-left:.4rem; }
+  .supp { color:#8a4b00; }
+  .gd { font-family:system-ui,sans-serif; font-size:.75rem; color:#0b5e5e; border:1px solid #0b5e5e; border-radius:4px; padding:0 .3rem; font-weight:600; }
+  ol.alpha { list-style:lower-alpha; } ol.alpha li::marker { content:"(" counter(list-item, lower-alpha) ") "; }
+  .sc { font-variant:small-caps; }
+  figure { margin:1.2rem 0; text-align:center; }
+  figure img { width:100%; height:auto; }
+  figcaption { font-size:.95rem; color:var(--muted); margin-top:.4rem; text-align:left; }
+  .tablewrap mjx-container, .tablewrap mjx-container * { white-space:nowrap !important; }
+  .tablewrap { overflow-x:auto; }
+  table { border-collapse:collapse; margin:.6rem 0 .8rem; }
+  th, td { border-bottom:1px solid var(--line); padding:.35rem .9rem; text-align:left; white-space:nowrap; }
+  thead th { border-bottom:2px solid var(--ink); font-weight:600; font-family:system-ui,sans-serif; font-size:.95rem; }
+  a { color:var(--accent); }
+  :focus-visible { outline:3px solid #f2b705; outline-offset:2px; }
+  mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin-top:2.5rem; font-family:system-ui,sans-serif; font-size:.95rem; }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; padding:0 1rem 2.5rem; font-family:system-ui,sans-serif; }
+  @media print { header { background:none; color:var(--ink); } header a, .btns, .skip, a.up { display:none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the notes</a>
+<header>
+  <div class="wrap">
+    <p class="course"><a href="./">&larr; MATH 141 Lecture Notes</a></p>
+    <p class="course">Chapter 3</p>
+    <h1>Understanding Addition and Subtraction</h1>
+    <p>Ryan Pennell · Ivy Tech Community College, Bloomington</p>
+    <div class="btns">
+      <a class="btn primary" href="MATH141-Lecture-Notes.pdf#page=30">This chapter in the PDF</a>
+      <a class="btn ghost" href="./">All chapters</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="toc" id="contents" aria-labelledby="toc-h">
+<h2 id="toc-h">Contents</h2>
+<ol><li><a href="#s3-1">3.1 Understanding Addition of Whole Numbers</a><ol><li><a href="#s3-1-1">3.1.1 Models for Addition Algorithms</a></li><li><a href="#s3-1-2">3.1.2 Number Properties</a></li><li><a href="#s3-1-3">3.1.3 Basic Addition Facts</a></li><li><a href="#s3-1-4">3.1.4 Inequality of Whole Numbers</a></li><li><a href="#s3-1-5">3.1.5 Mental Calculations</a></li><li><a href="#s3-1-6">3.1.6 Estimation of Sums</a></li></ol></li><li><a href="#s3-2">3.2 Understanding Subtraction of Whole Numbers</a><ol><li><a href="#s3-2-1">3.2.1 Models for Subtraction Algorithms</a></li><li><a href="#s3-2-2">3.2.2 Mental Calculations</a></li><li><a href="#s3-2-3">3.2.3 Estimation of Differences</a></li><li><a href="#s3-2-4">3.2.4 Applications</a></li></ol></li><li><a href="#s3-3">3.3 Understanding Addition and Subtraction of Fractions</a><ol><li><a href="#s3-3-1">3.3.1 Addition</a></li><li><a href="#s3-3-2">3.3.2 Subtraction</a></li><li><a href="#s3-3-3">3.3.3 Mixed Numbers</a></li></ol></li><li><a href="#s3-4">3.4 Understanding Addition and Subtraction of Decimals and Integers</a><ol><li><a href="#s3-4-1">3.4.1 Addition of Decimals</a></li><li><a href="#s3-4-2">3.4.2 Subtraction of Decimals</a></li><li><a href="#s3-4-3">3.4.3 Addition of Integers</a></li><li><a href="#s3-4-4">3.4.4 Subtraction of Integers</a></li><li><a href="#s3-4-5">3.4.5 Mental Calculations with Integers</a></li><li><a href="#s3-4-6">3.4.6 Estimation with Integers</a></li><li><a href="#s3-4-7">3.4.7 Applications</a></li></ol></li></ol>
+</nav>
+
+<div class="key">
+<h2>How to read this page</h2>
+<ul>
+<li>Every numbered item is labeled by type (Definition, Theorem, Strategy, and so on). The colored edge repeats the label: <span class="sw" style="background:#f6f8fd;border-color:#2b4c9b"></span>definitions, <span class="sw" style="background:#fdf7f7;border-color:#8a2323"></span>theorems, <span class="sw" style="background:#f5faf6;border-color:#1f6b33"></span>algorithms and strategies, <span class="sw" style="background:#f6f7f8;border-color:#6b7280"></span>remarks on models and pedagogy.</li>
+<li><span class="supp">&#9733;</span> marks a supplementary item that is not in the textbook. <span class="gd">GD&nbsp;n</span> marks an item added for standard n of the MATH 141 Guiding Document.</li>
+<li>Math is written so screen readers can read it aloud. Right-click (or long-press) any formula for zoom and speech options.</li>
+</ul>
+</div>
+
+<h2 id="s3-1"><span class="num">3.1</span> Understanding Addition of Whole Numbers</h2>
+
+<section class="box def" id="n3-1-1" aria-labelledby="hn3-1-1"><h4 id="hn3-1-1">Definition 3.1.1 (Addition of whole numbers).</h4>
+<p>Let <span class="nw">$r,s\in\W$.</span> Choose <em>disjoint</em> finite sets $R,S$ with $\card{R}=r$ and <span class="nw">$\card{S}=s$.</span> The <em>sum</em> is <span class="nw">$r+s=\card{R\cup S}$.</span> The numbers $r$ and $s$ are the <em>addends</em>.</p>
+</section>
+
+<section class="box rem" id="n3-1-2" aria-labelledby="hn3-1-2"><h4 id="hn3-1-2">Remark 3.1.2.</h4>
+<p>The sum does not depend on the choice of $R$ and <span class="nw">$S$.</span> If $R\sim R_1$ and $S\sim S_1$ with <span class="nw">$R_1\cap S_1=\varnothing$,</span> the two correspondences combine into a correspondence <span class="nw">$R\cup S\sim R_1\cup S_1$.</span> Disjointness is essential (Theorem <a href="MATH141-Lecture-Notes.pdf#page=13" title="Opens the PDF notes">1.2.18</a>).</p>
+</section>
+
+<section class="box def" id="n3-1-3" aria-labelledby="hn3-1-3"><h4 id="hn3-1-3">Definition 3.1.3 (Problem structures for addition and subtraction). <span class="gd" title="Added for MATH 141 Guiding Document standard 6">GD&nbsp;6</span></h4>
+<p>Addition and subtraction word problems come in four basic structures:</p>
+<ul><li><em>Join</em> (add to): a set grows when another set is joined to it (&ldquo;Mia has $5$ stickers and gets $3$ more&rdquo;).</li><li><em>Separate</em> (take from): a set shrinks when part of it is removed. This is the take-away concept of Section 3.2.</li><li><em>Part-part-whole</em> (put together): two parts that do not change make up a whole (&ldquo;$4$ red and $6$ blue counters&rdquo;).</li><li><em>Compare</em>: two sets are compared to find how many more or fewer (Section 3.2).</li></ul>
+<p>In each structure any one of the quantities can be the unknown. A join problem with the change unknown (&ldquo;<span class="nw">$\_\_+7=12$&rdquo;)</span> is a missing-addend problem and is solved by subtraction.</p>
+</section>
+
+<section class="box model" id="n3-1-4" aria-labelledby="hn3-1-4"><h4 id="hn3-1-4">Model & Pedagogy Remark 3.1.4 (Set, number-line, and bar models; number bonds; ten frames). <span class="gd" title="Added for MATH 141 Guiding Document standard 6">GD&nbsp;6</span></h4>
+<p>In a <em>set model</em>, counters for the two addends are pushed together and counted, which is Definition <a href="#n3-1-1">3.1.1</a>. In a <em>number-line model</em>, $a+b$ starts at <span class="nw">$0$,</span> jumps $a$ units to the right, then jumps $b$ more, and the total length is the sum. A <em>bar model</em> (tape diagram) draws the whole as a bar split into labelled parts, and a comparison as two bars side by side with the difference marked. A <em>number bond</em> shows a whole joined to its two parts (for example $10$ with parts $7$ and <span class="nw">$3$),</span> which is the part-part-whole structure in compact form. A <em>ten frame</em> holds counters in a $2\times5$ grid, which makes sums to ten visible.</p>
+</section>
+
+<h3 id="s3-1-1"><span class="num">3.1.1</span> Models for Addition Algorithms <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n3-1-5" aria-labelledby="hn3-1-5"><h4 id="hn3-1-5">Definition 3.1.5 (Algorithm).</h4>
+<p>An <em>algorithm</em> is a finite, step-by-step procedure for carrying out a computation.</p>
+</section>
+
+<section class="box alg" id="n3-1-6" aria-labelledby="hn3-1-6"><h4 id="hn3-1-6">Algorithm 3.1.6 (Standard addition algorithm).</h4>
+<p>Write the addends in columns by place value. Starting at the units column, add the digits in each column plus any carry from the previous column. If the column sum is <span class="nw">$c\ge10$,</span> record $c-10$ and carry $1$ to the next column (regrouping ten of a place value as one of the next).</p>
+</section>
+
+<section class="box thm" id="n3-1-7" aria-labelledby="hn3-1-7"><h4 id="hn3-1-7">Theorem 3.1.7 (Correctness of the addition algorithm).</h4>
+<p>Algorithm <a href="#n3-1-6">3.1.6</a> produces the base-ten numeral of <span class="nw">$a+b$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Write $a=\sum a_k10^k$ and <span class="nw">$b=\sum b_k10^k$.</span> By the commutative, associative, and distributive properties (Theorems <a href="#n3-1-14">3.1.14</a> and <a href="MATH141-Lecture-Notes.pdf#page=41" title="Opens the PDF notes">4.1.9</a>), <span class="nw">$a+b=\sum (a_k+b_k)10^k$.</span> If a coefficient $c_k=a_k+b_k+(\text{carry})$ is at least <span class="nw">$10$,</span> then $c_k10^k=(c_k-10)10^k+1\cdot10^{k+1}$. This moves a $1$ into the next coefficient. Each column sum is at most <span class="nw">$9+9+1=19$,</span> so every carry is $0$ or <span class="nw">$1$.</span> The final coefficients lie in <span class="nw">$\{0,\dots,9\}$,</span> and by uniqueness (Theorem <a href="MATH141-Lecture-Notes.pdf#page=16" title="Opens the PDF notes">2.1.6</a>) they are the digits of <span class="nw">$a+b$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box alg" id="n3-1-8" aria-labelledby="hn3-1-8"><h4 id="hn3-1-8">Algorithm 3.1.8 (Partial sums; left-to-right addition).</h4>
+<p><em>Partial sums</em>: add each column separately, recording each column total in full with its place value (e.g. <span class="nw">$300+110+12$),</span> and then add these partial sums. <em>Left-to-right addition</em> computes the partial sums starting with the greatest place value, so it gives early approximations. The <em>scratch method</em> records a carry by crossing out a digit and writing only the units of the running total.</p>
+</section>
+
+<section class="box model" id="n3-1-9" aria-labelledby="hn3-1-9"><h4 id="hn3-1-9">Model & Pedagogy Remark 3.1.9 (From place-value models to the algorithm). <span class="gd" title="Added for MATH 141 Guiding Document standard 7">GD&nbsp;7</span></h4>
+<p>The sequence of models runs from concrete to abstract. First come base-ten pieces (or bundled sticks) on a <em>place-value mat</em> with columns for units, longs, and flats. Next come <em>place-value cards</em> or <em>units-strips-mats</em> (a strip is ten units and a mat is ten strips), which are drawn rather than handled. Then comes the written record of partial sums, and finally the standard algorithm. At every stage, a carry is the physical trade of ten units for one strip.</p>
+</section>
+
+<section class="box alg" id="n3-1-10" aria-labelledby="hn3-1-10"><h4 id="hn3-1-10">Algorithm 3.1.10 (Addition in base $b$). <span class="gd" title="Added for MATH 141 Guiding Document standard 2">GD&nbsp;2</span></h4>
+<p>Add column by column from the right, as in Algorithm <a href="#n3-1-6">3.1.6</a>, but regroup $b$ (not ten) of a place value as one of the next. If a column sum is <span class="nw">$c\ge b$,</span> record $c-b$ and carry <span class="nw">$1$.</span></p>
+</section>
+
+<section class="box thm" id="n3-1-11" aria-labelledby="hn3-1-11"><h4 id="hn3-1-11">Theorem 3.1.11.</h4>
+<p>Addition in base $b$ produces the base-$b$ numeral of the sum.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> This is the correctness proof for Algorithm <a href="#n3-1-6">3.1.6</a> with $10$ replaced by <span class="nw">$b$.</span> We have <span class="nw">$c\,b^k=(c-b)b^k+1\cdot b^{k+1}$,</span> every column sum is at most <span class="nw">$(b-1)+(b-1)+1=2b-1$,</span> and the final digits lie in <span class="nw">$\{0,\dots,b-1\}$.</span> So the result is the unique base-$b$ representation (Theorem <a href="MATH141-Lecture-Notes.pdf#page=16" title="Opens the PDF notes">2.1.6</a>). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box ex" id="n3-1-12" aria-labelledby="hn3-1-12"><h4 id="hn3-1-12">Example 3.1.12 (Adding in base five). <span class="gd" title="Added for MATH 141 Guiding Document standard 2">GD&nbsp;2</span></h4>
+<p>Compute $342_{\text{five}}+143_{\text{five}}$. Units: <span class="nw">$2+3=5=10_{\text{five}}$,</span> so write $0$ and carry <span class="nw">$1$.</span> Fives: <span class="nw">$1+4+4=9=14_{\text{five}}$,</span> so write $4$ and carry <span class="nw">$1$.</span> Twenty-fives: <span class="nw">$1+3+1=5=10_{\text{five}}$,</span> so write $0$ and carry <span class="nw">$1$.</span> The sum is <span class="nw">$1040_{\text{five}}$.</span> Check in base ten: $97+48=145=1\cdot125+0\cdot25+4\cdot5+0$. With base-five pieces (a long is five units, a flat is five longs), each carry is a trade of five pieces for one larger piece.</p>
+</section>
+
+<section class="box alg" id="n3-1-13" aria-labelledby="hn3-1-13"><h4 id="hn3-1-13">Algorithm 3.1.13 (Adding time). <span class="gd" title="Added for MATH 141 Guiding Document standard 7">GD&nbsp;7</span></h4>
+<p>Hours, minutes, and seconds form a <em>mixed-base</em> place-value system: $60$ seconds make a minute and $60$ minutes make an hour. Add each unit separately. When a column reaches $60$ or more, regroup $60$ of that unit as $1$ of the next larger unit. For example, $2$&thinsp;h $45$&thinsp;min $50$&thinsp;s $+$ $1$&thinsp;h $30$&thinsp;min $25$&thinsp;s $=3$&thinsp;h $75$&thinsp;min $75$&thinsp;s $=3$&thinsp;h $76$&thinsp;min $15$&thinsp;s $=4$&thinsp;h $16$&thinsp;min $15$&thinsp;s.</p>
+</section>
+
+<h3 id="s3-1-2"><span class="num">3.1.2</span> Number Properties <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box thm" id="n3-1-14" aria-labelledby="hn3-1-14"><h4 id="hn3-1-14">Theorem 3.1.14 (Properties of whole-number addition).</h4>
+<p>For all <span class="nw">$a,b,c\in\W$:</span></p>
+<ol class="alpha"><li>(Closure) $a+b$ is a unique whole number;</li><li>(Identity) <span class="nw">$0+a=a+0=a$,</span> and $0$ is the only additive identity;</li><li>(Commutative) <span class="nw">$a+b=b+a$;</span></li><li>(Associative) <span class="nw">$(a+b)+c=a+(b+c)$.</span></li></ol>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Choose pairwise disjoint finite sets $A,B,C$ with these cardinalities. (a) $A\cup B$ is finite, and its number of elements is well-defined. (b) <span class="nw">$A\cup\varnothing=A$.</span> If $e$ is any identity, then <span class="nw">$e=e+0=0$.</span> (c) <span class="nw">$A\cup B=B\cup A$.</span> (d) $(A\cup B)\cup C=A\cup(B\cup C)$ (Theorem <a href="MATH141-Lecture-Notes.pdf#page=13" title="Opens the PDF notes">1.2.17</a>). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box def" id="n3-1-15" aria-labelledby="hn3-1-15"><h4 id="hn3-1-15">Definition 3.1.15 (Closure, in general).</h4>
+<p>A set $S$ is <em>closed</em> under a binary operation $*$ if $a*b\in S$ for all <span class="nw">$a,b\in S$.</span></p>
+</section>
+
+<section class="box thm" id="n3-1-16" aria-labelledby="hn3-1-16"><h4 id="hn3-1-16">Lemma 3.1.16 (Cancellation for addition). <span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span></h4>
+<p>If $a+c=b+c$ in <span class="nw">$\W$,</span> then <span class="nw">$a=b$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Induct on <span class="nw">$c$.</span> The case $c=0$ is clear. The inductive step reduces to <span class="nw">$a+1=b+1\Rightarrow a=b$:</span> removing one element from each of two equivalent finite sets leaves equivalent sets. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<h3 id="s3-1-3"><span class="num">3.1.3</span> Basic Addition Facts <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n3-1-17" aria-labelledby="hn3-1-17"><h4 id="hn3-1-17">Definition 3.1.17 (Basic facts). <span class="gd" title="Added for MATH 141 Guiding Document standard 5">GD&nbsp;5</span></h4>
+<p>The <em>basic addition facts</em> are the $100$ sums $a+b$ with <span class="nw">$a,b\in\{0,1,\dots,9\}$.</span> The <em>basic multiplication facts</em> are the corresponding $100$ products (Section 4.1).</p>
+</section>
+
+<section class="box thm" id="n3-1-18" aria-labelledby="hn3-1-18"><h4 id="hn3-1-18">Theorem 3.1.18 (The fact strategies follow from the properties). <span class="gd" title="Added for MATH 141 Guiding Document standard 5">GD&nbsp;5</span></h4>
+<p>For whole numbers:</p>
+<ol class="alpha"><li>(Turn-around facts) <span class="nw">$a+b=b+a$,</span> so only $55$ of the $100$ addition facts are different;</li><li>(Doubles) <span class="nw">$n+n=2n$,</span> so the doubles are the even numbers;</li><li>(Near doubles) <span class="nw">$n+(n+1)=(n+n)+1$;</span></li><li>(Making ten) if $a+c=10$ and <span class="nw">$b=c+d$,</span> then <span class="nw">$a+b=10+d$;</span></li><li>(Counting on) <span class="nw">$a+1$,</span> <span class="nw">$a+2$,</span> $a+3$ are the first, second, and third numbers after <span class="nw">$a$.</span></li></ol>
+</section>
+
+<div class="proof"><p><em>Proof.</em> (a) Commutativity (Theorem <a href="#n3-1-14">3.1.14</a>). The facts with $a\le b$ number $10+9+\dots+1=55$ (Corollary <a href="MATH141-Lecture-Notes.pdf" title="Opens the PDF notes">6.1.13</a>). (b) $n+n=2\times n$ by Definition <a href="MATH141-Lecture-Notes.pdf" title="Opens the PDF notes">4.1.1</a>. (c) and (d) are associativity: <span class="nw">$a+b=a+(c+d)=(a+c)+d=10+d$.</span> (e) $a+1$ is the number after $a$ in counting, and <span class="nw">$a+2=(a+1)+1$,</span> and so on. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box ex" id="n3-1-19" aria-labelledby="hn3-1-19"><h4 id="hn3-1-19">Example 3.1.19 (Using and explaining fact strategies). <span class="gd" title="Added for MATH 141 Guiding Document standard 5">GD&nbsp;5</span></h4>
+<p><em>Doubles</em>: <span class="nw">$2+2=4$,</span> <span class="nw">$3+3=6$,</span> <span class="nw">$4+4=8$,</span> <span class="nw">$5+5=10$.</span> Each sum is twice an addend, so the sums are the even numbers and go up by <span class="nw">$2$.</span> <em>Near doubles</em>: <span class="nw">$6+7=(6+6)+1=13$.</span> <em>Making ten</em>: <span class="nw">$8+5=8+(2+3)=(8+2)+3=13$;</span> on a ten frame, two of the five counters complete the frame of eight. <em>Explaining a strategy</em>: $7+8=7+7+1=15$ (near doubles), or $7+8=(7+3)+5=15$ (making ten). <em>Number line</em>: $9+6$ is a jump of $9$ followed by a jump of <span class="nw">$6$,</span> landing on <span class="nw">$15$.</span></p>
+</section>
+
+<h3 id="s3-1-4"><span class="num">3.1.4</span> Inequality of Whole Numbers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n3-1-20" aria-labelledby="hn3-1-20"><h4 id="hn3-1-20">Definition 3.1.20 (Less than).</h4>
+<p>For <span class="nw">$m,n\in\W$,</span> $m&lt;n$ (equivalently <span class="nw">$n&gt;m$)</span> if and only if there is a <em>nonzero</em> $k\in\W$ with <span class="nw">$m+k=n$.</span> We write $m\le n$ if $m&lt;n$ or <span class="nw">$m=n$.</span> In set terms, $m&lt;n$ if and only if a set with $m$ elements can be matched with a proper subset of a set with $n$ elements.</p>
+</section>
+
+<section class="box thm" id="n3-1-21" aria-labelledby="hn3-1-21"><h4 id="hn3-1-21">Theorem 3.1.21 (Order properties).</h4>
+<p>For <span class="nw">$m,n,p\in\W$:</span></p>
+<ol class="alpha"><li>(Trichotomy) exactly one of <span class="nw">$m&lt;n$,</span> <span class="nw">$m=n$,</span> $m&gt;n$ holds;</li><li>(Transitivity) if $m&lt;n$ and <span class="nw">$n&lt;p$,</span> then <span class="nw">$m&lt;p$;</span></li><li>(Additive compatibility) if <span class="nw">$m&lt;n$,</span> then <span class="nw">$m+p&lt;n+p$.</span></li></ol>
+</section>
+
+<div class="proof"><p><em>Proof.</em> (b) If $m+k=n$ and $n+j=p$ with <span class="nw">$k,j\neq0$,</span> then $m+(k+j)=p$ and <span class="nw">$k+j\neq0$.</span> (c) If <span class="nw">$m+k=n$,</span> then <span class="nw">$(m+p)+k=n+p$.</span> (a) Match the elements of sets $M$ and $N$ one by one until one set is used up. Either both are used up together (<span class="nw">$m=n$)</span> or one has elements left over, which gives the nonzero <span class="nw">$k$.</span> If two of the three relations held at once, cancellation (Lemma <a href="#n3-1-16">3.1.16</a>) would give $k=0$ or $k+j=0$ with <span class="nw">$k,j\ne0$,</span> which is impossible. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<h3 id="s3-1-5"><span class="num">3.1.5</span> Mental Calculations <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box alg" id="n3-1-22" aria-labelledby="hn3-1-22"><h4 id="hn3-1-22">Strategy 3.1.22 (Compatible numbers).</h4>
+<p>Choose pairs of numbers whose sum or difference is especially easy, such as those summing to multiples of $10$ or <span class="nw">$100$.</span> Use commutativity and associativity to bring them together: <span class="nw">$37+86+63=(37+63)+86$.</span></p>
+</section>
+
+<section class="box alg" id="n3-1-23" aria-labelledby="hn3-1-23"><h4 id="hn3-1-23">Strategy 3.1.23 (Substitution).</h4>
+<p>Break a number into a convenient sum or difference: <span class="nw">$47+29=47+(30-1)=77-1=76$.</span></p>
+</section>
+
+<section class="box alg" id="n3-1-24" aria-labelledby="hn3-1-24"><h4 id="hn3-1-24">Strategy 3.1.24 (Number bonds to ten; breaking numbers apart). <span class="gd" title="Added for MATH 141 Guiding Document standard 9">GD&nbsp;9</span></h4>
+<p>Use the pairs that make ten (<span class="nw">$1{+}9$,</span> <span class="nw">$2{+}8$,</span> &hellip;) to build tens: <span class="nw">$43+38=43+(7+31)=50+31=81$.</span> Or break numbers into place values and recombine: <span class="nw">$43+38=(40+30)+(3+8)=70+11=81$.</span> <em>Compensation</em> is the substitution strategy: change a number to a friendly one, then compensate, as in <span class="nw">$47+29=47+30-1$.</span></p>
+</section>
+
+<h3 id="s3-1-6"><span class="num">3.1.6</span> Estimation of Sums <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n3-1-25" aria-labelledby="hn3-1-25"><h4 id="hn3-1-25">Definition 3.1.25 (Estimation techniques).</h4>
+<ul><li><em>Rounding</em>: replace one or more numbers with rounded values, then compute.</li><li><em>Compatible numbers</em>: replace numbers with nearby numbers that are convenient to combine.</li><li><em>Front-end estimation</em>: compute with the leading (greatest place value) digits only, then optionally adjust using the next digits. This differs from rounding to the greatest place value, because the leading digits are truncated, not rounded.</li></ul>
+</section>
+
+<h2 id="s3-2"><span class="num">3.2</span> Understanding Subtraction of Whole Numbers</h2>
+
+<h3 id="s3-2-1"><span class="num">3.2.1</span> Models for Subtraction Algorithms <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n3-2-1" aria-labelledby="hn3-2-1"><h4 id="hn3-2-1">Definition 3.2.1 (Subtraction of whole numbers).</h4>
+<p>For $r,s\in\W$ with <span class="nw">$r\ge s$,</span> the <em>difference</em> $r-s$ is the whole number $c$ such that <span class="nw">$r=s+c$.</span> The number $c$ is the <em>missing addend</em>; $r$ is the <em>minuend</em> and $s$ the <em>subtrahend</em>.</p>
+</section>
+
+<section class="box thm" id="n3-2-2" aria-labelledby="hn3-2-2"><h4 id="hn3-2-2">Theorem 3.2.2.</h4>
+<p>For <span class="nw">$r\ge s$,</span> the difference $r-s$ exists and is unique. The set $\W$ is <em>not</em> closed under subtraction.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Existence follows from Definition <a href="#n3-1-20">3.1.20</a>: if $r=s$ then <span class="nw">$c=0$,</span> and if $r&gt;s$ then <span class="nw">$c=k$.</span> Uniqueness follows from Lemma <a href="#n3-1-16">3.1.16</a>. For the last claim, $2-5$ has no whole-number value because $5+c\ge5&gt;2$ for every <span class="nw">$c\in\W$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box def" id="n3-2-3" aria-labelledby="hn3-2-3"><h4 id="hn3-2-3">Definition 3.2.3 (Three concepts of subtraction).</h4>
+<ul><li><em>Take-away</em>: remove $s$ objects from a set of $r$ and count what remains. In set terms, $r-s=\card{R\setminus S}$ for <span class="nw">$S\subseteq R$.</span></li><li><em>Comparison</em>: how many more are in one set than in another. Match the elements one to one and count the unmatched ones.</li><li><em>Missing addend</em>: what must be added to $s$ to get <span class="nw">$r$.</span> This is the definition itself.</li></ul>
+</section>
+
+<section class="box alg" id="n3-2-4" aria-labelledby="hn3-2-4"><h4 id="hn3-2-4">Algorithm 3.2.4 (Subtraction with regrouping (decomposition)).</h4>
+<p>Subtract column by column, starting with the units. If a minuend digit is smaller than the subtrahend digit, regroup one unit of the next place value into ten of the current one (&ldquo;borrow&rdquo;) and then subtract. This is justified by rewriting the expanded form: $d_{k+1}10^{k+1}+d_k10^k=(d_{k+1}-1)10^{k+1}+(d_k+10)10^k$.</p>
+</section>
+
+<section class="box alg" id="n3-2-5" aria-labelledby="hn3-2-5"><h4 id="hn3-2-5">Algorithm 3.2.5 (Subtraction in base <span class="nw">$b$;</span> subtracting time). <span class="gd" title="Added for MATH 141 Guiding Document standard 2">GD&nbsp;2</span><span class="gd" title="Added for MATH 141 Guiding Document standard 7">GD&nbsp;7</span></h4>
+<p>In base <span class="nw">$b$,</span> subtract column by column. When a minuend digit is too small, regroup one of the next place value as $b$ of the current one. For example, in $312_{\text{five}}-143_{\text{five}}$: in the units, <span class="nw">$2&lt;3$,</span> so regroup a five to get $2+5=7$ units, and <span class="nw">$7-3=4$.</span> In the fives, $0&lt;4$ remains, so regroup a twenty-five as five fives, and <span class="nw">$5-4=1$.</span> In the twenty-fives, <span class="nw">$2-1=1$.</span> The difference is <span class="nw">$114_{\text{five}}$.</span> Check: <span class="nw">$82-48=34=1\cdot25+1\cdot5+4$.</span></p>
+<p>For time, regroup $1$ hour as $60$ minutes and $1$ minute as $60$ seconds: $5$&thinsp;h $10$&thinsp;min $-$ $2$&thinsp;h $35$&thinsp;min $=4$&thinsp;h $70$&thinsp;min $-$ $2$&thinsp;h $35$&thinsp;min $=2$&thinsp;h $35$&thinsp;min.</p>
+</section>
+
+<section class="box model" id="n3-2-6" aria-labelledby="hn3-2-6"><h4 id="hn3-2-6">Model & Pedagogy Remark 3.2.6.</h4>
+<p>Take-away subtraction is modelled by removing sticks or pieces, with a bundle or long &ldquo;unbundled&rdquo; when needed (regrouping). Comparison is modelled by lining up two rows of objects. Missing addend is the model behind &ldquo;counting up&rdquo; to make change, and it is the conceptual basis of the add-up method below.</p>
+</section>
+
+<h3 id="s3-2-2"><span class="num">3.2.2</span> Mental Calculations <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box thm" id="n3-2-7" aria-labelledby="hn3-2-7"><h4 id="hn3-2-7">Theorem 3.2.7 (Equal differences).</h4>
+<p>For $r\ge s$ and any <span class="nw">$k\in\W$:</span> <span class="nw">$(r+k)-(s+k)=r-s$,</span> and if <span class="nw">$s\ge k$,</span> then <span class="nw">$(r-k)-(s-k)=r-s$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> If <span class="nw">$r=s+c$,</span> then <span class="nw">$r+k=(s+k)+c$,</span> so <span class="nw">$(r+k)-(s+k)=c$.</span> The second statement is the first applied to $r-k$ and <span class="nw">$s-k$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box alg" id="n3-2-8" aria-labelledby="hn3-2-8"><h4 id="hn3-2-8">Strategy 3.2.8 (Add-up).</h4>
+<p>Find $r-s$ by adding up from $s$ to $r$ in convenient steps and totalling the steps. This is the missing-addend concept: $83-48$ is $2+30+3=35$ (from $48$ to $50$ to $80$ to <span class="nw">$83$).</span></p>
+</section>
+
+<section class="box ex" id="n3-2-9" aria-labelledby="hn3-2-9"><h4 id="hn3-2-9">Example 3.2.9 (Subtracting without regrouping). <span class="gd" title="Added for MATH 141 Guiding Document standard 9">GD&nbsp;9</span></h4>
+<p>$43-27=46-30=16$ (equal differences: add $3$ to both). For <span class="nw">$66-29$,</span> add up from <span class="nw">$29$:</span> $1$ more reaches $30$ and $36$ more reaches <span class="nw">$66$,</span> so <span class="nw">$66-29=37$.</span></p>
+</section>
+
+<h3 id="s3-2-3"><span class="num">3.2.3</span> Estimation of Differences <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box rem" id="n3-2-10" aria-labelledby="hn3-2-10"><h4 id="hn3-2-10">Remark 3.2.10.</h4>
+<p>The estimation techniques of Section&nbsp;3.1 (rounding, compatible numbers, front-end estimation) apply equally to differences.</p>
+</section>
+
+<h3 id="s3-2-4"><span class="num">3.2.4</span> Applications <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box ex" id="n3-2-11" aria-labelledby="hn3-2-11"><h4 id="hn3-2-11">Example 3.2.11 (Writing and solving whole-number problems). <span class="gd" title="Added for MATH 141 Guiding Document standard 18">GD&nbsp;18</span></h4>
+<p><em>Join, result unknown</em>: a library has $1{,}248$ books and receives $375$ more; it now has <span class="nw">$1248+375=1623$.</span> <em>Compare, difference unknown</em>: a school collected $1{,}205$ cans toward a goal of <span class="nw">$2{,}000$;</span> it needs $2000-1205=795$ more (adding up, $1205\to1300\to2000$ is <span class="nw">$95+700$).</span> <em>Part-part-whole, part unknown</em>: $56$ students go on a trip, $29$ on the first bus; the second bus has <span class="nw">$56-29=27$.</span> For each problem, students pose it, model it (for example with a bar model), solve it, and check the answer against the context.</p>
+</section>
+
+<h2 id="s3-3"><span class="num">3.3</span> Understanding Addition and Subtraction of Fractions</h2>
+
+<h3 id="s3-3-1"><span class="num">3.3.1</span> Addition <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n3-3-1" aria-labelledby="hn3-3-1"><h4 id="hn3-3-1">Definition 3.3.1 (Addition of fractions).</h4>
+<p>$\dfrac ab+\dfrac cd=\dfrac{ad+bc}{bd}$. In particular, with a common denominator, $\dfrac ab+\dfrac cb=\dfrac{a+c}{b}$.</p>
+</section>
+
+<section class="box thm" id="n3-3-2" aria-labelledby="hn3-3-2"><h4 id="hn3-3-2">Theorem 3.3.2 (Addition is well-defined).</h4>
+<p>If $\frac ab=\frac{a'}{b'}$ and <span class="nw">$\frac cd=\frac{c'}{d'}$,</span> then $\frac{ad+bc}{bd}=\frac{a'd'+b'c'}{b'd'}$. Also, the general formula agrees with the common-denominator formula.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> We need <span class="nw">$(ad+bc)b'd'=bd(a'd'+b'c')$.</span> Expand: $ab'\,dd'+cd'\,bb'=a'b\,dd'+c'd\,bb'$, which holds because $ab'=a'b$ and <span class="nw">$cd'=c'd$.</span> For the second claim: $\frac{ab+bc}{b\cdot b}=\frac{b(a+c)}{b\cdot b}=\frac{a+c}{b}$ by Theorem <a href="MATH141-Lecture-Notes.pdf#page=18" title="Opens the PDF notes">2.2.10</a>. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box model" id="n3-3-3" aria-labelledby="hn3-3-3"><h4 id="hn3-3-3">Model & Pedagogy Remark 3.3.3.</h4>
+<p>With Fraction Bars or region models, adding fractions means combining shaded parts. When the denominators differ, the parts are different sizes, and the bars must first be cut into a common size of part. This is the common denominator, and it shows why &ldquo;add the numerators and add the denominators&rdquo; is wrong. On a number line, add by joining lengths end to end.</p>
+</section>
+
+<h3 id="s3-3-2"><span class="num">3.3.2</span> Subtraction <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n3-3-4" aria-labelledby="hn3-3-4"><h4 id="hn3-3-4">Definition 3.3.4 (Subtraction of fractions).</h4>
+<p>$\dfrac ab-\dfrac cd$ is the fraction $x$ such that <span class="nw">$\dfrac cd+x=\dfrac ab$.</span></p>
+</section>
+
+<section class="box thm" id="n3-3-5" aria-labelledby="hn3-3-5"><h4 id="hn3-3-5">Theorem 3.3.5.</h4>
+<p>$\dfrac ab-\dfrac cd=\dfrac{ad-bc}{bd}=\dfrac ab+\dfrac{-c}{d}$.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> $\frac cd+\frac{ad-bc}{bd}=\frac{c\cdot bd+d(ad-bc)}{d\cdot bd}=\frac{d\cdot ad}{d\cdot bd}=\frac ab$. Uniqueness follows from cancellation, since every fraction has the additive inverse <span class="nw">$\frac{-c}{d}$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<h3 id="s3-3-3"><span class="num">3.3.3</span> Mixed Numbers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box alg" id="n3-3-6" aria-labelledby="hn3-3-6"><h4 id="hn3-3-6">Algorithm 3.3.6 (Adding and subtracting mixed numbers). <span class="gd" title="Added for MATH 141 Guiding Document standard 13">GD&nbsp;13</span></h4>
+<p>Add (or subtract) the whole-number parts and the fraction parts separately, using a common denominator for the fractions. In addition, if the fraction part reaches $1$ or more, regroup a whole out of it: $1\frac12+\frac34=1\frac24+\frac34=1\frac54=2\frac14$. In subtraction, if the minuend&rsquo;s fraction part is too small, regroup one whole as <span class="nw">$\frac bb$:</span> $2\frac13-1\frac23=1\frac43-1\frac23=\frac23$. Alternatively, convert both to improper fractions: <span class="nw">$\frac73-\frac53=\frac23$.</span></p>
+</section>
+
+<section class="box thm" id="n3-3-7" aria-labelledby="hn3-3-7"><h4 id="hn3-3-7">Theorem 3.3.7.</h4>
+<p>The mixed-number method gives the correct sum or difference.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> A mixed number $q\frac rb$ means <span class="nw">$q+\frac rb$.</span> By commutativity and associativity of fraction addition (Theorem <a href="MATH141-Lecture-Notes.pdf#page=53" title="Opens the PDF notes">4.3.13</a>), $(q+\frac rb)+(s+\frac tb)=(q+s)+\frac{r+t}b$, and similarly for subtraction. Regrouping rewrites $q+\frac rb$ as <span class="nw">$(q-1)+\frac{b+r}b$,</span> which is the same number. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box model" id="n3-3-8" aria-labelledby="hn3-3-8"><h4 id="hn3-3-8">Model & Pedagogy Remark 3.3.8 (Modelling fraction addition and subtraction). <span class="gd" title="Added for MATH 141 Guiding Document standard 13">GD&nbsp;13</span></h4>
+<p>With fraction strips or circles, $2\frac13-1\frac23$ starts as two wholes and one third. Two thirds cannot be removed from one third, so one whole is cut into three thirds, leaving one whole and four thirds. Removing one whole and two thirds leaves two thirds. This is the regrouping step, and it is the same trade as &ldquo;borrowing&rdquo; with base-ten pieces. For <span class="nw">$\frac23+\frac16$,</span> the thirds are cut into sixths so the pieces are the same size: <span class="nw">$\frac46+\frac16=\frac56$.</span> For <span class="nw">$1-\frac35$,</span> cut the whole into fifths and remove three. On a number line, $\frac58+\frac18$ is a jump of five eighths followed by one more eighth.</p>
+</section>
+
+<section class="box ex" id="n3-3-9" aria-labelledby="hn3-3-9"><h4 id="hn3-3-9">Example 3.3.9 (Fraction applications). <span class="gd" title="Added for MATH 141 Guiding Document standard 18">GD&nbsp;18</span></h4>
+<p>A recipe uses $2\frac14$ cups of flour and $1\frac23$ cups of sugar, in all $2\frac3{12}+1\frac8{12}=3\frac{11}{12}$ cups. A board $8$ feet long has $2\frac58$ feet cut off, leaving $7\frac88-2\frac58=5\frac38$ feet.</p>
+</section>
+
+<h2 id="s3-4"><span class="num">3.4</span> Understanding Addition and Subtraction of Decimals and Integers</h2>
+
+<h3 id="s3-4-1"><span class="num">3.4.1</span> Addition of Decimals <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box alg" id="n3-4-1" aria-labelledby="hn3-4-1"><h4 id="hn3-4-1">Algorithm 3.4.1 (Adding decimals).</h4>
+<p>Align the decimal points (annexing zeros as needed), add as for whole numbers (Algorithm <a href="#n3-1-6">3.1.6</a>), and place the decimal point in line.</p>
+</section>
+
+<section class="box thm" id="n3-4-2" aria-labelledby="hn3-4-2"><h4 id="hn3-4-2">Theorem 3.4.2.</h4>
+<p>The algorithm is correct.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Rewrite both decimals with a common number $m$ of places: $\frac{N}{10^m}+\frac{M}{10^m}=\frac{N+M}{10^m}$. Aligning the points lines up equal place values, so the column algorithm computes <span class="nw">$N+M$,</span> and the point marks the division by <span class="nw">$10^m$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<h3 id="s3-4-2"><span class="num">3.4.2</span> Subtraction of Decimals <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box alg" id="n3-4-3" aria-labelledby="hn3-4-3"><h4 id="hn3-4-3">Algorithm 3.4.3 (Subtracting decimals).</h4>
+<p>Align the decimal points, annex zeros, and subtract as for whole numbers with regrouping. Correctness: $\frac{N}{10^m}-\frac{M}{10^m}=\frac{N-M}{10^m}$.</p>
+</section>
+
+<section class="box model" id="n3-4-4" aria-labelledby="hn3-4-4"><h4 id="hn3-4-4">Model & Pedagogy Remark 3.4.4.</h4>
+<p>With Decimal Squares, subtraction is modelled by the take-away concept (removing shaded parts) or the comparison concept (comparing two shaded amounts). Annexing zeros corresponds to re-cutting tenths into hundredths.</p>
+</section>
+
+<h3 id="s3-4-3"><span class="num">3.4.3</span> Addition of Integers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n3-4-5" aria-labelledby="hn3-4-5"><h4 id="hn3-4-5">Definition 3.4.5 (Chip model for integers). <span class="gd" title="Added for MATH 141 Guiding Document standard 17">GD&nbsp;17</span></h4>
+<p>In the <em>chip model</em> (two-color counters), each black chip has value $+1$ and each red chip has value <span class="nw">$-1$.</span> A collection of $b$ black and $r$ red chips has value <span class="nw">$b-r$.</span> A black&ndash;red pair is a <em>zero pair</em>, with value <span class="nw">$0$.</span> Any integer has infinitely many representations: $+2$ is two black chips, or three black and one red, or four black and two red, and so on (Section&nbsp;2.3).</p>
+</section>
+
+<section class="box alg" id="n3-4-6" aria-labelledby="hn3-4-6"><h4 id="hn3-4-6">Algorithm 3.4.6 (Adding integers with chips). <span class="gd" title="Added for MATH 141 Guiding Document standard 17">GD&nbsp;17</span></h4>
+<p>To find <span class="nw">$a+b$:</span> (1) lay out a collection for $a$ and a collection for <span class="nw">$b$;</span> (2) combine them into one collection; (3) remove all zero pairs; (4) the chips that remain, all of one color, show the sum.</p>
+</section>
+
+<section class="box thm" id="n3-4-7" aria-labelledby="hn3-4-7"><h4 id="hn3-4-7">Theorem 3.4.7 (The chip model gives the correct sum). <span class="gd" title="Added for MATH 141 Guiding Document standard 17">GD&nbsp;17</span></h4>
+<p>Combining collections adds their values, and removing (or adding) zero pairs does not change a value. Hence the chip algorithm computes <span class="nw">$a+b$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> If the collections have $b_1$ black and $r_1$ red and $b_2$ black and $r_2$ red, the combined collection has value $(b_1+b_2)-(r_1+r_2)=(b_1-r_1)+(b_2-r_2)$. Removing a zero pair changes the value from $b-r$ to <span class="nw">$(b-1)-(r-1)=b-r$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box ex" id="n3-4-8" aria-labelledby="hn3-4-8"><h4 id="hn3-4-8">Example 3.4.8 (The four cases). <span class="gd" title="Added for MATH 141 Guiding Document standard 17">GD&nbsp;17</span></h4>
+<ul><li><em>Both positive</em>: <span class="nw">$3+2$.</span> Three black and two black make five black, so <span class="nw">$3+2=+5$.</span></li><li><em>Both negative</em>: <span class="nw">$(-3)+(-2)$.</span> Three red and two red make five red, so <span class="nw">$(-3)+(-2)=-5$.</span> There are no zero pairs to remove, and the sum has the common sign with magnitude <span class="nw">$3+2$.</span></li><li><em>Mixed signs, positive larger</em>: <span class="nw">$3+(-2)$.</span> Three black and two red form two zero pairs; one black remains, so <span class="nw">$3+(-2)=+1$.</span></li><li><em>Mixed signs, negative larger</em>: <span class="nw">$(-3)+2$.</span> Three red and two black form two zero pairs; one red remains, so <span class="nw">$(-3)+2=-1$.</span></li></ul>
+<p>In the mixed cases the number of zero pairs is the smaller absolute value, so the chips left over number $\big||a|-|b|\big|$ and have the color of the addend with the larger absolute value. This is exactly the rule of Theorem <a href="#n3-4-9">3.4.9</a>, which the model now justifies.</p>
+</section>
+
+<figure><img src="fig/ch3-fig1.svg" alt="Two chip diagrams. Left, 3 plus negative 2: three black chips in a row with two red chips under the first two; the two black-red zero pairs are circled, leaving one black chip, so the sum is plus 1. Right, 3 minus negative 2: three black chips, then two zero pairs added (two more black chips with two red chips beneath them); the two red chips are boxed for removal, leaving five black chips, so the difference is plus 5." style="max-width:520px"></figure>
+
+<section class="box thm" id="n3-4-9" aria-labelledby="hn3-4-9"><h4 id="hn3-4-9">Theorem 3.4.9 (Rules for adding integers).</h4>
+<p>Let <span class="nw">$m,n\in\W$.</span></p>
+<ol class="alpha"><li>positive $+$ positive: $m+n$ is computed in <span class="nw">$\W$;</span></li><li>negative $+$ negative: <span class="nw">$(-m)+(-n)=-(m+n)$;</span></li><li>mixed signs: $m+(-n)=m-n$ if <span class="nw">$m\ge n$,</span> and $m+(-n)=-(n-m)$ if <span class="nw">$m&lt;n$.</span></li></ol>
+<p>So a sum of two negatives is negative, and a sum of mixed signs takes the sign of the addend with the larger absolute value.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> (b) $(m+n)+\big((-m)+(-n)\big)=(m+(-m))+(n+(-n))=0$, so $(-m)+(-n)$ is the additive inverse of <span class="nw">$m+n$,</span> which is unique by Theorem <a href="#n3-4-10">3.4.10</a>(a). (c) If <span class="nw">$m\ge n$,</span> write <span class="nw">$m=(m-n)+n$.</span> Then <span class="nw">$m+(-n)=(m-n)+(n+(-n))=m-n$.</span> If <span class="nw">$m&lt;n$,</span> write $n=m+k$ with <span class="nw">$k=n-m$.</span> Then <span class="nw">$m+(-n)=m+(-m)+(-k)=-k$,</span> using (b). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box thm" id="n3-4-10" aria-labelledby="hn3-4-10"><h4 id="hn3-4-10">Theorem 3.4.10 (Basic consequences).</h4>
+<p>For all <span class="nw">$a,b,c\in\Z$:</span></p>
+<ol class="alpha"><li>(Uniqueness of opposites) if <span class="nw">$a+b=0$,</span> then <span class="nw">$b=-a$;</span></li><li>(Cancellation) if <span class="nw">$a+c=b+c$,</span> then <span class="nw">$a=b$;</span></li><li><span class="nw">$-(-a)=a$,</span> and <span class="nw">$-(a+b)=(-a)+(-b)$.</span></li></ol>
+</section>
+
+<div class="proof"><p><em>Proof.</em> (a) $b=b+(a+(-a))=(b+a)+(-a)=0+(-a)=-a$. (b) Add $-c$ to both sides. (c) <span class="nw">$(-a)+a=0$,</span> so $a=-(-a)$ by (a). Also, <span class="nw">$(a+b)+((-a)+(-b))=0$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box model" id="n3-4-11" aria-labelledby="hn3-4-11"><h4 id="hn3-4-11">Model & Pedagogy Remark 3.4.11.</h4>
+<p>With chips, addition is the union of two collections followed by removing zero pairs. On a number line, $a+b$ starts at $a$ and moves $|b|$ units right if $b&gt;0$ or left if <span class="nw">$b&lt;0$.</span></p>
+</section>
+
+<h3 id="s3-4-4"><span class="num">3.4.4</span> Subtraction of Integers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n3-4-12" aria-labelledby="hn3-4-12"><h4 id="hn3-4-12">Definition 3.4.12 (Subtraction of integers).</h4>
+<p>For <span class="nw">$a,b\in\Z$,</span> $a-b$ is the unique integer $c$ such that $a=b+c$ (missing addend).</p>
+</section>
+
+<section class="box model" id="n3-4-13" aria-labelledby="hn3-4-13"><h4 id="hn3-4-13">Model & Pedagogy Remark 3.4.13.</h4>
+<p>Take-away with chips: to compute <span class="nw">$3-5$,</span> start with $3$ black chips. Since $5$ black chips cannot be removed, add zero pairs until they can: add $2$ zero pairs, remove $5$ black, and $2$ red remain, so <span class="nw">$3-5=-2$.</span> This physically demonstrates Theorem <a href="#n3-4-19">3.4.19</a>: removing $5$ black chips has the same effect as adding $5$ red chips.</p>
+</section>
+
+<section class="box alg" id="n3-4-14" aria-labelledby="hn3-4-14"><h4 id="hn3-4-14">Algorithm 3.4.14 (Subtracting integers with chips (take-away)). <span class="gd" title="Added for MATH 141 Guiding Document standard 17">GD&nbsp;17</span></h4>
+<p>To find <span class="nw">$a-b$:</span> (1) lay out a collection for <span class="nw">$a$;</span> (2) if it does not contain the chips that represent <span class="nw">$b$,</span> add zero pairs until it does; (3) take away the chips for <span class="nw">$b$;</span> (4) the remaining chips, after removing any zero pairs, show the difference.</p>
+</section>
+
+<section class="box ex" id="n3-4-15" aria-labelledby="hn3-4-15"><h4 id="hn3-4-15">Example 3.4.15 (Subtraction cases with chips). <span class="gd" title="Added for MATH 141 Guiding Document standard 17">GD&nbsp;17</span></h4>
+<ul><li><span class="nw">$5-3$:</span> take three black from five black; two black remain, so <span class="nw">$5-3=2$.</span> (This is whole-number take-away.)</li><li><span class="nw">$-5-(-3)$:</span> take three red from five red; two red remain, so <span class="nw">$-5-(-3)=-2$.</span></li><li><span class="nw">$3-(-2)$:</span> three black contain no red, so add two zero pairs (now five black, two red), then take away the two red. Five black remain, so <span class="nw">$3-(-2)=5$.</span> (See the right-hand panel of the chip figure in the addition subsection.)</li><li><span class="nw">$-2-3$:</span> two red contain no black, so add three zero pairs, then take away the three black. Five red remain, so <span class="nw">$-2-3=-5$.</span></li></ul>
+</section>
+
+<section class="box thm" id="n3-4-16" aria-labelledby="hn3-4-16"><h4 id="hn3-4-16">Theorem 3.4.16 (Why take-away with chips works). <span class="gd" title="Added for MATH 141 Guiding Document standard 17">GD&nbsp;17</span></h4>
+<p>Adding zero pairs does not change the value of a collection, and removing chips of total value $v$ lowers the value by <span class="nw">$v$.</span> Hence the chip take-away algorithm computes <span class="nw">$a-b$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> The first statement is in the proof for chip addition. If a collection of value $a$ contains a subcollection of value <span class="nw">$b$,</span> the rest has value $c$ with <span class="nw">$b+c=a$,</span> so $c=a-b$ by the missing-addend definition. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box rem" id="n3-4-17" aria-labelledby="hn3-4-17"><h4 id="hn3-4-17">Remark 3.4.17. <span class="gd" title="Added for MATH 141 Guiding Document standard 17">GD&nbsp;17</span></h4>
+<p>In each case, taking away the chips for $b$ leaves the same collection as putting in the chips for $-b$ and then removing zero pairs. In <span class="nw">$3-(-2)$,</span> removing two red has the same effect as adding two black. Students who notice this have found $a-b=a+(-b)$ (Theorem <a href="#n3-4-19">3.4.19</a>) on their own.</p>
+</section>
+
+<section class="box rem" id="n3-4-18" aria-labelledby="hn3-4-18"><h4 id="hn3-4-18">Remark 3.4.18 (Model before rule). <span class="gd" title="Added for MATH 141 Guiding Document standard 17">GD&nbsp;17</span></h4>
+<p>The take-away chip model comes before the rule here. Students first subtract by adding zero pairs to the first number and then taking away the second. Only after several such examples (for instance <span class="nw">$-2-(-5)$:</span> start with $2$ red chips, add $3$ zero pairs, remove $5$ red chips, and $3$ black remain) do they notice that removing a chip always has the same effect as adding its opposite. Theorem <a href="#n3-4-19">3.4.19</a> then proves the pattern they found.</p>
+</section>
+
+<section class="box thm" id="n3-4-19" aria-labelledby="hn3-4-19"><h4 id="hn3-4-19">Theorem 3.4.19 (Subtraction is adding the opposite).</h4>
+<p>For all <span class="nw">$a,b\in\Z$,</span> <span class="nw">$a-b=a+(-b)$.</span> In particular, $\Z$ is closed under subtraction.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> <span class="nw">$b+(a+(-b))=a+(b+(-b))=a$,</span> so $a+(-b)$ is a missing addend. It is unique by cancellation. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<h3 id="s3-4-5"><span class="num">3.4.5</span> Mental Calculations with Integers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box alg" id="n3-4-20" aria-labelledby="hn3-4-20"><h4 id="hn3-4-20">Strategy 3.4.20.</h4>
+<p>The whole-number techniques carry over: compatible numbers (<span class="nw">$-37+58+37$),</span> substitution, equal differences (<span class="nw">$-43-(-18)=-25-0$,</span> adding $18$ to both), and add-up (from $-12$ up to $15$ is <span class="nw">$12+15=27$).</span></p>
+</section>
+
+<h3 id="s3-4-6"><span class="num">3.4.6</span> Estimation with Integers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box rem" id="n3-4-21" aria-labelledby="hn3-4-21"><h4 id="hn3-4-21">Remark 3.4.21.</h4>
+<p>Estimate a sum of signed numbers by rounding each number, or by combining the positives and the negatives separately and then using Theorem <a href="#n3-4-9">3.4.9</a>(c).</p>
+</section>
+
+<h3 id="s3-4-7"><span class="num">3.4.7</span> Applications <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box ex" id="n3-4-22" aria-labelledby="hn3-4-22"><h4 id="hn3-4-22">Example 3.4.22 (Integer applications). <span class="gd" title="Added for MATH 141 Guiding Document standard 18">GD&nbsp;18</span></h4>
+<p>The temperature at 6&nbsp;a.m. is $-8^\circ$F and rises $15^\circ$ by noon: $-8+15=7^\circ$F. A diver rises from $-42$&thinsp;m to $-17$&thinsp;m, a change of $-17-(-42)=25$&thinsp;m upward. A checking account holding $\dollar{}35$ has a $\dollar{}60$ charge: <span class="nw">$35+(-60)=-25$,</span> an overdraft of <span class="nw">$\dollar{}25$.</span></p>
+</section>
+
+<nav class="pager" aria-label="Chapters"><a href="chapter-2.html">&larr; Chapter 2</a><a href="#contents">Back to contents &uarr;</a><a href="chapter-4.html">Chapter 4 &rarr;</a></nav>
+</main>
+<footer>MATH 141 · Ryan Pennell · Ivy Tech Community College, Bloomington. Following Bassarear &amp; Moss, <em>Mathematics for Elementary School Teachers</em>, 7th ed.</footer>
+</body>
+</html>

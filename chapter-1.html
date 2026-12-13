@@ -7,7 +7,7 @@
 <meta name="description" content="MATH 141 lecture notes, Chapter 1 (Foundations for Learning Mathematics), as an accessible web page: definitions, theorems with proofs, strategies and examples.">
 <script>
 MathJax = {
-  tex: { inlineMath: [['$','$'], ['\\(','\\)']], macros: { N:'\\mathbb{N}', W:'\\mathbb{W}', Z:'\\mathbb{Z}', Q:'\\mathbb{Q}', R:'\\mathbb{R}', card:['n(#1)',1], GCF:'\\operatorname{GCF}', LCM:'\\operatorname{LCM}' } },
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], macros: { N:'\\mathbb{N}', W:'\\mathbb{W}', Z:'\\mathbb{Z}', Q:'\\mathbb{Q}', R:'\\mathbb{R}', card:['n(#1)',1], GCF:'\\operatorname{GCF}', LCM:'\\operatorname{LCM}', dollar:'\\$' } },
   output: { linebreaks: { inline: true } }
 };
 </script>
@@ -58,9 +58,14 @@ MathJax = {
   .supp { color:#8a4b00; }
   .gd { font-family:system-ui,sans-serif; font-size:.75rem; color:#0b5e5e; border:1px solid #0b5e5e; border-radius:4px; padding:0 .3rem; font-weight:600; }
   ol.alpha { list-style:lower-alpha; } ol.alpha li::marker { content:"(" counter(list-item, lower-alpha) ") "; }
+  .sc { font-variant:small-caps; }
+  figure { margin:1.2rem 0; text-align:center; }
+  figure img { width:100%; height:auto; }
+  figcaption { font-size:.95rem; color:var(--muted); margin-top:.4rem; text-align:left; }
+  .tablewrap mjx-container, .tablewrap mjx-container * { white-space:nowrap !important; }
   .tablewrap { overflow-x:auto; }
   table { border-collapse:collapse; margin:.6rem 0 .8rem; }
-  th, td { border-bottom:1px solid var(--line); padding:.35rem .9rem; text-align:left; }
+  th, td { border-bottom:1px solid var(--line); padding:.35rem .9rem; text-align:left; white-space:nowrap; }
   thead th { border-bottom:2px solid var(--ink); font-weight:600; font-family:system-ui,sans-serif; font-size:.95rem; }
   a { color:var(--accent); }
   :focus-visible { outline:3px solid #f2b705; outline-offset:2px; }
@@ -401,7 +406,7 @@ A model of two staircases of tiles fitted together into a $100\times 101$ rectan
 (b) Of $40$ students, $30$ take at least one of art, music, or drama: $18$ take art, $15$ music, $12$ drama, $7$ art and music, $5$ art and drama, and $4$ music and drama. If $x$ take all three, Theorem <a href="#n1-2-20">1.2.20</a> gives <span class="nw">$30=18+15+12-7-5-4+x$,</span> so <span class="nw">$x=1$,</span> and $10$ students take none of the three.</p>
 </section>
 
-<div class="pager"><a href="./">&larr; All chapters</a><a href="#contents">Back to contents &uarr;</a></div>
+<nav class="pager" aria-label="Chapters"><a href="./">&larr; All chapters</a><a href="#contents">Back to contents &uarr;</a><a href="chapter-2.html">Chapter 2 &rarr;</a></nav>
 </main>
 <footer>MATH 141 · Ryan Pennell · Ivy Tech Community College, Bloomington. Following Bassarear &amp; Moss, <em>Mathematics for Elementary School Teachers</em>, 7th ed.</footer>
 </body>

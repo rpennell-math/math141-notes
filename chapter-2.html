@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2: The Number System · MATH 141 Lecture Notes</title>
+<meta name="description" content="MATH 141 lecture notes, Chapter 2 (The Number System), as an accessible web page: definitions, theorems with proofs, strategies and examples.">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], macros: { N:'\\mathbb{N}', W:'\\mathbb{W}', Z:'\\mathbb{Z}', Q:'\\mathbb{Q}', R:'\\mathbb{R}', card:['n(#1)',1], GCF:'\\operatorname{GCF}', LCM:'\\operatorname{LCM}', dollar:'\\$' } },
+  output: { linebreaks: { inline: true } }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+<style>
+  :root { --ink:#1d2433; --muted:#545d6e; --line:#e3e6ec; --bg:#fafbfc; --accent:#006648; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  .skip { position:absolute; left:-999px; top:0; background:#fff; color:var(--accent); padding:.5rem 1rem; z-index:10; font-family:system-ui,sans-serif; }
+  .skip:focus { left:1rem; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  header { background:#006648; color:#fff; padding:2.4rem 1.25rem 2rem; }
+  .wrap { max-width:800px; margin:0 auto; }
+  header .course { font-family:system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; font-size:.85rem; margin:0; }
+  header a { color:#fff; }
+  header h1 { font-size:2.1rem; margin:.3rem 0 .4rem; font-weight:normal; }
+  header p { margin:.2rem 0; }
+  .btns { margin-top:1.2rem; display:flex; gap:.75rem; flex-wrap:wrap; }
+  .btn { font-family:system-ui,sans-serif; display:inline-block; padding:.6rem 1.05rem; border-radius:6px; text-decoration:none; font-weight:600; font-size:.95rem; }
+  .btn.primary { background:#fff; color:#006648; }
+  .btn.ghost { border:1px solid #fff; color:#fff; }
+  main { padding:1.6rem 1.25rem 3rem; font-size:1.07rem; }
+  nav.toc, .key { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.9rem 1.25rem; margin-bottom:1.2rem; font-size:.97rem; }
+  nav.toc h2, .key h2 { font-family:system-ui,sans-serif; font-size:.85rem; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin:0 0 .4rem; font-weight:600; border:0; padding:0; }
+  nav.toc ol { margin:0; padding-left:0; list-style:none; }
+  nav.toc ol ol { padding-left:1.4rem; }
+  .nw { white-space:nowrap; }
+  nav.toc ol ol { columns:2; column-gap:2rem; font-size:.93rem; }
+  @media (max-width:600px) { nav.toc ol ol { columns:1; } }
+  .key ul { margin:0; padding-left:1.2rem; }
+  .key .sw { display:inline-block; width:.9rem; height:.9rem; border-radius:2px; vertical-align:-.1rem; margin-right:.3rem; border:1px solid; }
+  h2 { font-weight:normal; font-size:1.6rem; margin:2.4rem 0 .4rem; border-bottom:2px solid var(--accent); padding-bottom:.25rem; }
+  h3 { font-weight:normal; font-size:1.22rem; margin:1.8rem 0 .5rem; }
+  .num { font-family:system-ui,sans-serif; color:var(--accent); font-size:.85em; margin-right:.35rem; }
+  a.up { font-family:system-ui,sans-serif; font-size:.8rem; text-decoration:none; color:var(--muted); margin-left:.3rem; }
+  .box { background:var(--card); border:1px solid var(--line); border-left:5px solid; border-radius:6px; padding:.75rem 1.1rem .4rem; margin:1rem 0; scroll-margin-top:1rem; }
+  .box h4 { font-family:system-ui,sans-serif; font-size:.98rem; margin:0 0 .35rem; }
+  .box p { margin:.35rem 0 .55rem; }
+  .def   { border-left-color:#2b4c9b; background:#f6f8fd; } .def h4 { color:#2b4c9b; }
+  .thm   { border-left-color:#8a2323; background:#fdf7f7; } .thm h4 { color:#8a2323; }
+  .ax    { border-left-color:#8a4b00; background:#fdf8f1; } .ax h4 { color:#8a4b00; }
+  .alg   { border-left-color:#1f6b33; background:#f5faf6; } .alg h4 { color:#1f6b33; }
+  .model { border-left-color:#6b7280; background:#f6f7f8; } .model h4 { color:#4b5563; }
+  .ex, .rem { border-left-color:#c3c8d1; } .ex h4, .rem h4 { color:var(--muted); }
+  .proof { margin:-.3rem 0 1.2rem 1.1rem; }
+  .proof p { margin:.3rem 0; }
+  .qed { margin-left:.4rem; }
+  .supp { color:#8a4b00; }
+  .gd { font-family:system-ui,sans-serif; font-size:.75rem; color:#0b5e5e; border:1px solid #0b5e5e; border-radius:4px; padding:0 .3rem; font-weight:600; }
+  ol.alpha { list-style:lower-alpha; } ol.alpha li::marker { content:"(" counter(list-item, lower-alpha) ") "; }
+  .sc { font-variant:small-caps; }
+  figure { margin:1.2rem 0; text-align:center; }
+  figure img { width:100%; height:auto; }
+  figcaption { font-size:.95rem; color:var(--muted); margin-top:.4rem; text-align:left; }
+  .tablewrap mjx-container, .tablewrap mjx-container * { white-space:nowrap !important; }
+  .tablewrap { overflow-x:auto; }
+  table { border-collapse:collapse; margin:.6rem 0 .8rem; }
+  th, td { border-bottom:1px solid var(--line); padding:.35rem .9rem; text-align:left; white-space:nowrap; }
+  thead th { border-bottom:2px solid var(--ink); font-weight:600; font-family:system-ui,sans-serif; font-size:.95rem; }
+  a { color:var(--accent); }
+  :focus-visible { outline:3px solid #f2b705; outline-offset:2px; }
+  mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin-top:2.5rem; font-family:system-ui,sans-serif; font-size:.95rem; }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; padding:0 1rem 2.5rem; font-family:system-ui,sans-serif; }
+  @media print { header { background:none; color:var(--ink); } header a, .btns, .skip, a.up { display:none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the notes</a>
+<header>
+  <div class="wrap">
+    <p class="course"><a href="./">&larr; MATH 141 Lecture Notes</a></p>
+    <p class="course">Chapter 2</p>
+    <h1>The Number System</h1>
+    <p>Ryan Pennell · Ivy Tech Community College, Bloomington</p>
+    <div class="btns">
+      <a class="btn primary" href="MATH141-Lecture-Notes.pdf#page=15">This chapter in the PDF</a>
+      <a class="btn ghost" href="./">All chapters</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="toc" id="contents" aria-labelledby="toc-h">
+<h2 id="toc-h">Contents</h2>
+<ol><li><a href="#s2-1">2.1 Whole Numbers</a><ol><li><a href="#s2-1-1">2.1.1 Grouping and Number Bases</a></li><li><a href="#s2-1-2">2.1.2 Ancient Numeration Systems</a></li><li><a href="#s2-1-3">2.1.3 Reading and Writing Numbers</a></li><li><a href="#s2-1-4">2.1.4 Rounding Numbers</a></li><li><a href="#s2-1-5">2.1.5 Models for Numeration</a></li></ol></li><li><a href="#s2-2">2.2 Fractions</a><ol><li><a href="#s2-2-1">2.2.1 Fraction Terminology</a></li><li><a href="#s2-2-2">2.2.2 Fraction Concepts</a></li><li><a href="#s2-2-3">2.2.3 Greatest Common Factor</a></li><li><a href="#s2-2-4">2.2.4 Equality of Fractions</a></li><li><a href="#s2-2-5">2.2.5 Least Common Multiple</a></li><li><a href="#s2-2-6">2.2.6 Common Denominators</a></li><li><a href="#s2-2-7">2.2.7 Density of Fractions</a></li><li><a href="#s2-2-8">2.2.8 Mixed Numbers and Improper Fractions</a></li><li><a href="#s2-2-9">2.2.9 Mental Calculations</a></li><li><a href="#s2-2-10">2.2.10 Estimation</a></li></ol></li><li><a href="#s2-3">2.3 Decimals, Integers, and Real Numbers</a><ol><li><a href="#s2-3-1">2.3.1 Decimals</a></li><li><a href="#s2-3-2">2.3.2 Models for Decimals</a></li><li><a href="#s2-3-3">2.3.3 Equality of Decimals</a></li><li><a href="#s2-3-4">2.3.4 Inequality of Decimals</a></li><li><a href="#s2-3-5">2.3.5 Rational Numbers</a></li><li><a href="#s2-3-6">2.3.6 Density of Rational Numbers</a></li><li><a href="#s2-3-7">2.3.7 Estimation</a></li><li><a href="#s2-3-8">2.3.8 Repeating Decimals</a></li><li><a href="#s2-3-9">2.3.9 Integers</a></li><li><a href="#s2-3-10">2.3.10 Uses of Integers</a></li><li><a href="#s2-3-11">2.3.11 Models for Integers</a></li><li><a href="#s2-3-12">2.3.12 Order of the Integers</a></li><li><a href="#s2-3-13">2.3.13 Irrational and Real Numbers</a></li><li><a href="#s2-3-14">2.3.14 Square Roots and Other Roots</a></li><li><a href="#s2-3-15">2.3.15 Real Numbers</a></li><li><a href="#s2-3-16">2.3.16 Properties of Real Numbers</a></li><li><a href="#s2-3-17">2.3.17 Operations with Irrational Numbers</a></li></ol></li></ol>
+</nav>
+
+<div class="key">
+<h2>How to read this page</h2>
+<ul>
+<li>Every numbered item is labeled by type (Definition, Theorem, Strategy, and so on). The colored edge repeats the label: <span class="sw" style="background:#f6f8fd;border-color:#2b4c9b"></span>definitions, <span class="sw" style="background:#fdf7f7;border-color:#8a2323"></span>theorems, <span class="sw" style="background:#f5faf6;border-color:#1f6b33"></span>algorithms and strategies, <span class="sw" style="background:#f6f7f8;border-color:#6b7280"></span>remarks on models and pedagogy.</li>
+<li><span class="supp">&#9733;</span> marks a supplementary item that is not in the textbook. <span class="gd">GD&nbsp;n</span> marks an item added for standard n of the MATH 141 Guiding Document.</li>
+<li>Math is written so screen readers can read it aloud. Right-click (or long-press) any formula for zoom and speech options.</li>
+</ul>
+</div>
+
+<h2 id="s2-1"><span class="num">2.1</span> Whole Numbers</h2>
+
+<section class="box def" id="n2-1-1" aria-labelledby="hn2-1-1"><h4 id="hn2-1-1">Definition 2.1.1 (Whole numbers).</h4>
+<p>The <em>whole numbers</em> are the numbers of elements of finite sets: $\W=\{\card{A} : A \text{ a finite set}\}=\{0,1,2,3,\dots\}$ (Definition <a href="MATH141-Lecture-Notes.pdf" title="Opens the PDF notes">1.2.5</a>). The <em>natural</em> (counting) numbers are <span class="nw">$\N=\W\setminus\{0\}$.</span></p>
+</section>
+
+<section class="box def" id="n2-1-2" aria-labelledby="hn2-1-2"><h4 id="hn2-1-2">Definition 2.1.2 (Number vs. numeral; numeration system).</h4>
+<p>A <em>number</em> is an abstract quantity. A <em>numeral</em> is a written symbol that names a number (&ldquo;<span class="nw">$5$&rdquo;,</span> &ldquo;V&rdquo;, and &ldquo;<span class="nw">$10_{\text{five}}$&rdquo;</span> are three numerals for one number). A <em>numeration system</em> is a logically organized collection of numerals, with rules for combining symbols to name numbers.</p>
+</section>
+
+<h3 id="s2-1-1"><span class="num">2.1.1</span> Grouping and Number Bases <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n2-1-3" aria-labelledby="hn2-1-3"><h4 id="hn2-1-3">Definition 2.1.3 (Base; grouping).</h4>
+<p>In a grouping system, objects are collected into groups of a fixed size <span class="nw">$b\ge2$.</span> Then groups of $b$ groups are formed, and so on. The fixed number $b$ is the <em>base</em>.</p>
+</section>
+
+<section class="box def" id="n2-1-4" aria-labelledby="hn2-1-4"><h4 id="hn2-1-4">Definition 2.1.4 (Positional numeration system; place value).</h4>
+<p>A numeration system is <em>positional</em> with base $b$ if the digit $d_k$ in the $k$th position from the right (counting from <span class="nw">$k=0$)</span> stands for <span class="nw">$d_k\cdot b^k$.</span> The numeral
+\[(d_nd_{n-1}\cdots d_1d_0)_b\quad\text{means}\quad d_nb^n+d_{n-1}b^{n-1}+\cdots+d_1b+d_0,\qquad 0\le d_k\le b-1.\]
+The power $b^k$ attached to a position is its <em>place value</em>. In base ten these are ones, tens, hundreds, and so on. Writing the sum on the right is called writing the number in <em>expanded form</em>.</p>
+</section>
+
+<section class="box def" id="n2-1-5" aria-labelledby="hn2-1-5"><h4 id="hn2-1-5">Definition 2.1.5 (Forms of a number). <span class="gd" title="Added for MATH 141 Guiding Document standard 1">GD&nbsp;1</span></h4>
+<p>A number can be written in several equivalent forms:</p>
+<ul><li><em>standard form</em>: the usual base-ten numeral, such as <span class="nw">$40{,}306.25$;</span></li><li><em>expanded form</em>: the sum of the values of its digits, <span class="nw">$40{,}000+300+6+0.2+0.05$,</span> or $4\times10{,}000+3\times100+6\times1+2\times\frac1{10}+5\times\frac1{100}$;</li><li><em>exponential notation</em> (expanded form with powers of ten): $4\times10^4+3\times10^2+6\times10^0+2\times10^{-1}+5\times10^{-2}$ (negative exponents are defined in Section 4.4);</li><li><em>word form</em>: &ldquo;forty thousand, three hundred six and twenty-five hundredths&rdquo;.</li></ul>
+</section>
+
+<section class="box thm" id="n2-1-6" aria-labelledby="hn2-1-6"><h4 id="hn2-1-6">Theorem 2.1.6 (Base-$b$ representation). <span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span></h4>
+<p>Let <span class="nw">$b\ge2$.</span> Every $N\in\N$ has a unique representation $N=\sum_{k=0}^{n}d_kb^k$ with digits $0\le d_k\le b-1$ and <span class="nw">$d_n\neq0$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> <em>Existence</em> (strong induction on <span class="nw">$N$).</span> If <span class="nw">$N&lt;b$,</span> take <span class="nw">$d_0=N$.</span> Otherwise, by the Division Algorithm (Theorem <a href="MATH141-Lecture-Notes.pdf#page=46" title="Opens the PDF notes">4.2.8</a>), $N=bq+d_0$ with $0\le d_0&lt;b$ and <span class="nw">$1\le q&lt;N$.</span> By the induction hypothesis <span class="nw">$q=\sum_j e_jb^j$,</span> so <span class="nw">$N=\sum_j e_jb^{j+1}+d_0$.</span>
+<em>Uniqueness</em>. Suppose two representations of $N$ differ, and let $k$ be the least position where they differ, with <span class="nw">$d_k&gt;d'_k$.</span> Subtract the common lower terms and divide by <span class="nw">$b^k$.</span> The difference <span class="nw">$d_k-d'_k$,</span> which lies between $1$ and <span class="nw">$b-1$,</span> must then be a multiple of <span class="nw">$b$,</span> which is impossible. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box alg" id="n2-1-7" aria-labelledby="hn2-1-7"><h4 id="hn2-1-7">Algorithm 2.1.7 (Converting base ten to base $b$).</h4>
+<p>Divide $N$ by $b$ and record the remainder. Then divide the quotient by $b$ and record the remainder, and repeat until the quotient is <span class="nw">$0$.</span> The remainders, read in reverse order, are the digits $d_0,d_1,\dots$ read from left to right as <span class="nw">$d_n\cdots d_0$.</span> (Converting from base $b$ to base ten: evaluate the expanded form.)</p>
+</section>
+
+<section class="box ex" id="n2-1-8" aria-labelledby="hn2-1-8"><h4 id="hn2-1-8">Example 2.1.8 (Converting to and from base five). <span class="gd" title="Added for MATH 141 Guiding Document standard 2">GD&nbsp;2</span></h4>
+<p>$213_{\text{five}}=2\cdot25+1\cdot5+3=58$. Conversely, <span class="nw">$58=5\cdot11+3$,</span> <span class="nw">$11=5\cdot2+1$,</span> and <span class="nw">$2=5\cdot0+2$.</span> Reading the remainders from last to first gives <span class="nw">$58=213_{\text{five}}$.</span></p>
+</section>
+
+<section class="box model" id="n2-1-9" aria-labelledby="hn2-1-9"><h4 id="hn2-1-9">Model & Pedagogy Remark 2.1.9 (Abacus model for base five). <span class="gd" title="Added for MATH 141 Guiding Document standard 2">GD&nbsp;2</span></h4>
+<p>An abacus for base five has one column of beads for each place value: units, fives, twenty-fives, one-hundred-twenty-fives. At most four beads in a column are in use. A fifth bead in a column is traded for one bead in the next column to the left. This is regrouping in base five, and it shows why the only digits are $0$ to <span class="nw">$4$.</span> Students read the beads as a base-five numeral (<span class="nw">$2$,</span> <span class="nw">$1$,</span> $3$ beads gives <span class="nw">$213_{\text{five}}$)</span> and then give its base-ten value (<span class="nw">$58$)</span> by evaluating the expanded form.</p>
+</section>
+
+<h3 id="s2-1-2"><span class="num">2.1.2</span> Ancient Numeration Systems <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n2-1-10" aria-labelledby="hn2-1-10"><h4 id="hn2-1-10">Definition 2.1.10 (Additive numeration system).</h4>
+<p>In an <em>additive</em> system, the number named by a numeral is the sum of the values of its symbols. Each symbol is repeated as many times as needed, and position carries no information.</p>
+</section>
+
+<section class="box rem" id="n2-1-11" aria-labelledby="hn2-1-11"><h4 id="hn2-1-11">Remark 2.1.11 (Systems studied in the text).</h4>
+<ul><li><strong>Egyptian</strong> (hieroglyphic, c. 3400 <span class="sc">bce</span>): additive, base ten, with separate symbols for <span class="nw">$1,10,10^2,\dots,10^6$.</span></li><li><strong>Roman</strong>: additive, with symbols I, V, X, L, C, D, M (<span class="nw">$1,5,10,50,100,500,1000$).</span> It adds a <em>subtractive principle</em>: a smaller symbol to the left of certain larger ones is subtracted (IV <span class="nw">$=4$,</span> IX <span class="nw">$=9$,</span> XL <span class="nw">$=40$,</span> XC <span class="nw">$=90$,</span> CD <span class="nw">$=400$,</span> CM <span class="nw">$=900$).</span> A bar over a numeral multiplies it by <span class="nw">$1000$.</span></li><li><strong>Babylonian</strong> (cuneiform): positional, base sixty, with additive symbols for the digits $1$&ndash;<span class="nw">$59$.</span> Early on it had no zero symbol, so numerals were ambiguous.</li><li><strong>Mayan</strong>: positional, mostly base twenty, written vertically, with a shell symbol for zero. The third place value is <span class="nw">$18\cdot20=360$,</span> not <span class="nw">$20^2$,</span> to fit the calendar.</li><li><strong>Hindu&ndash;Arabic</strong>: positional, base ten, with ten digits including <span class="nw">$0$.</span> It is the system in use today.</li></ul>
+</section>
+
+<section class="box rem" id="n2-1-12" aria-labelledby="hn2-1-12"><h4 id="hn2-1-12">Remark 2.1.12.</h4>
+<p>Positional notation with a zero symbol needs only finitely many symbols to name every whole number, and it makes algorithms (Chapters 3 and 4) possible, since operations act digit by digit on place values.</p>
+</section>
+
+<h3 id="s2-1-3"><span class="num">2.1.3</span> Reading and Writing Numbers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n2-1-13" aria-labelledby="hn2-1-13"><h4 id="hn2-1-13">Definition 2.1.13 (Periods).</h4>
+<p>Starting from the right, the digits of a base-ten numeral are grouped in threes called <em>periods</em>: units, thousands, millions, billions, trillions, and so on. A number is read by reading each three-digit period followed by its period name. The word &ldquo;and&rdquo; is reserved for the decimal point (Section 2.3).</p>
+</section>
+
+<h3 id="s2-1-4"><span class="num">2.1.4</span> Rounding Numbers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n2-1-14" aria-labelledby="hn2-1-14"><h4 id="hn2-1-14">Definition 2.1.14 (Rounding).</h4>
+<p>To <em>round</em> $N$ to the nearest $10^k$ (nearest ten, hundred, million, &hellip;) means to replace $N$ by the multiple of $10^k$ that is closest to <span class="nw">$N$.</span> Under the usual convention, if $N$ is exactly halfway, it rounds up.</p>
+</section>
+
+<section class="box alg" id="n2-1-15" aria-labelledby="hn2-1-15"><h4 id="hn2-1-15">Algorithm 2.1.15 (Rounding to place value $10^k$).</h4>
+<p>Look at the digit in position <span class="nw">$k-1$.</span> If it is $5$ or more, add $1$ to the digit in position $k$ (with regrouping if needed). In either case, replace all digits in positions $0,\dots,k-1$ with <span class="nw">$0$.</span></p>
+</section>
+
+<h3 id="s2-1-5"><span class="num">2.1.5</span> Models for Numeration <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box model" id="n2-1-16" aria-labelledby="hn2-1-16"><h4 id="hn2-1-16">Model & Pedagogy Remark 2.1.16 (Bundles of sticks and base-ten pieces).</h4>
+<p>The <em>bundle-of-sticks</em> model groups single sticks into bundles of ten and bundles of bundles. The <em>base-ten pieces</em> (units, longs, flats, cubes) are proportional models: a long is ten units, a flat is ten longs, and so on. Base-$b$ pieces work the same way with $b$ in place of ten. <em>Regrouping</em> means replacing one collection of pieces with another collection that represents the same number (for example, trading 10 units for 1 long). It is the physical counterpart of Theorem <a href="#n2-1-6">2.1.6</a>, and the basis of every &ldquo;carry&rdquo; and &ldquo;borrow&rdquo; in the algorithms that follow. The number line (a linear model) can be marked using the edges of the pieces, which connects the region model to the linear model.</p>
+</section>
+
+<h2 id="s2-2"><span class="num">2.2</span> Fractions</h2>
+
+<h3 id="s2-2-1"><span class="num">2.2.1</span> Fraction Terminology <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n2-2-1" aria-labelledby="hn2-2-1"><h4 id="hn2-2-1">Definition 2.2.1 (Fraction).</h4>
+<p>A <em>fraction</em> is a numeral of the form <span class="nw">$\dfrac{a}{b}$,</span> where $a,b\in\Z$ and <span class="nw">$b\neq0$.</span> Here $a$ is the <em>numerator</em> and $b$ the <em>denominator</em>. A <em>unit fraction</em> has numerator <span class="nw">$1$.</span> A <em>proper fraction</em> has <span class="nw">$|a|&lt;|b|$,</span> and an <em>improper fraction</em> has <span class="nw">$|a|\ge|b|$.</span></p>
+</section>
+
+<section class="box rem" id="n2-2-2" aria-labelledby="hn2-2-2"><h4 id="hn2-2-2">Remark 2.2.2.</h4>
+<p>Here $a$ and $b$ are integers. Later the notation $\frac ab$ is used for any real numbers with <span class="nw">$b\neq0$,</span> as in ratios (Section 5.1).</p>
+</section>
+
+<h3 id="s2-2-2"><span class="num">2.2.2</span> Fraction Concepts <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n2-2-3" aria-labelledby="hn2-2-3"><h4 id="hn2-2-3">Definition 2.2.3 (Three concepts of fraction).</h4>
+<ul><li><em>Part-to-whole</em>: $\frac ab$ (with <span class="nw">$a,b&gt;0$)</span> means $a$ of the $b$ equal parts of a whole. The denominator <em>names</em> the size of the parts, and the numerator <em>counts</em> them.</li><li><em>Fraction as quotient</em>: <span class="nw">$\frac ab=a\div b$,</span> the size of each share when $a$ wholes are shared equally among <span class="nw">$b$.</span></li><li><em>Ratio</em>: $\frac ab$ compares two quantities, $a$ to $b$ (Section 5.1).</li></ul>
+</section>
+
+<section class="box model" id="n2-2-4" aria-labelledby="hn2-2-4"><h4 id="hn2-2-4">Model & Pedagogy Remark 2.2.4 (Models for fractions).</h4>
+<p><em>Fraction Bars</em> and region models (circles, rectangles) show the part-to-whole concept with area. <em>Sets of dots</em> or objects show part-to-whole with a discrete whole: $\frac23$ of $12$ dots is $8$ dots. Number lines (unit intervals divided into $b$ equal parts) show fractions as <em>points</em> and <em>lengths</em>, which leads to the idea that a fraction is a single number. <em>Cuisenaire rods</em> show the ratio concept: the red rod is $\frac25$ of the yellow rod. A key teaching point is that the <em>whole must be specified</em>: &ldquo;<span class="nw">$\frac12$&rdquo;</span> of different wholes are different amounts.</p>
+</section>
+
+<h3 id="s2-2-3"><span class="num">2.2.3</span> Greatest Common Factor <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box rem" id="n2-2-5" aria-labelledby="hn2-2-5"><h4 id="hn2-2-5">Remark 2.2.5 (Placement in these notes).</h4>
+<p>The preface of the text says that number theory is integrated where it applies, with the greatest common factor connected to simplifying fractions. GCF and LCM are therefore placed in this section. Factors, divisibility, primes, and prime factorization, which their proofs use, are in Section&nbsp;4.2.</p>
+</section>
+
+<section class="box def" id="n2-2-6" aria-labelledby="hn2-2-6"><h4 id="hn2-2-6">Definition 2.2.6 (GCF; relatively prime).</h4>
+<p>For nonzero whole numbers <span class="nw">$a,b$,</span> the <em>greatest common factor</em> $\GCF(a,b)$ (also called the greatest common divisor, <span class="nw">$\gcd$)</span> is the largest number that divides both $a$ and <span class="nw">$b$.</span> The numbers are <em>relatively prime</em> if <span class="nw">$\GCF(a,b)=1$.</span></p>
+</section>
+
+<section class="box thm" id="n2-2-7" aria-labelledby="hn2-2-7"><h4 id="hn2-2-7">Theorem 2.2.7 (GCF from prime factorizations).</h4>
+<p>If $a=\prod p_i^{e_i}$ and $b=\prod p_i^{f_i}$ (over a common list of primes, with exponents <span class="nw">$\ge0$),</span> then
+\[\GCF(a,b)=\prod p_i^{\min(e_i,f_i)}.\]</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> By Theorem <a href="MATH141-Lecture-Notes.pdf#page=50" title="Opens the PDF notes">4.2.39</a>, a common factor has exponent at most $e_i$ and at most $f_i$ on each <span class="nw">$p_i$,</span> that is, at most <span class="nw">$\min(e_i,f_i)$.</span> The product with exactly these exponents is a common factor, and every other common factor divides it, so it is the greatest. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box alg" id="n2-2-8" aria-labelledby="hn2-2-8"><h4 id="hn2-2-8">Algorithm 2.2.8 (Methods for the GCF).</h4>
+<p>(1) <em>Intersection-of-sets method</em>: list the factors of each number, intersect the lists, and take the largest. (2) <em>Prime factorization method</em>: Theorem <a href="#n2-2-7">2.2.7</a>. (3) <em>Euclidean algorithm</em><span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span>: replace $(a,b)$ with <span class="nw">$(b,r)$,</span> where <span class="nw">$a=bq+r$,</span> until the remainder is <span class="nw">$0$.</span> The last nonzero remainder is <span class="nw">$\GCF(a,b)$.</span> This works because the common factors of $a$ and $b$ are exactly those of $b$ and $r=a-bq$ (Theorem <a href="MATH141-Lecture-Notes.pdf#page=47" title="Opens the PDF notes">4.2.21</a>).</p>
+</section>
+
+<h3 id="s2-2-4"><span class="num">2.2.4</span> Equality of Fractions <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n2-2-9" aria-labelledby="hn2-2-9"><h4 id="hn2-2-9">Definition 2.2.9 (Equality of fractions).</h4>
+<p>$\dfrac ab=\dfrac cd$ if and only if <span class="nw">$ad=bc$.</span></p>
+</section>
+
+<section class="box thm" id="n2-2-10" aria-labelledby="hn2-2-10"><h4 id="hn2-2-10">Theorem 2.2.10 (Fundamental Rule for Equality of Fractions).</h4>
+<p>For any fraction $\frac ab$ and any integer <span class="nw">$k\neq0$:</span> &emsp; <span class="nw">$\dfrac ab=\dfrac{ka}{kb}$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> $a(kb)=(ka)b$ by commutativity and associativity. Apply Definition <a href="#n2-2-9">2.2.9</a>. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box thm" id="n2-2-11" aria-labelledby="hn2-2-11"><h4 id="hn2-2-11">Theorem 2.2.11 (Equality is an equivalence relation).</h4>
+<p>Equality of fractions is reflexive, symmetric, and transitive. Hence every fraction belongs to a well-defined class of equal fractions, and that class is a <em>rational number</em> (Section 2.3).</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Reflexivity and symmetry follow from <span class="nw">$ab=ba$.</span> For transitivity, suppose $ad=bc$ and <span class="nw">$cf=de$,</span> with <span class="nw">$b,d,f\neq0$.</span> Then $(af)d=f(ad)=f(bc)=b(cf)=b(de)=(be)d$. Since <span class="nw">$d\neq0$,</span> cancellation (the zero-product property, Theorem <a href="MATH141-Lecture-Notes.pdf#page=55" title="Opens the PDF notes">4.4.12</a>(e)) gives <span class="nw">$af=be$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box def" id="n2-2-12" aria-labelledby="hn2-2-12"><h4 id="hn2-2-12">Definition 2.2.12 (Simplest form).</h4>
+<p>A fraction $\frac ab$ with $b&gt;0$ is in <em>lowest terms</em> (<em>simplest form</em>) if <span class="nw">$\GCF(|a|,b)=1$.</span> To <em>simplify</em> <span class="nw">$\frac ab$,</span> divide the numerator and denominator by $\GCF(|a|,|b|)$ (and make the denominator positive).</p>
+</section>
+
+<section class="box thm" id="n2-2-13" aria-labelledby="hn2-2-13"><h4 id="hn2-2-13">Theorem 2.2.13 (Lowest terms is unique).</h4>
+<p>Every fraction equals exactly one fraction in lowest terms.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> <em>Existence</em>: let <span class="nw">$g=\GCF(|a|,|b|)$.</span> Then $\frac ab=\frac{a/g}{b/g}$ by Theorem <a href="#n2-2-10">2.2.10</a>, and <span class="nw">$\GCF(|a|/g,|b|/g)=1$.</span> (If a prime divided both quotients, then $pg$ would be a larger common factor of $|a|$ and <span class="nw">$|b|$.)</span>
+<em>Uniqueness</em>: suppose $\frac ab=\frac cd$ are both in lowest terms with <span class="nw">$b,d&gt;0$.</span> Then <span class="nw">$ad=bc$.</span> Every prime power dividing $b$ divides $ad$ but shares no prime with <span class="nw">$a$,</span> so it divides $d$ (Lemma <a href="MATH141-Lecture-Notes.pdf" title="Opens the PDF notes">4.2.35</a>). Hence <span class="nw">$b\mid d$,</span> and by symmetry <span class="nw">$d\mid b$,</span> so <span class="nw">$b=d$,</span> and then <span class="nw">$a=c$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<h3 id="s2-2-5"><span class="num">2.2.5</span> Least Common Multiple <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n2-2-14" aria-labelledby="hn2-2-14"><h4 id="hn2-2-14">Definition 2.2.14 (LCM).</h4>
+<p>For nonzero whole numbers <span class="nw">$a,b$,</span> the <em>least common multiple</em> $\LCM(a,b)$ is the smallest <em>nonzero</em> number that is a multiple of both $a$ and <span class="nw">$b$.</span></p>
+</section>
+
+<section class="box thm" id="n2-2-15" aria-labelledby="hn2-2-15"><h4 id="hn2-2-15">Theorem 2.2.15 (LCM from prime factorizations).</h4>
+<p>With notation as in Theorem <a href="#n2-2-7">2.2.7</a>, $\LCM(a,b)=\prod p_i^{\max(e_i,f_i)}$. Moreover, every common multiple of $a$ and $b$ is a multiple of <span class="nw">$\LCM(a,b)$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> A nonzero number $m$ is a common multiple exactly when, for every <span class="nw">$i$,</span> its exponent on $p_i$ is at least $e_i$ and at least $f_i$ (Theorem <a href="MATH141-Lecture-Notes.pdf#page=50" title="Opens the PDF notes">4.2.39</a>). The least such number takes exactly $\max(e_i,f_i)$ on each $p_i$ and no other primes. It divides every common multiple. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box thm" id="n2-2-16" aria-labelledby="hn2-2-16"><h4 id="hn2-2-16">Theorem 2.2.16 (GCF&ndash;LCM product).</h4>
+<p>For nonzero whole numbers <span class="nw">$a,b$:</span> &emsp; $\GCF(a,b)\cdot\LCM(a,b)=a\cdot b$.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> For all real <span class="nw">$x,y$,</span> <span class="nw">$\min(x,y)+\max(x,y)=x+y$.</span> Apply this to the exponents in Theorems <a href="#n2-2-7">2.2.7</a> and <a href="#n2-2-15">2.2.15</a>. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box thm" id="n2-2-17" aria-labelledby="hn2-2-17"><h4 id="hn2-2-17">Corollary 2.2.17.</h4>
+<p>If $a$ and $b$ are relatively prime, then <span class="nw">$\LCM(a,b)=ab$.</span> Consequently, if $a\mid n$ and <span class="nw">$b\mid n$,</span> then <span class="nw">$ab\mid n$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> The first statement is Theorem <a href="#n2-2-16">2.2.16</a> with <span class="nw">$\GCF=1$.</span> For the second, $n$ is a common multiple of $a$ and <span class="nw">$b$,</span> so $\LCM(a,b)=ab$ divides $n$ (Theorem <a href="#n2-2-15">2.2.15</a>). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box model" id="n2-2-18" aria-labelledby="hn2-2-18"><h4 id="hn2-2-18">Model & Pedagogy Remark 2.2.18 (Linear models for GCF and LCM).</h4>
+<p>With rods, $\GCF(a,b)$ is the longest rod that exactly measures both an $a$-rod and a $b$-rod (a common unit of measure). $\LCM(a,b)$ is the shortest length that a train of $a$-rods and a train of $b$-rods both reach exactly. On a number line, the LCM is the first point (after <span class="nw">$0$)</span> where jumps of $a$ and jumps of $b$ land together. The text&rsquo;s &ldquo;star polygon&rdquo; activity uses the same idea. Joining every $k$th of $n$ points around a circle visits $\frac{n}{\GCF(n,k)}$ points before returning to the start, which is $\frac{\LCM(n,k)}{k}$ jumps by Theorem <a href="#n2-2-16">2.2.16</a>.</p>
+</section>
+
+<section class="box alg" id="n2-2-19" aria-labelledby="hn2-2-19"><h4 id="hn2-2-19">Algorithm 2.2.19 (Venn-diagram and T-chart methods). <span class="gd" title="Added for MATH 141 Guiding Document standard 10">GD&nbsp;10</span></h4>
+<p>List each number&rsquo;s prime factors with repetition, for example $24=2\cdot2\cdot2\cdot3$ and <span class="nw">$36=2\cdot2\cdot3\cdot3$.</span> In a two-circle Venn diagram, put the shared factors (<span class="nw">$2,2,3$)</span> in the overlap and the remaining factors (another $2$ for <span class="nw">$24$,</span> another $3$ for <span class="nw">$36$)</span> in the outer parts. Then $\GCF$ is the product of the overlap, <span class="nw">$2\cdot2\cdot3=12$,</span> and $\LCM$ is the product of everything in the diagram, <span class="nw">$2\cdot2\cdot3\cdot2\cdot3=72$.</span> A T-chart with columns &ldquo;common&rdquo; and &ldquo;unique&rdquo; records the same sorting. This is Theorems <a href="#n2-2-7">2.2.7</a> and <a href="#n2-2-15">2.2.15</a>: the overlap holds the smaller exponents and the whole diagram the larger ones.</p>
+</section>
+
+<section class="box alg" id="n2-2-20" aria-labelledby="hn2-2-20"><h4 id="hn2-2-20">Algorithm 2.2.20 (Ladder (repeated division) method for two numbers). <span class="gd" title="Added for MATH 141 Guiding Document standard 10">GD&nbsp;10</span></h4>
+<p>Write the two numbers side by side. Divide both by a common prime factor and write the quotients below. Repeat until the two numbers have no common factor. The $\GCF$ is the product of the divisors down the side of the ladder, and the $\LCM$ is that product times the two numbers on the bottom row. For $24$ and <span class="nw">$36$:</span> divide by $2$ to get <span class="nw">$12,18$;</span> by $2$ to get <span class="nw">$6,9$;</span> by $3$ to get <span class="nw">$2,3$.</span> So $\GCF=2\cdot2\cdot3=12$ and <span class="nw">$\LCM=12\cdot2\cdot3=72$.</span></p>
+</section>
+
+<div class="proof"><p><em>Why the ladder works.</em> The ladder produces $a=g\,a'$ and <span class="nw">$b=g\,b'$,</span> where $g$ is the product of the divisors and <span class="nw">$\GCF(a',b')=1$.</span> Every common prime factor has been divided out, so <span class="nw">$\GCF(a,b)=g$.</span> By Theorem <a href="#n2-2-16">2.2.16</a>, <span class="nw">$\LCM(a,b)=\frac{ab}{g}=g\,a'b'$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box rem" id="n2-2-21" aria-labelledby="hn2-2-21"><h4 id="hn2-2-21">Remark 2.2.21 (Recognizing GCF and LCM problems). <span class="gd" title="Added for MATH 141 Guiding Document standard 10">GD&nbsp;10</span></h4>
+<p>A problem calls for the GCF when quantities are to be <em>split</em> into the largest possible identical groups with nothing left over. It calls for the LCM when repeating events or cycles must <em>line up</em> again, or when the smallest common amount is needed.</p>
+</section>
+
+<section class="box ex" id="n2-2-22" aria-labelledby="hn2-2-22"><h4 id="hn2-2-22">Example 2.2.22 (GCF and LCM applications). <span class="gd" title="Added for MATH 141 Guiding Document standard 10">GD&nbsp;10</span></h4>
+<p>(a) A teacher has $24$ pencils and $36$ erasers and wants identical supply kits that use every item. The greatest number of kits is <span class="nw">$\GCF(24,36)=12$,</span> each with $2$ pencils and $3$ erasers.
+(b) Two bells ring every $6$ and every $8$ minutes, and both ring at 9:00&nbsp;a.m. They next ring together after $\LCM(6,8)=24$ minutes, at 9:24&nbsp;a.m.
+(c) Hot dogs come in packs of $10$ and buns in packs of <span class="nw">$8$.</span> The fewest of each to buy with none left over is <span class="nw">$\LCM(10,8)=40$:</span> $4$ packs of hot dogs and $5$ packs of buns.</p>
+</section>
+
+<h3 id="s2-2-6"><span class="num">2.2.6</span> Common Denominators <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n2-2-23" aria-labelledby="hn2-2-23"><h4 id="hn2-2-23">Definition 2.2.23 (Common denominator; least common denominator).</h4>
+<p>Fractions $\frac ab$ and $\frac cd$ (with <span class="nw">$b,d&gt;0$)</span> have a <em>common denominator</em> $m$ if both can be rewritten with denominator <span class="nw">$m$.</span> That happens exactly when $m$ is a common multiple of $b$ and <span class="nw">$d$.</span> The <em>least common denominator</em> is <span class="nw">$\LCM(b,d)$.</span></p>
+</section>
+
+<section class="box thm" id="n2-2-24" aria-labelledby="hn2-2-24"><h4 id="hn2-2-24">Theorem 2.2.24 (Inequality of fractions).</h4>
+<p>For fractions with positive denominators, define $\frac ab&lt;\frac cd$ if and only if <span class="nw">$ad&lt;bc$.</span> This definition is independent of the representatives chosen, and agrees with comparing numerators over a common denominator: $\frac ab&lt;\frac cb\iff a&lt;c$.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> If $\frac ab=\frac{a'}{b'}$ with <span class="nw">$b'&gt;0$,</span> then <span class="nw">$a'b=ab'$.</span> Multiplying $ad&lt;bc$ by the positive number $b'$ gives <span class="nw">$ab'd&lt;bb'c$,</span> that is, <span class="nw">$a'bd&lt;bb'c$.</span> Dividing by $b&gt;0$ (Theorem <a href="#n2-3-29">2.3.29</a>(d)) gives <span class="nw">$a'd&lt;b'c$.</span> The common-denominator statement is the case <span class="nw">$d=b$,</span> since <span class="nw">$ab&lt;bc\iff a&lt;c$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box thm" id="n2-2-25" aria-labelledby="hn2-2-25"><h4 id="hn2-2-25">Theorem 2.2.25 (Benchmarks and same numerators). <span class="gd" title="Added for MATH 141 Guiding Document standard 3">GD&nbsp;3</span><span class="gd" title="Added for MATH 141 Guiding Document standard 12">GD&nbsp;12</span></h4>
+<p>Let $a,b,c,d$ be positive integers.</p>
+<ol class="alpha"><li>$\frac ab&lt;\frac12\iff 2a&lt;b$,  and  <span class="nw">$\frac ab&lt;1\iff a&lt;b$.</span></li><li>(Same numerator) $\frac ab&lt;\frac ac\iff c&lt;b$.</li><li>(Benchmark comparison) If $\frac ab&lt;\frac12&lt;\frac cd$, then <span class="nw">$\frac ab&lt;\frac cd$.</span></li><li>(Distance from <span class="nw">$1$)</span> If $\frac ab,\frac cd&lt;1$ and <span class="nw">$1-\frac ab&lt;1-\frac cd$,</span> then <span class="nw">$\frac ab&gt;\frac cd$.</span></li></ol>
+</section>
+
+<div class="proof"><p><em>Proof.</em> (a) and (b) are Theorem <a href="#n2-2-24">2.2.24</a>: <span class="nw">$a\cdot2&lt;b\cdot1$,</span>  <span class="nw">$a\cdot1&lt;b\cdot1$,</span> and <span class="nw">$ac&lt;ba\iff c&lt;b$.</span> (c) is transitivity, which follows from Theorem <a href="#n2-2-24">2.2.24</a> and transitivity in <span class="nw">$\Z$.</span> (d) Subtracting both sides from $1$ reverses the inequality (Theorem <a href="MATH141-Lecture-Notes.pdf#page=64" title="Opens the PDF notes">6.2.8</a>). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box alg" id="n2-2-26" aria-labelledby="hn2-2-26"><h4 id="hn2-2-26">Strategy 2.2.26 (Comparing fractions by reasoning first). <span class="gd" title="Added for MATH 141 Guiding Document standard 12">GD&nbsp;12</span></h4>
+<p>Before computing, try these in order: (1) same denominator, compare the numerators (<span class="nw">$\frac58&lt;\frac78$);</span> (2) same numerator, the smaller denominator gives the larger fraction (<span class="nw">$\frac34&gt;\frac35$);</span> (3) the benchmarks $0,\frac12,1$ (<span class="nw">$\frac35&gt;\frac12&gt;\frac49$,</span> so <span class="nw">$\frac35&gt;\frac49$;</span> and $\frac49$ is closest to <span class="nw">$\frac12$);</span> (4) distance from $1$ ($\frac56$ is $\frac16$ from $1$ and $\frac45$ is $\frac15$ from <span class="nw">$1$,</span> and <span class="nw">$\frac16&lt;\frac15$,</span> so <span class="nw">$\frac56&gt;\frac45$).</span> Then confirm with common denominators or cross products (Theorem <a href="#n2-2-24">2.2.24</a>). For $\frac47$ and <span class="nw">$\frac59$:</span> <span class="nw">$4\cdot9=36&gt;35=7\cdot5$,</span> so <span class="nw">$\frac47&gt;\frac59$.</span> For $\frac23$ and <span class="nw">$\frac46$:</span> <span class="nw">$2\cdot6=12=3\cdot4$,</span> so they are equal.</p>
+</section>
+
+<h3 id="s2-2-7"><span class="num">2.2.7</span> Density of Fractions <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box thm" id="n2-2-27" aria-labelledby="hn2-2-27"><h4 id="hn2-2-27">Theorem 2.2.27 (Density).</h4>
+<p>Between any two unequal fractions there is another fraction. If $\frac ab&lt;\frac cd$ with <span class="nw">$b,d&gt;0$,</span> then
+\[\frac ab&lt;\frac{a+c}{b+d}&lt;\frac cd\qquad\text{and}\qquad \frac ab&lt;\frac12\Big(\frac ab+\frac cd\Big)&lt;\frac cd.\]
+Consequently, between any two fractions there are infinitely many fractions.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> For the mediant: <span class="nw">$a(b+d)&lt;b(a+c)\iff ad&lt;bc$,</span> which is true. Similarly <span class="nw">$(a+c)d&lt;(b+d)c\iff ad&lt;bc$.</span> For the average, rewrite over the common denominator <span class="nw">$2bd$:</span> the comparison becomes <span class="nw">$2ad&lt;ad+bc&lt;2bc$,</span> which holds. Repeating the construction gives infinitely many fractions. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box rem" id="n2-2-28" aria-labelledby="hn2-2-28"><h4 id="hn2-2-28">Remark 2.2.28.</h4>
+<p>Density contrasts with <span class="nw">$\Z$,</span> where there is no integer between $3$ and <span class="nw">$4$,</span> and there is a <em>next</em> integer. No fraction has a &ldquo;next&rdquo; fraction.</p>
+</section>
+
+<h3 id="s2-2-8"><span class="num">2.2.8</span> Mixed Numbers and Improper Fractions <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n2-2-29" aria-labelledby="hn2-2-29"><h4 id="hn2-2-29">Definition 2.2.29 (Mixed number).</h4>
+<p>A <em>mixed number</em> $q\tfrac rb$ (with <span class="nw">$q,r,b\in\W$,</span> <span class="nw">$0&lt;r&lt;b$)</span> denotes <span class="nw">$q+\frac rb$.</span></p>
+</section>
+
+<section class="box alg" id="n2-2-30" aria-labelledby="hn2-2-30"><h4 id="hn2-2-30">Algorithm 2.2.30 (Converting between forms).</h4>
+<p>Improper to mixed: for <span class="nw">$a,b&gt;0$,</span> apply the Division Algorithm <span class="nw">$a=bq+r$.</span> Then <span class="nw">$\frac ab=q\frac rb$,</span> or simply $q$ if <span class="nw">$r=0$.</span> Mixed to improper: <span class="nw">$q\frac rb=\frac{qb+r}{b}$.</span></p>
+</section>
+
+<section class="box model" id="n2-2-31" aria-labelledby="hn2-2-31"><h4 id="hn2-2-31">Model & Pedagogy Remark 2.2.31 (Modelling mixed numbers and improper fractions). <span class="gd" title="Added for MATH 141 Guiding Document standard 11">GD&nbsp;11</span></h4>
+<p>With fraction strips or an area model, $2\frac14$ is two whole strips and one quarter strip. Cutting each whole strip into fourths gives $4+4+1=9$ fourths, so <span class="nw">$2\frac14=\frac94$,</span> which is the computation <span class="nw">$\frac{qb+r}{b}$.</span> In the other direction, $\frac{11}3$ is eleven thirds. Grouping them into wholes of three thirds gives $3$ wholes with $2$ thirds left over, so <span class="nw">$\frac{11}3=3\frac23$.</span> This is the measurement concept of division, <span class="nw">$11=3\cdot3+2$.</span> On a number line, count $11$ jumps of $\frac13$ from <span class="nw">$0$;</span> the third, sixth, and ninth jumps land on <span class="nw">$1$,</span> <span class="nw">$2$,</span> and <span class="nw">$3$,</span> and two more jumps reach <span class="nw">$3\frac23$.</span></p>
+</section>
+
+<h3 id="s2-2-9"><span class="num">2.2.9</span> Mental Calculations <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box alg" id="n2-2-32" aria-labelledby="hn2-2-32"><h4 id="hn2-2-32">Strategy 2.2.32.</h4>
+<p>Use equal quotients (Theorem <a href="#n2-2-10">2.2.10</a>) to rename fractions in convenient terms. Find a fraction of a quantity by dividing by the denominator and then multiplying by the numerator: $\frac34$ of $28$ is <span class="nw">$3\times7=21$.</span> Use benchmarks such as <span class="nw">$0$,</span> <span class="nw">$\frac12$,</span> and <span class="nw">$1$.</span></p>
+</section>
+
+<h3 id="s2-2-10"><span class="num">2.2.10</span> Estimation <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box rem" id="n2-2-33" aria-labelledby="hn2-2-33"><h4 id="hn2-2-33">Remark 2.2.33.</h4>
+<p>Estimate by comparing with benchmarks (<span class="nw">$\frac{7}{15}\approx\frac12$,</span> since $7.5$ is half of <span class="nw">$15$),</span> by rounding mixed numbers to the nearest whole number, or with compatible numbers: $\frac{5}{8}\times 31\approx\frac58\times32=20$.</p>
+</section>
+
+<h2 id="s2-3"><span class="num">2.3</span> Decimals, Integers, and Real Numbers</h2>
+
+<h3 id="s2-3-1"><span class="num">2.3.1</span> Decimals <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n2-3-1" aria-labelledby="hn2-3-1"><h4 id="hn2-3-1">Definition 2.3.1 (Decimal; place values; decimal places).</h4>
+<p>A (finite or <em>terminating</em>) <em>decimal</em> is a numeral
+\[d_n\cdots d_1d_0\,.\,d_{-1}d_{-2}\cdots d_{-m}\quad\text{meaning}\quad \sum_{k=-m}^{n} d_k10^{k},\qquad d_k\in\{0,\dots,9\}.\]
+The <em>decimal point</em> separates the whole-number part from the fractional part. The place values to the right of the point are the decreasing powers $10^{-1}=\frac1{10}$ (tenths), $10^{-2}$ (hundredths), $10^{-3}$ (thousandths), and so on, with <span class="nw">$10^{-k}=\frac{1}{10^k}$.</span> The number of digits to the right of the point, <span class="nw">$m$,</span> is the number of <em>decimal places</em>. &ldquo;Decimal&rdquo; comes from the Latin <em>decem</em>, ten.</p>
+</section>
+
+<section class="box thm" id="n2-3-2" aria-labelledby="hn2-3-2"><h4 id="hn2-3-2">Theorem 2.3.2 (Decimals as fractions).</h4>
+<p>A decimal with $m$ decimal places equals <span class="nw">$\dfrac{N}{10^m}$,</span> where $N$ is the whole number obtained by deleting the decimal point.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Multiply the expanded form by <span class="nw">$10^m/10^m$.</span> Each term $d_k10^k$ becomes <span class="nw">$d_k10^{k+m}/10^m$,</span> and the numerators $\sum d_k10^{k+m}$ form the base-ten expansion of <span class="nw">$N$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box rem" id="n2-3-3" aria-labelledby="hn2-3-3"><h4 id="hn2-3-3">Remark 2.3.3.</h4>
+<p>A decimal is read by reading $N$ followed by the place value of the last digit: $3.047$ is &ldquo;three <em>and</em> forty-seven thousandths&rdquo;. Negative powers satisfy the laws of exponents (Theorem <a href="MATH141-Lecture-Notes.pdf#page=45" title="Opens the PDF notes">4.1.30</a>) for all integer exponents when $10^{-k}$ is defined as <span class="nw">$1/10^k$.</span></p>
+</section>
+
+<h3 id="s2-3-2"><span class="num">2.3.2</span> Models for Decimals <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box model" id="n2-3-4" aria-labelledby="hn2-3-4"><h4 id="hn2-3-4">Model & Pedagogy Remark 2.3.4 (Decimal Squares and number lines).</h4>
+<p><em>Decimal Squares</em> are unit squares divided into <span class="nw">$10$,</span> <span class="nw">$100$,</span> or $1000$ equal parts, with some parts shaded. They show a decimal as a part-to-whole fraction with a power-of-ten denominator, and they make comparisons and equalities visible: $0.4$ and $0.40$ cover the same area. Base-ten pieces can also model decimals if the <em>flat</em> is declared to be the unit, so that a long is $0.1$ and a small cube is <span class="nw">$0.01$.</span> This shows that place value depends on which piece is chosen as <span class="nw">$1$.</span> On the number line, $[0,1]$ is divided into tenths, each tenth into hundredths, and so on.</p>
+</section>
+
+<h3 id="s2-3-3"><span class="num">2.3.3</span> Equality of Decimals <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box thm" id="n2-3-5" aria-labelledby="hn2-3-5"><h4 id="hn2-3-5">Theorem 2.3.5 (Annexing zeros).</h4>
+<p>Appending zeros to the right of the last digit after the decimal point does not change the value: $0.d_{-1}\cdots d_{-m}=0.d_{-1}\cdots d_{-m}0\cdots0$.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> By Theorem <a href="#n2-3-2">2.3.2</a> and Theorem <a href="#n2-2-10">2.2.10</a>, $\frac{N}{10^m}=\frac{N\cdot10^j}{10^{m+j}}$. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<h3 id="s2-3-4"><span class="num">2.3.4</span> Inequality of Decimals <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box thm" id="n2-3-6" aria-labelledby="hn2-3-6"><h4 id="hn2-3-6">Theorem 2.3.6 (Place Value Test for Inequality).</h4>
+<p>Write two positive decimals with the same number of decimal places (annexing zeros) and align them by place value. The one with the greater digit in the first position (from the left) where they differ is the greater number.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Suppose the decimals agree above position <span class="nw">$k$,</span> and <span class="nw">$d_k&gt;e_k$.</span> The remaining parts satisfy $\sum_{j&lt;k}e_j10^j\le\sum_{j&lt;k}9\cdot10^j&lt;10^k$. (The sum is $10^k-10^{-m}$ for $m$ decimal places.) So
+$\sum_{j\le k}e_j10^j&lt;e_k10^k+10^k\le d_k10^k\le\sum_{j\le k}d_j10^j$. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box rem" id="n2-3-7" aria-labelledby="hn2-3-7"><h4 id="hn2-3-7">Remark 2.3.7.</h4>
+<p>A common error is to think that $0.25&gt;0.4$ &ldquo;because <span class="nw">$25&gt;4$&rdquo;.</span> Annexing a zero (<span class="nw">$0.40$)</span> or comparing tenths digits first (<span class="nw">$2&lt;4$)</span> corrects it. The test is the decimal analogue of comparing whole numbers digit by digit.</p>
+</section>
+
+<section class="box alg" id="n2-3-8" aria-labelledby="hn2-3-8"><h4 id="hn2-3-8">Algorithm 2.3.8 (Rounding decimals). <span class="gd" title="Added for MATH 141 Guiding Document standard 1">GD&nbsp;1</span></h4>
+<p>To round a decimal to the nearest tenth, hundredth, or thousandth (place value <span class="nw">$10^{-k}$),</span> look at the digit one place to the right of that place. If it is $5$ or more, add $1$ to the digit in the rounding place, regrouping if needed. In either case, drop every digit to the right of the rounding place. We write $\approx$ (the guiding document writes <span class="nw">$\cong$)</span> for &ldquo;is approximately equal to&rdquo;. For example, $3.14159\approx3.142$ to the nearest thousandth, and $2.996\approx3.00$ to the nearest hundredth (with regrouping). Trailing zeros are kept to show the place rounded to.</p>
+</section>
+
+<section class="box ex" id="n2-3-9" aria-labelledby="hn2-3-9"><h4 id="hn2-3-9">Example 2.3.9 (A decimal between two decimals, on a number line). <span class="gd" title="Added for MATH 141 Guiding Document standard 3">GD&nbsp;3</span></h4>
+<p>Find a number between $1.4142133$ and <span class="nw">$1.41422$,</span> and plot all three. Annexing zeros gives <span class="nw">$1.4142133&lt;x&lt;1.4142200$,</span> so $x=1.414215$ works. The two given numbers first differ in the hundred-thousandths place, so draw a number line from $1.41421$ to $1.41422$ with eleven tick marks at the millionths $1.414210,1.414211,\dots,1.414220$. Then $1.4142133$ lies between the ticks $1.414213$ and <span class="nw">$1.414214$,</span> about a third of the way along; $1.414215$ lies on a tick; and $1.41422$ is the right endpoint. The tick marks follow the base-ten structure, but the numbers need not land on them.</p>
+</section>
+
+<h3 id="s2-3-5"><span class="num">2.3.5</span> Rational Numbers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n2-3-10" aria-labelledby="hn2-3-10"><h4 id="hn2-3-10">Definition 2.3.10 (Rational number).</h4>
+<p>A <em>rational number</em> is a number that can be written as $\frac ab$ with $a,b\in\Z$ and <span class="nw">$b\neq0$.</span> Formally, it is an equivalence class of fractions under Definition <a href="#n2-2-9">2.2.9</a> (Theorem <a href="#n2-2-11">2.2.11</a>). The set of rational numbers is <span class="nw">$\Q$.</span></p>
+</section>
+
+<section class="box thm" id="n2-3-11" aria-labelledby="hn2-3-11"><h4 id="hn2-3-11">Theorem 2.3.11 (Terminating decimals).</h4>
+<p>A rational number $\frac ab$ in lowest terms (with <span class="nw">$b&gt;0$)</span> can be written as a terminating decimal if and only if the prime factorization of $b$ contains no primes other than $2$ and <span class="nw">$5$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> (<span class="nw">$\Leftarrow$)</span> If <span class="nw">$b=2^i5^j$,</span> let <span class="nw">$m=\max(i,j)$.</span> Then $\frac ab=\frac{a\cdot2^{m-i}5^{m-j}}{10^m}$, which is a terminating decimal by Theorem <a href="#n2-3-2">2.3.2</a>.
+(<span class="nw">$\Rightarrow$)</span> If <span class="nw">$\frac ab=\frac{N}{10^m}$,</span> then <span class="nw">$a\cdot10^m=bN$,</span> so <span class="nw">$b\mid a\cdot10^m$.</span> Since <span class="nw">$\GCF(a,b)=1$,</span> every prime factor of $b$ divides $10^m=2^m5^m$ (Lemma <a href="MATH141-Lecture-Notes.pdf" title="Opens the PDF notes">4.2.35</a>), so it is $2$ or <span class="nw">$5$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box def" id="n2-3-12" aria-labelledby="hn2-3-12"><h4 id="hn2-3-12">Definition 2.3.12 (Repeating decimal; repetend).</h4>
+<p>An infinite decimal is <em>repeating</em> (<em>periodic</em>) if, from some point on, a block of digits repeats forever. The repeating block is the <em>repetend</em>, and its length is the <em>period</em>. We write $0.1\overline{36}=0.1363636\ldots$.</p>
+</section>
+
+<section class="box thm" id="n2-3-13" aria-labelledby="hn2-3-13"><h4 id="hn2-3-13">Theorem 2.3.13 (Rationals have terminating or repeating expansions).</h4>
+<p>Every rational number has a decimal expansion that either terminates or repeats. If $\frac ab$ is in lowest terms with <span class="nw">$b&gt;0$,</span> the period is at most <span class="nw">$b-1$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Long division of $a$ by $b$ produces, at each step after the decimal point, a remainder $r$ with $0\le r&lt;b$ (Theorem <a href="MATH141-Lecture-Notes.pdf#page=46" title="Opens the PDF notes">4.2.8</a>). The next digit and remainder are determined by <span class="nw">$10r=bq+r'$.</span> If some remainder is <span class="nw">$0$,</span> the expansion terminates. Otherwise only the $b-1$ values $1,\dots,b-1$ are possible, so by the pigeonhole principle some remainder recurs within $b$ steps. From then on the digits repeat, with period at most <span class="nw">$b-1$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<h3 id="s2-3-6"><span class="num">2.3.6</span> Density of Rational Numbers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box thm" id="n2-3-14" aria-labelledby="hn2-3-14"><h4 id="hn2-3-14">Theorem 2.3.14 (Density of $\Q$).</h4>
+<p>Between any two distinct rational numbers there is another rational number, and hence infinitely many.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> This is Theorem <a href="#n2-2-27">2.2.27</a>. In decimal form, between $0.37$ and $0.38$ lie <span class="nw">$0.371,0.372,\dots$,</span> and between any two of those lie further decimals. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<h3 id="s2-3-7"><span class="num">2.3.7</span> Estimation <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box rem" id="n2-3-15" aria-labelledby="hn2-3-15"><h4 id="hn2-3-15">Remark 2.3.15.</h4>
+<p>Decimals are estimated by rounding to a chosen place value (using the rounding rule of Section 2.1), by front-end estimation, and by replacing a decimal with a nearby simple fraction: <span class="nw">$0.326\approx\frac13$,</span> <span class="nw">$0.74\approx\frac34$.</span></p>
+</section>
+
+<h3 id="s2-3-8"><span class="num">2.3.8</span> Repeating Decimals <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box thm" id="n2-3-16" aria-labelledby="hn2-3-16"><h4 id="hn2-3-16">Lemma 2.3.16 (Geometric series). <span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span></h4>
+<p>If <span class="nw">$|r|&lt;1$,</span> then $\sum_{k=0}^{\infty}ar^k=\dfrac{a}{1-r}$.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> $S_n=\sum_{k=0}^{n-1}ar^k$ satisfies <span class="nw">$S_n-rS_n=a-ar^n$,</span> so <span class="nw">$S_n=\frac{a(1-r^n)}{1-r}$.</span> Since <span class="nw">$r^n\to0$,</span> the partial sums converge to <span class="nw">$\frac a{1-r}$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box def" id="n2-3-17" aria-labelledby="hn2-3-17"><h4 id="hn2-3-17">Definition 2.3.17 (Value of an infinite decimal). <span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span></h4>
+<p>The infinite decimal $d_n\cdots d_0.d_{-1}d_{-2}\cdots$ denotes the limit of its terminating truncations, $\lim_{m\to\infty}\sum_{k=-m}^{n}d_k10^k$. The limit always exists, by the completeness of $\R$ (Axiom <a href="#n2-3-46">2.3.46</a>).</p>
+</section>
+
+<section class="box thm" id="n2-3-18" aria-labelledby="hn2-3-18"><h4 id="hn2-3-18">Theorem 2.3.18 (Repeating decimals are rational).</h4>
+<p>Every repeating decimal represents a rational number. Specifically, if $x=0.\overline{c_1c_2\cdots c_p}$, then <span class="nw">$x=\dfrac{C}{10^p-1}$,</span> where $C$ is the whole number <span class="nw">$c_1c_2\cdots c_p$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> $x=C\cdot10^{-p}+C\cdot10^{-2p}+\cdots=\dfrac{C\cdot10^{-p}}{1-10^{-p}}=\dfrac{C}{10^p-1}$ by Lemma <a href="#n2-3-16">2.3.16</a>. A decimal that repeats only after a non-repeating initial block is a rational number plus $10^{-j}$ times such an <span class="nw">$x$,</span> and $\Q$ is closed under these operations. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box alg" id="n2-3-19" aria-labelledby="hn2-3-19"><h4 id="hn2-3-19">Algorithm 2.3.19 (Converting a repeating decimal to a fraction).</h4>
+<p>Let $x$ be the decimal, with a repetend of length $p$ that begins after $j$ decimal places. Compute <span class="nw">$10^{j+p}x-10^jx$.</span> The repeating tails cancel, which leaves a terminating decimal, and $x$ equals that decimal divided by <span class="nw">$10^{j+p}-10^j$.</span> Example: <span class="nw">$x=0.1\overline{36}$,</span> so $1000x-10x=136.\overline{36}-1.\overline{36}=135$, and <span class="nw">$x=\frac{135}{990}=\frac{3}{22}$.</span></p>
+</section>
+
+<section class="box thm" id="n2-3-20" aria-labelledby="hn2-3-20"><h4 id="hn2-3-20">Corollary 2.3.20.</h4>
+<p>A number is rational if and only if its decimal expansion terminates or repeats (Theorems <a href="#n2-3-13">2.3.13</a> and <a href="#n2-3-18">2.3.18</a>). Every terminating decimal also has a second expansion ending in repeating <span class="nw">$9$&rsquo;</span>s. For example, $0.\overline{9}=\frac{9}{9}=1$ and <span class="nw">$2.4\overline{9}=2.5$.</span></p>
+</section>
+
+<h3 id="s2-3-9"><span class="num">2.3.9</span> Integers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n2-3-21" aria-labelledby="hn2-3-21"><h4 id="hn2-3-21">Definition 2.3.21 (Integers; opposite).</h4>
+<p>For each <span class="nw">$n\in\N$,</span> introduce a new number <span class="nw">$-n$,</span> the <em>negative</em> of <span class="nw">$n$.</span> The <em>integers</em> are
+\[\Z=\{\dots,-3,-2,-1,0,1,2,3,\dots\}=\{-n:n\in\N\}\cup\W.\]
+The integers $1,2,3,\dots$ are <em>positive</em> (sometimes written <span class="nw">$^+3$).</span> The integers $-1,-2,\dots$ are <em>negative</em> (sometimes written with a raised sign, <span class="nw">$^-3$,</span> to distinguish the sign from the operation of subtraction). $0$ is neither positive nor negative. Each integer $a$ has an <em>opposite</em> <span class="nw">$-a$:</span> the opposite of $n$ is <span class="nw">$-n$,</span> the opposite of $-n$ is <span class="nw">$n$,</span> and <span class="nw">$-0=0$.</span></p>
+</section>
+
+<section class="box def" id="n2-3-22" aria-labelledby="hn2-3-22"><h4 id="hn2-3-22">Definition 2.3.22 (Absolute value). <span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span></h4>
+<p>$|a|=a$ if $a\ge0$ and $|a|=-a$ if <span class="nw">$a&lt;0$.</span> It is the distance from $a$ to $0$ on the number line.</p>
+</section>
+
+<h3 id="s2-3-10"><span class="num">2.3.10</span> Uses of Integers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box rem" id="n2-3-23" aria-labelledby="hn2-3-23"><h4 id="hn2-3-23">Remark 2.3.23.</h4>
+<p>Integers model quantities with a direction or sign relative to a reference point: temperatures above and below zero, elevations above and below sea level, gains and losses, credits and debts, and time before and after an event.</p>
+</section>
+
+<h3 id="s2-3-11"><span class="num">2.3.11</span> Models for Integers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box model" id="n2-3-24" aria-labelledby="hn2-3-24"><h4 id="hn2-3-24">Model & Pedagogy Remark 2.3.24 (Black and red chips; number lines).</h4>
+<p>In the <em>chip model</em>, a black chip is $+1$ (a credit) and a red chip is $-1$ (a debt). A black&ndash;red pair is a <em>zero pair</em>, with value <span class="nw">$0$.</span> An integer is represented by any collection whose net count (black minus red) equals it, so every integer has infinitely many representations. This mirrors the formal construction of $\Z$ as equivalence classes of pairs of whole numbers. In the <em>number-line model</em>, integers are equally spaced points: positives to the right of (or above) <span class="nw">$0$,</span> negatives to the left (or below). Opposites are mirror images in <span class="nw">$0$.</span></p>
+</section>
+
+<section class="box ax" id="n2-3-25" aria-labelledby="hn2-3-25"><h4 id="hn2-3-25">Axiom 2.3.25 (Arithmetic of $\Z$).</h4>
+<p>There are operations $+$ and $\times$ on $\Z$ that agree with the whole-number operations on $\W$ and satisfy, for all <span class="nw">$a,b,c\in\Z$:</span>
+closure; commutativity and associativity of $+$ and <span class="nw">$\times$;</span> distributivity <span class="nw">$a(b+c)=ab+ac$;</span> identities $a+0=a$ and <span class="nw">$a\cdot1=a$;</span> and <em>additive inverses</em> <span class="nw">$a+(-a)=0$.</span></p>
+</section>
+
+<section class="box rem" id="n2-3-26" aria-labelledby="hn2-3-26"><h4 id="hn2-3-26">Remark 2.3.26.</h4>
+<p>The text motivates these operations with models, not axioms. Axiom <a href="#n2-3-25">2.3.25</a> records the properties the text lists under &ldquo;Properties of Integers&rdquo;. The sign rules below are then <em>theorems</em>, forced by the requirement that the familiar properties of $\W$ continue to hold. (A construction of $\Z$ from pairs of whole numbers proves the axiom, but that is beyond these notes.)</p>
+</section>
+
+<h3 id="s2-3-12"><span class="num">2.3.12</span> Order of the Integers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box rem" id="n2-3-27" aria-labelledby="hn2-3-27"><h4 id="hn2-3-27">Remark 2.3.27.</h4>
+<p>The order is placed here with the other properties of the integers. The proof of Theorem <a href="#n2-3-29">2.3.29</a> uses subtraction and the sign rules, which are proved in Sections 3.4 and 4.4.</p>
+</section>
+
+<section class="box def" id="n2-3-28" aria-labelledby="hn2-3-28"><h4 id="hn2-3-28">Definition 2.3.28 (Order on $\Z$).</h4>
+<p>For <span class="nw">$m,n\in\Z$,</span> $m&lt;n$ if there is a <em>positive</em> integer $k$ with $m+k=n$ (equivalently, $n-m$ is positive). On the number line, $m&lt;n$ means $m$ lies to the left of <span class="nw">$n$.</span></p>
+</section>
+
+<section class="box thm" id="n2-3-29" aria-labelledby="hn2-3-29"><h4 id="hn2-3-29">Theorem 2.3.29 (Order properties of $\Z$).</h4>
+<p>For <span class="nw">$a,b,c\in\Z$:</span></p>
+<ol class="alpha"><li>(Trichotomy) exactly one of <span class="nw">$a&lt;b$,</span> <span class="nw">$a=b$,</span> $a&gt;b$ holds;</li><li>(Transitivity) $a&lt;b$ and $b&lt;c$ imply <span class="nw">$a&lt;c$;</span></li><li><span class="nw">$a&lt;b\Rightarrow a+c&lt;b+c$;</span></li><li>if <span class="nw">$c&gt;0$,</span> then <span class="nw">$a&lt;b\Rightarrow ac&lt;bc$;</span></li><li>if <span class="nw">$c&lt;0$,</span> then <span class="nw">$a&lt;b\Rightarrow ac&gt;bc$;</span></li><li>$-b&lt;-a$ whenever <span class="nw">$a&lt;b$.</span></li></ol>
+</section>
+
+<div class="proof"><p><em>Proof.</em> The positive integers are closed under $+$ and $\times$ (they form <span class="nw">$\N$),</span> and every integer is exactly one of positive, zero, or negative. (a) follows by applying this to <span class="nw">$b-a$.</span> (b) $c-a=(c-b)+(b-a)$ is a sum of positives. (c) <span class="nw">$(b+c)-(a+c)=b-a$.</span> (d) $bc-ac=(b-a)c$ is a product of positives. (e) $ac-bc=(b-a)(-c)$ is a product of positives. (f) <span class="nw">$(-a)-(-b)=b-a$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box ex" id="n2-3-30" aria-labelledby="hn2-3-30"><h4 id="hn2-3-30">Example 2.3.30 (Comparing negative decimals on a number line). <span class="gd" title="Added for MATH 141 Guiding Document standard 3">GD&nbsp;3</span></h4>
+<p>To compare $-1.26$ and <span class="nw">$-0.89$,</span> mark a number line in tenths from $-2$ to <span class="nw">$0$.</span> The number $-1.26$ lies between $-1.3$ and <span class="nw">$-1.2$,</span> to the left of <span class="nw">$-1$,</span> while $-0.89$ lies between $-0.9$ and <span class="nw">$-0.8$,</span> to the right of <span class="nw">$-1$.</span> The number farther left is smaller, so <span class="nw">$-1.26&lt;-0.89$.</span> This agrees with the rule of Theorem <a href="#n2-3-29">2.3.29</a>(f), which holds for all real numbers: $0.89&lt;1.26$ implies <span class="nw">$-1.26&lt;-0.89$.</span> In terms of absolute value, of two negative numbers the one with the larger absolute value is the smaller number.</p>
+</section>
+
+<h3 id="s2-3-13"><span class="num">2.3.13</span> Irrational and Real Numbers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box thm" id="n2-3-31" aria-labelledby="hn2-3-31"><h4 id="hn2-3-31">Theorem 2.3.31 (Pythagorean Theorem).</h4>
+<p>In a right triangle with legs of lengths $a$ and $b$ and hypotenuse of length <span class="nw">$c$:</span> &emsp; <span class="nw">$a^2+b^2=c^2$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Arrange four copies of the triangle inside a square of side $a+b$ so that their hypotenuses form an inner quadrilateral. Its sides all have length <span class="nw">$c$,</span> and its angles are right angles because the two acute angles of the triangle sum to <span class="nw">$90^\circ$.</span> So the inner figure is a square of side <span class="nw">$c$.</span> Comparing areas,
+\[(a+b)^2=4\cdot\tfrac12ab+c^2\quad\Longrightarrow\quad a^2+2ab+b^2=2ab+c^2\quad\Longrightarrow\quad a^2+b^2=c^2.\] <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box thm" id="n2-3-32" aria-labelledby="hn2-3-32"><h4 id="hn2-3-32">Theorem 2.3.32 (Converse). <span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span></h4>
+<p>If a triangle has sides $a,b,c$ with <span class="nw">$a^2+b^2=c^2$,</span> then the angle opposite $c$ is a right angle.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Construct a right triangle with legs $a$ and <span class="nw">$b$.</span> Its hypotenuse is $\sqrt{a^2+b^2}=c$ by Theorem <a href="#n2-3-31">2.3.31</a>. The two triangles are congruent by SSS, so the angle opposite $c$ is a right angle. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box rem" id="n2-3-33" aria-labelledby="hn2-3-33"><h4 id="hn2-3-33">Remark 2.3.33.</h4>
+<p>A <em>Pythagorean triple</em> is a triple of whole numbers with <span class="nw">$a^2+b^2=c^2$,</span> such as $(3,4,5)$ or <span class="nw">$(5,12,13)$.</span> The text notes that Egyptian surveyors used a rope knotted in $3$&ndash;$4$&ndash;$5$ proportions to form right angles, and that a Babylonian tablet records an accurate value of <span class="nw">$\sqrt2$.</span> A right isosceles triangle with legs $1$ has hypotenuse <span class="nw">$\sqrt2$.</span> This is where the Pythagoreans met a length that is not a ratio of whole numbers.</p>
+</section>
+
+<h3 id="s2-3-14"><span class="num">2.3.14</span> Square Roots and Other Roots <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n2-3-34" aria-labelledby="hn2-3-34"><h4 id="hn2-3-34">Definition 2.3.34 (Square root; principal square root).</h4>
+<p>A <em>square root</em> of $b\ge0$ is a number $x$ with <span class="nw">$x^2=b$.</span> Every $b&gt;0$ has two square roots, one positive and one negative. The <em>principal square root</em> $\sqrt b$ is the non-negative one, so $\sqrt b\ge0$ and <span class="nw">$(\sqrt b)^2=b$.</span> The symbol $\sqrt{\ }$ is the <em>radical sign</em>.</p>
+</section>
+
+<section class="box def" id="n2-3-35" aria-labelledby="hn2-3-35"><h4 id="hn2-3-35">Definition 2.3.35 ($n$th root).</h4>
+<p>For $b&gt;0$ and <span class="nw">$n\in\N$,</span> the (principal) <em>$n$th root</em> $\sqrt[n]{b}$ is the positive number $x$ with <span class="nw">$x^n=b$.</span> For odd <span class="nw">$n$,</span> $\sqrt[n]{b}$ is also defined for <span class="nw">$b&lt;0$,</span> as the unique real $x$ with <span class="nw">$x^n=b$.</span></p>
+</section>
+
+<section class="box thm" id="n2-3-36" aria-labelledby="hn2-3-36"><h4 id="hn2-3-36">Theorem 2.3.36 (Existence and uniqueness of roots). <span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span></h4>
+<p>For every $b&gt;0$ and <span class="nw">$n\in\N$,</span> there is exactly one positive real $x$ with <span class="nw">$x^n=b$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> <em>Uniqueness</em>: if <span class="nw">$0&lt;x&lt;y$,</span> then $x^n&lt;y^n$ by repeated use of Theorem <a href="#n2-3-29">2.3.29</a>(d) (valid in any ordered field). <em>Existence</em> needs completeness (Axiom <a href="#n2-3-46">2.3.46</a>). Let <span class="nw">$x=\sup\{t&gt;0:t^n&lt;b\}$.</span> If $x^n&lt;b$ or <span class="nw">$x^n&gt;b$,</span> a slightly larger or smaller number would contradict the choice of $x$ as the supremum. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box thm" id="n2-3-37" aria-labelledby="hn2-3-37"><h4 id="hn2-3-37">Theorem 2.3.37 (Irrationality of $\sqrt2$).</h4>
+<p>$\sqrt2$ is not a rational number.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Suppose $\sqrt2=\frac ab$ in lowest terms. Then <span class="nw">$a^2=2b^2$,</span> so $a^2$ is even, and therefore $a$ is even (the square of an odd number is odd). Write <span class="nw">$a=2k$.</span> Then <span class="nw">$4k^2=2b^2$,</span> so <span class="nw">$b^2=2k^2$,</span> and $b$ is even too. This contradicts <span class="nw">$\GCF(a,b)=1$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box thm" id="n2-3-38" aria-labelledby="hn2-3-38"><h4 id="hn2-3-38">Theorem 2.3.38 (Generalization). <span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span></h4>
+<p>For <span class="nw">$n\in\N$,</span> $\sqrt n$ is rational if and only if $n$ is a perfect square.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> If $\sqrt n=\frac ab$ with <span class="nw">$\GCF(a,b)=1$,</span> then <span class="nw">$a^2=nb^2$.</span> Any prime dividing $b$ would divide <span class="nw">$a^2$,</span> and therefore <span class="nw">$a$,</span> which is impossible. So $b=1$ and <span class="nw">$n=a^2$.</span> By the Fundamental Theorem of Arithmetic, this is equivalent to every exponent in the factorization of $n$ being even. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box thm" id="n2-3-39" aria-labelledby="hn2-3-39"><h4 id="hn2-3-39">Theorem 2.3.39 (Properties of square roots).</h4>
+<p>For <span class="nw">$a,b\ge0$:</span> &emsp; (a) <span class="nw">$\sqrt a\cdot\sqrt b=\sqrt{ab}$;</span> &emsp; (b) $\dfrac{\sqrt a}{\sqrt b}=\sqrt{\dfrac ab}$ for <span class="nw">$b&gt;0$;</span> &emsp; (c)<span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span> $\sqrt{a^2}=|a|$ for every real <span class="nw">$a$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> (a) $\sqrt a\sqrt b\ge0$ and $(\sqrt a\sqrt b)^2=(\sqrt a)^2(\sqrt b)^2=ab$. By uniqueness of the principal root, <span class="nw">$\sqrt a\sqrt b=\sqrt{ab}$.</span> (b) The same argument works. (c) $|a|\ge0$ and <span class="nw">$|a|^2=a^2$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box rem" id="n2-3-40" aria-labelledby="hn2-3-40"><h4 id="hn2-3-40">Remark 2.3.40.</h4>
+<p>In general <span class="nw">$\sqrt{a+b}\neq\sqrt a+\sqrt b$:</span> for example, <span class="nw">$\sqrt{9+16}=5\neq 7$.</span> A radical is <em>simplified</em> by factoring out perfect squares with (a): $\sqrt{72}=\sqrt{36}\sqrt2=6\sqrt2$.</p>
+</section>
+
+<section class="box alg" id="n2-3-41" aria-labelledby="hn2-3-41"><h4 id="hn2-3-41">Algorithm 2.3.41 (Approximating $\sqrt b$).</h4>
+<p><em>Guess and check / bisection</em>: find consecutive integers (then tenths, then hundredths) whose squares bracket <span class="nw">$b$.</span> <em>Divide and average</em><span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span> (Babylonian or Heron&rsquo;s method): from a guess <span class="nw">$x_0&gt;0$,</span> iterate $x_{n+1}=\frac12\big(x_n+\frac{b}{x_n}\big)$. The iterates converge rapidly to <span class="nw">$\sqrt b$,</span> roughly doubling the number of correct digits at each step.</p>
+</section>
+
+<h3 id="s2-3-15"><span class="num">2.3.15</span> Real Numbers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n2-3-42" aria-labelledby="hn2-3-42"><h4 id="hn2-3-42">Definition 2.3.42 (Irrational number; real numbers).</h4>
+<p>An <em>irrational number</em> is a number whose decimal expansion is infinite and non-repeating. Equivalently (by Theorems <a href="#n2-3-13">2.3.13</a> and <a href="#n2-3-18">2.3.18</a>), it is a real number that is not rational. The <em>real numbers</em> $\R$ are the rational numbers together with the irrational numbers. Equivalently, they are all decimals, finite or infinite.</p>
+</section>
+
+<section class="box ex" id="n2-3-43" aria-labelledby="hn2-3-43"><h4 id="hn2-3-43">Example 2.3.43.</h4>
+<p>$0.101001000100001\ldots$ (with one more $0$ in each block) is irrational, since its pattern never becomes periodic. So are <span class="nw">$\sqrt2$,</span> <span class="nw">$\sqrt[3]{5}$,</span> and <span class="nw">$\pi$.</span></p>
+</section>
+
+<section class="box thm" id="n2-3-44" aria-labelledby="hn2-3-44"><h4 id="hn2-3-44">Theorem 2.3.44 (The number sets are nested). <span class="gd" title="Added for MATH 141 Guiding Document standard 20">GD&nbsp;20</span></h4>
+<p>$\N\subsetneq\W\subsetneq\Z\subsetneq\Q\subsetneq\R$, and $\R$ is the disjoint union of $\Q$ and the set of irrational numbers.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Each inclusion holds by construction: <span class="nw">$\W=\N\cup\{0\}$,</span> $\Z$ adds the negatives, every integer $n$ equals the fraction <span class="nw">$\frac n1$,</span> and every rational number is real. Each inclusion is proper, because <span class="nw">$0\in\W\setminus\N$,</span> <span class="nw">$-1\in\Z\setminus\W$,</span> <span class="nw">$\frac12\in\Q\setminus\Z$,</span> and $\sqrt2\in\R\setminus\Q$ (Theorem <a href="#n2-3-37">2.3.37</a>). The last claim is the definition of an irrational number. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<figure><img src="fig/ch2-fig1.svg" alt="Nested-sets diagram of the number system. A rectangle labeled R, real numbers, contains an oval labeled Q, rational. Inside Q is an oval labeled Z, integers; inside Z is an oval labeled W, whole; inside W is an oval labeled N: 1, 2, 3, and so on. Sample numbers: 0 sits in W but outside N; negative 3 sits in Z but outside W; one half and negative 0.75 sit in Q but outside Z; the irrational numbers square root of 2 and pi sit in R outside Q." style="max-width:520px"></figure>
+
+<section class="box ex" id="n2-3-45" aria-labelledby="hn2-3-45"><h4 id="hn2-3-45">Example 2.3.45 (Classifying numbers; estimating square roots). <span class="gd" title="Added for MATH 141 Guiding Document standard 20">GD&nbsp;20</span></h4>
+<p>$-7$ is an integer (hence rational and real) but not a whole number. $0.\overline{36}=\frac4{11}$ is rational but not an integer. $\sqrt{49}=7$ is a natural number. $\sqrt{50}$ is irrational, and $49&lt;50&lt;64$ puts it between $7$ and <span class="nw">$8$.</span> Since <span class="nw">$7.5^2=56.25&gt;50$,</span> we have <span class="nw">$\sqrt{50}&lt;7.5$,</span> so $\sqrt{50}$ rounds to <span class="nw">$7$,</span> the nearest whole number.</p>
+</section>
+
+<h3 id="s2-3-16"><span class="num">2.3.16</span> Properties of Real Numbers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box ax" id="n2-3-46" aria-labelledby="hn2-3-46"><h4 id="hn2-3-46">Axiom 2.3.46 (Real number properties).</h4>
+<p>$\R$ satisfies the eleven field properties of Theorem <a href="MATH141-Lecture-Notes.pdf#page=56" title="Opens the PDF notes">4.4.19</a>, and it is ordered. In addition, it has the <strong>Completeness Property</strong>: every line segment can be measured by a real number. Equivalently, every nonempty set of reals that is bounded above has a least upper bound. With completeness, every point on the number line corresponds to a real number, and every real number corresponds to a point.</p>
+</section>
+
+<section class="box rem" id="n2-3-47" aria-labelledby="hn2-3-47"><h4 id="hn2-3-47">Remark 2.3.47.</h4>
+<p>Completeness is the property that $\Q$ lacks. The diagonal of a unit square has no rational length (Theorem <a href="#n2-3-37">2.3.37</a>), so the rational points leave &ldquo;holes&rdquo; in the line even though $\Q$ is dense.</p>
+</section>
+
+<h3 id="s2-3-17"><span class="num">2.3.17</span> Operations with Irrational Numbers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box thm" id="n2-3-48" aria-labelledby="hn2-3-48"><h4 id="hn2-3-48">Theorem 2.3.48 (Rational and irrational).</h4>
+<p>Let $r\in\Q$ and let $x$ be irrational. Then (a) $r+x$ is irrational, and (b) if <span class="nw">$r\neq0$,</span> $rx$ is irrational.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> (a) If <span class="nw">$r+x=s\in\Q$,</span> then <span class="nw">$x=s-r\in\Q$,</span> since $\Q$ is closed under subtraction. That is a contradiction. (b) If <span class="nw">$rx=s\in\Q$,</span> then <span class="nw">$x=s\cdot\frac1r\in\Q$,</span> again a contradiction. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box rem" id="n2-3-49" aria-labelledby="hn2-3-49"><h4 id="hn2-3-49">Remark 2.3.49.</h4>
+<p>The irrational numbers are <em>not</em> closed under $+$ or <span class="nw">$\times$:</span> $\sqrt2+(-\sqrt2)=0$ and <span class="nw">$\sqrt2\cdot\sqrt2=2$.</span></p>
+</section>
+
+<section class="box def" id="n2-3-50" aria-labelledby="hn2-3-50"><h4 id="hn2-3-50">Definition 2.3.50 (Rationalizing the denominator).</h4>
+<p><em>Rationalizing the denominator</em> means rewriting a quotient with an irrational denominator as an equal quotient with a rational denominator. This is done with the Fundamental Rule (multiplying the numerator and denominator by the same nonzero number). Examples: $\dfrac{3}{\sqrt2}=\dfrac{3\sqrt2}{2}$, and <span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span> $\dfrac{1}{\sqrt3+1}=\dfrac{\sqrt3-1}{(\sqrt3+1)(\sqrt3-1)}=\dfrac{\sqrt3-1}{2}$.</p>
+</section>
+
+<nav class="pager" aria-label="Chapters"><a href="chapter-1.html">&larr; Chapter 1</a><a href="#contents">Back to contents &uarr;</a><a href="chapter-3.html">Chapter 3 &rarr;</a></nav>
+</main>
+<footer>MATH 141 · Ryan Pennell · Ivy Tech Community College, Bloomington. Following Bassarear &amp; Moss, <em>Mathematics for Elementary School Teachers</em>, 7th ed.</footer>
+</body>
+</html>

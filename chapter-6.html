@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6: Algebraic Thinking · MATH 141 Lecture Notes</title>
+<meta name="description" content="MATH 141 lecture notes, Chapter 6 (Algebraic Thinking), as an accessible web page: definitions, theorems with proofs, strategies and examples.">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], macros: { N:'\\mathbb{N}', W:'\\mathbb{W}', Z:'\\mathbb{Z}', Q:'\\mathbb{Q}', R:'\\mathbb{R}', card:['n(#1)',1], GCF:'\\operatorname{GCF}', LCM:'\\operatorname{LCM}', dollar:'\\$' } },
+  output: { linebreaks: { inline: true } }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+<style>
+  :root { --ink:#1d2433; --muted:#545d6e; --line:#e3e6ec; --bg:#fafbfc; --accent:#006648; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  .skip { position:absolute; left:-999px; top:0; background:#fff; color:var(--accent); padding:.5rem 1rem; z-index:10; font-family:system-ui,sans-serif; }
+  .skip:focus { left:1rem; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  header { background:#006648; color:#fff; padding:2.4rem 1.25rem 2rem; }
+  .wrap { max-width:800px; margin:0 auto; }
+  header .course { font-family:system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; font-size:.85rem; margin:0; }
+  header a { color:#fff; }
+  header h1 { font-size:2.1rem; margin:.3rem 0 .4rem; font-weight:normal; }
+  header p { margin:.2rem 0; }
+  .btns { margin-top:1.2rem; display:flex; gap:.75rem; flex-wrap:wrap; }
+  .btn { font-family:system-ui,sans-serif; display:inline-block; padding:.6rem 1.05rem; border-radius:6px; text-decoration:none; font-weight:600; font-size:.95rem; }
+  .btn.primary { background:#fff; color:#006648; }
+  .btn.ghost { border:1px solid #fff; color:#fff; }
+  main { padding:1.6rem 1.25rem 3rem; font-size:1.07rem; }
+  nav.toc, .key { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.9rem 1.25rem; margin-bottom:1.2rem; font-size:.97rem; }
+  nav.toc h2, .key h2 { font-family:system-ui,sans-serif; font-size:.85rem; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin:0 0 .4rem; font-weight:600; border:0; padding:0; }
+  nav.toc ol { margin:0; padding-left:0; list-style:none; }
+  nav.toc ol ol { padding-left:1.4rem; }
+  .nw { white-space:nowrap; }
+  nav.toc ol ol { columns:2; column-gap:2rem; font-size:.93rem; }
+  @media (max-width:600px) { nav.toc ol ol { columns:1; } }
+  .key ul { margin:0; padding-left:1.2rem; }
+  .key .sw { display:inline-block; width:.9rem; height:.9rem; border-radius:2px; vertical-align:-.1rem; margin-right:.3rem; border:1px solid; }
+  h2 { font-weight:normal; font-size:1.6rem; margin:2.4rem 0 .4rem; border-bottom:2px solid var(--accent); padding-bottom:.25rem; }
+  h3 { font-weight:normal; font-size:1.22rem; margin:1.8rem 0 .5rem; }
+  .num { font-family:system-ui,sans-serif; color:var(--accent); font-size:.85em; margin-right:.35rem; }
+  a.up { font-family:system-ui,sans-serif; font-size:.8rem; text-decoration:none; color:var(--muted); margin-left:.3rem; }
+  .box { background:var(--card); border:1px solid var(--line); border-left:5px solid; border-radius:6px; padding:.75rem 1.1rem .4rem; margin:1rem 0; scroll-margin-top:1rem; }
+  .box h4 { font-family:system-ui,sans-serif; font-size:.98rem; margin:0 0 .35rem; }
+  .box p { margin:.35rem 0 .55rem; }
+  .def   { border-left-color:#2b4c9b; background:#f6f8fd; } .def h4 { color:#2b4c9b; }
+  .thm   { border-left-color:#8a2323; background:#fdf7f7; } .thm h4 { color:#8a2323; }
+  .ax    { border-left-color:#8a4b00; background:#fdf8f1; } .ax h4 { color:#8a4b00; }
+  .alg   { border-left-color:#1f6b33; background:#f5faf6; } .alg h4 { color:#1f6b33; }
+  .model { border-left-color:#6b7280; background:#f6f7f8; } .model h4 { color:#4b5563; }
+  .ex, .rem { border-left-color:#c3c8d1; } .ex h4, .rem h4 { color:var(--muted); }
+  .proof { margin:-.3rem 0 1.2rem 1.1rem; }
+  .proof p { margin:.3rem 0; }
+  .qed { margin-left:.4rem; }
+  .supp { color:#8a4b00; }
+  .gd { font-family:system-ui,sans-serif; font-size:.75rem; color:#0b5e5e; border:1px solid #0b5e5e; border-radius:4px; padding:0 .3rem; font-weight:600; }
+  ol.alpha { list-style:lower-alpha; } ol.alpha li::marker { content:"(" counter(list-item, lower-alpha) ") "; }
+  .sc { font-variant:small-caps; }
+  figure { margin:1.2rem 0; text-align:center; }
+  figure img { width:100%; height:auto; }
+  figcaption { font-size:.95rem; color:var(--muted); margin-top:.4rem; text-align:left; }
+  .tablewrap mjx-container, .tablewrap mjx-container * { white-space:nowrap !important; }
+  .tablewrap { overflow-x:auto; }
+  table { border-collapse:collapse; margin:.6rem 0 .8rem; }
+  th, td { border-bottom:1px solid var(--line); padding:.35rem .9rem; text-align:left; white-space:nowrap; }
+  thead th { border-bottom:2px solid var(--ink); font-weight:600; font-family:system-ui,sans-serif; font-size:.95rem; }
+  a { color:var(--accent); }
+  :focus-visible { outline:3px solid #f2b705; outline-offset:2px; }
+  mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin-top:2.5rem; font-family:system-ui,sans-serif; font-size:.95rem; }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; padding:0 1rem 2.5rem; font-family:system-ui,sans-serif; }
+  @media print { header { background:none; color:var(--ink); } header a, .btns, .skip, a.up { display:none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the notes</a>
+<header>
+  <div class="wrap">
+    <p class="course"><a href="./">&larr; MATH 141 Lecture Notes</a></p>
+    <p class="course">Chapter 6</p>
+    <h1>Algebraic Thinking</h1>
+    <p>Ryan Pennell · Ivy Tech Community College, Bloomington</p>
+    <div class="btns">
+      <a class="btn primary" href="MATH141-Lecture-Notes.pdf#page=61">This chapter in the PDF</a>
+      <a class="btn ghost" href="./">All chapters</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="toc" id="contents" aria-labelledby="toc-h">
+<h2 id="toc-h">Contents</h2>
+<ol><li><a href="#s6-1">6.1 Understanding Patterns, Relations, and Functions</a><ol><li><a href="#s6-1-1">6.1.1 Finding a Pattern</a></li><li><a href="#s6-1-2">6.1.2 Patterns in Nature</a></li><li><a href="#s6-1-3">6.1.3 Number Patterns</a></li><li><a href="#s6-1-4">6.1.4 Functions</a></li></ol></li><li><a href="#s6-2">6.2 Representing and Analyzing Mathematical Situations and Structures Using Algebraic Symbols</a><ol><li><a href="#s6-2-1">6.2.1 Variables and Equations</a></li><li><a href="#s6-2-2">6.2.2 Solving Equations</a></li><li><a href="#s6-2-3">6.2.3 Solving Inequalities</a></li><li><a href="#s6-2-4">6.2.4 Using Algebra as a Problem-Solving Strategy</a></li></ol></li><li><a href="#s6-3">6.3 Using Mathematical Models to Represent and Understand Quantitative Relationships</a><ol><li><a href="#s6-3-1">6.3.1 Rectangular Coordinates</a></li><li><a href="#s6-3-2">6.3.2 Linear Functions and Slope</a></li></ol></li><li><a href="#s6-4">6.4 Analyzing Change in Various Contexts</a><ol><li><a href="#s6-4-1">6.4.1 Nonlinear Functions</a></li><li><a href="#s6-4-2">6.4.2 Interpreting Graphs</a></li></ol></li></ol>
+</nav>
+
+<div class="key">
+<h2>How to read this page</h2>
+<ul>
+<li>Every numbered item is labeled by type (Definition, Theorem, Strategy, and so on). The colored edge repeats the label: <span class="sw" style="background:#f6f8fd;border-color:#2b4c9b"></span>definitions, <span class="sw" style="background:#fdf7f7;border-color:#8a2323"></span>theorems, <span class="sw" style="background:#f5faf6;border-color:#1f6b33"></span>algorithms and strategies, <span class="sw" style="background:#f6f7f8;border-color:#6b7280"></span>remarks on models and pedagogy.</li>
+<li><span class="supp">&#9733;</span> marks a supplementary item that is not in the textbook. <span class="gd">GD&nbsp;n</span> marks an item added for standard n of the MATH 141 Guiding Document.</li>
+<li>Math is written so screen readers can read it aloud. Right-click (or long-press) any formula for zoom and speech options.</li>
+</ul>
+</div>
+
+<h2 id="s6-1"><span class="num">6.1</span> Understanding Patterns, Relations, and Functions</h2>
+
+<h3 id="s6-1-1"><span class="num">6.1.1</span> Finding a Pattern <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box alg" id="n6-1-1" aria-labelledby="hn6-1-1"><h4 id="hn6-1-1">Strategy 6.1.1 (Finding a pattern).</h4>
+<p>List special cases, compare and contrast them, and look for a regularity that can be stated generally and then checked.</p>
+</section>
+
+<section class="box def" id="n6-1-2" aria-labelledby="hn6-1-2"><h4 id="hn6-1-2">Definition 6.1.2 (Sequence; term).</h4>
+<p>A <em>sequence</em> is a function whose domain is $\N$ (or an initial segment <span class="nw">$\{1,\dots,k\}$).</span> Its values $a_1,a_2,a_3,\dots$ are the <em>terms</em>, and $a_n$ is the <em>$n$th term</em>.</p>
+</section>
+
+<h3 id="s6-1-2"><span class="num">6.1.2</span> Patterns in Nature <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n6-1-3" aria-labelledby="hn6-1-3"><h4 id="hn6-1-3">Definition 6.1.3 (Fibonacci numbers).</h4>
+<p>The <em>Fibonacci numbers</em> are defined by $F_1=F_2=1$ and $F_{n}=F_{n-1}+F_{n-2}$ for <span class="nw">$n\ge 3$:</span>
+\[1,1,2,3,5,8,13,21,34,\dots\]</p>
+</section>
+
+<section class="box rem" id="n6-1-4" aria-labelledby="hn6-1-4"><h4 id="hn6-1-4">Remark 6.1.4.</h4>
+<p>Fibonacci introduced the sequence through an idealized rabbit population. The text notes that spiral counts on pinecones and sunflowers, and petal counts of many flowers, are often Fibonacci numbers.</p>
+</section>
+
+<section class="box thm" id="n6-1-5" aria-labelledby="hn6-1-5"><h4 id="hn6-1-5">Theorem 6.1.5.</h4>
+<p>For every <span class="nw">$n\in\N$,</span> &emsp; <span class="nw">$F_1+F_2+\dots+F_n=F_{n+2}-1$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Induct on <span class="nw">$n$.</span> For <span class="nw">$n=1$:</span> <span class="nw">$F_1=1=2-1=F_3-1$.</span> If the identity holds for <span class="nw">$n$,</span> then
+$\sum_{k=1}^{n+1}F_k=(F_{n+2}-1)+F_{n+1}=F_{n+3}-1$. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<h3 id="s6-1-3"><span class="num">6.1.3</span> Number Patterns <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n6-1-6" aria-labelledby="hn6-1-6"><h4 id="hn6-1-6">Definition 6.1.6 (Pascal&rsquo;s triangle).</h4>
+<p><em>Pascal&rsquo;s triangle</em> is the triangular array whose row $0$ is $1$ and whose row $n$ (for <span class="nw">$n\ge1$)</span> begins and ends with <span class="nw">$1$,</span> every other entry being the sum of the two entries just above it. The $k$th entry of row $n$ (counting from <span class="nw">$k=0$)</span> is written <span class="nw">$\binom{n}{k}$.</span></p>
+</section>
+
+<section class="box thm" id="n6-1-7" aria-labelledby="hn6-1-7"><h4 id="hn6-1-7">Theorem 6.1.7 (Properties of Pascal&rsquo;s triangle).</h4>
+<p>For integers <span class="nw">$0\le k\le n$:</span></p>
+<ol class="alpha"><li>(Pascal&rsquo;s rule) $\binom{n}{k}=\binom{n-1}{k-1}+\binom{n-1}{k}$ for <span class="nw">$1\le k\le n-1$;</span></li><li>(Symmetry) <span class="nw">$\binom{n}{k}=\binom{n}{n-k}$;</span></li><li>(Row sums) <span class="nw">$\sum_{k=0}^{n}\binom{n}{k}=2^n$.</span></li></ol>
+</section>
+
+<div class="proof"><p><em>Proof.</em> (a) is the definition. (b) The defining rule is symmetric under reflection, so by induction each row is a palindrome. (c) Set $\binom{n-1}{-1}=\binom{n-1}{n}=0$. Then (a) holds for all <span class="nw">$0\le k\le n$,</span> so
+$\sum_{k=0}^{n}\binom{n}{k}=\sum_{k=0}^{n}\binom{n-1}{k-1}+\sum_{k=0}^{n}\binom{n-1}{k}=2\sum_{j=0}^{n-1}\binom{n-1}{j}$.
+The row sum doubles from one row to the next, and row $0$ sums to <span class="nw">$1$,</span> so row $n$ sums to <span class="nw">$2^n$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box def" id="n6-1-8" aria-labelledby="hn6-1-8"><h4 id="hn6-1-8">Definition 6.1.8 (Arithmetic sequence).</h4>
+<p>A sequence is <em>arithmetic</em> if there is a constant <span class="nw">$d$,</span> the <em>common difference</em>, such that $a_{n+1}=a_n+d$ for all <span class="nw">$n$.</span></p>
+</section>
+
+<section class="box def" id="n6-1-9" aria-labelledby="hn6-1-9"><h4 id="hn6-1-9">Definition 6.1.9 (Geometric sequence).</h4>
+<p>A sequence is <em>geometric</em> if there is a constant <span class="nw">$r$,</span> the <em>common ratio</em>, such that $a_{n+1}=a_n r$ for all <span class="nw">$n$.</span></p>
+</section>
+
+<section class="box thm" id="n6-1-10" aria-labelledby="hn6-1-10"><h4 id="hn6-1-10">Theorem 6.1.10 (General terms).</h4>
+<p>If $(a_n)$ is arithmetic with common difference <span class="nw">$d$,</span> then <span class="nw">$a_n=a_1+(n-1)d$.</span> If $(a_n)$ is geometric with common ratio <span class="nw">$r$,</span> then <span class="nw">$a_n=a_1r^{\,n-1}$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Induct on <span class="nw">$n$.</span> Both formulas hold at <span class="nw">$n=1$,</span> and the recursive definitions carry each formula from $n$ to <span class="nw">$n+1$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box thm" id="n6-1-11" aria-labelledby="hn6-1-11"><h4 id="hn6-1-11">Theorem 6.1.11 (Sum of an arithmetic sequence).</h4>
+<p>If $(a_n)$ is arithmetic, then $a_1+a_2+\dots+a_n=\dfrac{n(a_1+a_n)}{2}$.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Use Gauss&rsquo;s method (Example <a href="MATH141-Lecture-Notes.pdf" title="Opens the PDF notes">1.1.10</a>). The $k$th term of the forward sum plus the $k$th term of the reversed sum is $[a_1+(k-1)d]+[a_n-(k-1)d]=a_1+a_n$. So twice the sum is <span class="nw">$n(a_1+a_n)$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box def" id="n6-1-12" aria-labelledby="hn6-1-12"><h4 id="hn6-1-12">Definition 6.1.12 (Figurate numbers).</h4>
+<p>The <em>triangular numbers</em> $T_n=1+2+\dots+n$ count the dots in triangular arrays: <span class="nw">$1,3,6,10,15,21,\dots$.</span> The <em>square numbers</em> are <span class="nw">$S_n=n^2$:</span> <span class="nw">$1,4,9,16,\dots$.</span> The <em>pentagonal numbers</em> are <span class="nw">$P_n=\tfrac{n(3n-1)}{2}$:</span> <span class="nw">$1,5,12,22,\dots$.</span></p>
+</section>
+
+<section class="box thm" id="n6-1-13" aria-labelledby="hn6-1-13"><h4 id="hn6-1-13">Corollary 6.1.13.</h4>
+<p><span class="nw">$T_n=\dfrac{n(n+1)}{2}$,</span> and $T_{n-1}+T_n=n^2$ for <span class="nw">$n\ge2$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> The first formula is Theorem <a href="#n6-1-11">6.1.11</a> with $a_1=1$ and <span class="nw">$a_n=n$.</span> For the second, $\tfrac{(n-1)n}{2}+\tfrac{n(n+1)}{2}=\tfrac{n\cdot 2n}{2}=n^2$. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box def" id="n6-1-14" aria-labelledby="hn6-1-14"><h4 id="hn6-1-14">Definition 6.1.14 (Finite differences).</h4>
+<p>For a sequence <span class="nw">$(a_n)$,</span> the <em>first differences</em> are <span class="nw">$\Delta a_n=a_{n+1}-a_n$,</span> and the <em>$k$th differences</em> are $\Delta^k a_n=\Delta(\Delta^{k-1}a)_n$. The <em>method of finite differences</em> computes successive rows of differences to find a pattern and to extend the sequence.</p>
+</section>
+
+<section class="box thm" id="n6-1-15" aria-labelledby="hn6-1-15"><h4 id="hn6-1-15">Theorem 6.1.15 (Finite differences of polynomials).</h4>
+<p>If $a_n=p(n)$ for a polynomial $p$ of degree $k\ge0$ with leading coefficient <span class="nw">$c$,</span> then the $k$th differences are constant and equal to <span class="nw">$k!\,c$,</span> and the $(k+1)$st differences are zero.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> If $p$ has degree $k\ge1$ and leading coefficient <span class="nw">$c$,</span> then $p(n+1)-p(n)$ is a polynomial of degree $k-1$ with leading coefficient <span class="nw">$kc$:</span> the $n^k$ terms cancel, and the binomial expansion leaves $kc\,n^{k-1}$ as the top term. Repeating this $k$ times leaves the constant <span class="nw">$k!\,c$,</span> and one more difference gives <span class="nw">$0$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box alg" id="n6-1-16" aria-labelledby="hn6-1-16"><h4 id="hn6-1-16">Algorithm 6.1.16 (Extending a sequence by finite differences).</h4>
+<p>(1) Compute rows of differences until a row is constant. (2) Extend the constant row by one entry. (3) Working upward, add each new entry to the last entry of the row above it to get that row&rsquo;s next entry.</p>
+</section>
+
+<h3 id="s6-1-4"><span class="num">6.1.4</span> Functions <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n6-1-17" aria-labelledby="hn6-1-17"><h4 id="hn6-1-17">Definition 6.1.17 (Function).</h4>
+<p>A <em>function</em> $f$ from a set $D$ to a set <span class="nw">$R$,</span> written <span class="nw">$f:D\to R$,</span> is a rule that assigns to <em>each</em> element $x\in D$ <em>exactly one</em> element <span class="nw">$f(x)\in R$.</span> The set $D$ is the <em>domain</em>. The text calls $R$ the <em>range</em>. In university usage $R$ is the <em>codomain</em>, and the <em>range</em> or <em>image</em> is $f(D)=\{f(x):x\in D\}\subseteq R$. Formally, $f$ is a set of ordered pairs $f\subseteq D\times R$ in which each $x\in D$ is the first coordinate of exactly one pair.</p>
+</section>
+
+<section class="box rem" id="n6-1-18" aria-labelledby="hn6-1-18"><h4 id="hn6-1-18">Remark 6.1.18.</h4>
+<p>The essential requirement is that no domain element is assigned two values. Different domain elements <em>may</em> share a value (for example, $f(x)=x^2$ on <span class="nw">$\Z$).</span></p>
+</section>
+
+<section class="box model" id="n6-1-19" aria-labelledby="hn6-1-19"><h4 id="hn6-1-19">Model & Pedagogy Remark 6.1.19 (Representations of functions).</h4>
+<p>The text represents a function in four ways: (1) arrow diagrams between two sets, (2) tables of input&ndash;output pairs, (3) algebraic rules such as <span class="nw">$f(x)=3x+1$,</span> and (4) graphs. The &ldquo;function machine&rdquo; (input $\to$ rule $\to$ output) is the main elementary-school model. Moving between representations is a key teaching goal.</p>
+</section>
+
+<h2 id="s6-2"><span class="num">6.2</span> Representing and Analyzing Mathematical Situations and Structures Using Algebraic Symbols</h2>
+
+<h3 id="s6-2-1"><span class="num">6.2.1</span> Variables and Equations <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n6-2-1" aria-labelledby="hn6-2-1"><h4 id="hn6-2-1">Definition 6.2.1 (Variable; algebraic expression).</h4>
+<p>A <em>variable</em> is a letter or symbol that stands for an unspecified element of a given set (usually a set of numbers). An <em>algebraic expression</em> is a meaningful combination of numerals, variables, and operation symbols, such as $2x+3$ or <span class="nw">$(4x)(7x)-5$.</span></p>
+</section>
+
+<section class="box def" id="n6-2-2" aria-labelledby="hn6-2-2"><h4 id="hn6-2-2">Definition 6.2.2 (Equation; solution; equivalent equations).</h4>
+<p>An <em>equation</em> is a statement $E_1=E_2$ that two expressions are equal. A <em>solution</em> of an equation in the variable $x$ is a value of $x$ that makes the statement true, and the <em>solution set</em> is the set of all solutions. To <em>solve</em> an equation is to find its solution set. Two equations are <em>equivalent</em> if they have the same solution set.</p>
+</section>
+
+<section class="box model" id="n6-2-3" aria-labelledby="hn6-2-3"><h4 id="hn6-2-3">Model & Pedagogy Remark 6.2.3 (Balance-scale model).</h4>
+<p>The text models an equation as a balanced scale, with weights for numbers and boxes of unknown weight for variables. Adding or removing equal weights on both pans, or taking the same fraction of each pan, keeps the balance. This is the physical counterpart of Theorem <a href="#n6-2-4">6.2.4</a>. A conceptual advantage of the model is that &ldquo;doing the same thing to both sides&rdquo; becomes <em>preserving balance</em>, not a rule to memorize.</p>
+</section>
+
+<h3 id="s6-2-2"><span class="num">6.2.2</span> Solving Equations <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box thm" id="n6-2-4" aria-labelledby="hn6-2-4"><h4 id="hn6-2-4">Theorem 6.2.4 (Properties of equality).</h4>
+<p>Let $A$ and $B$ be expressions, and let $c$ be a number. Then</p>
+<ol class="alpha"><li>(Addition/Subtraction) <span class="nw">$A=B \iff A+c=B+c \iff A-c=B-c$;</span></li><li>(Multiplication/Division) if <span class="nw">$c\neq0$,</span> then <span class="nw">$A=B \iff cA=cB \iff A/c=B/c$;</span></li><li>(Simplification) replacing an expression in an equation by an equal expression gives an equivalent equation.</li></ol>
+<p>So each operation produces an equation equivalent to the original.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> (<span class="nw">$\Rightarrow$)</span> holds in each part because $+$ and $\times$ are functions: equal inputs give equal outputs. (<span class="nw">$\Leftarrow$)</span> The inverse operation is also a function. In (a), adding $-c$ to both sides of $A+c=B+c$ gives back <span class="nw">$A=B$.</span> In (b), multiplying $cA=cB$ by <span class="nw">$c^{-1}$,</span> which exists because <span class="nw">$c\ne0$,</span> gives <span class="nw">$A=B$.</span> Since each step can be reversed, the solution set does not change. Part (c) is the substitution property of equality. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box rem" id="n6-2-5" aria-labelledby="hn6-2-5"><h4 id="hn6-2-5">Remark 6.2.5.</h4>
+<p>The hypothesis $c\neq0$ in (b) is essential. Multiplying both sides by $0$ turns every equation into $0=0$ and loses all information.</p>
+</section>
+
+<section class="box alg" id="n6-2-6" aria-labelledby="hn6-2-6"><h4 id="hn6-2-6">Algorithm 6.2.6 (Solving a linear equation $ax+b=cx+d$).</h4>
+<p>(1) Simplify each side (distributive property, combine like terms). (2) Use (a) to collect the variable terms on one side and the constants on the other: <span class="nw">$(a-c)x=d-b$.</span> (3) If <span class="nw">$a\neq c$,</span> use (b) to get <span class="nw">$x=\frac{d-b}{a-c}$.</span> If <span class="nw">$a=c$,</span> the equation has no solution when $b\ne d$ and every number as a solution when <span class="nw">$b=d$.</span></p>
+</section>
+
+<h3 id="s6-2-3"><span class="num">6.2.3</span> Solving Inequalities <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n6-2-7" aria-labelledby="hn6-2-7"><h4 id="hn6-2-7">Definition 6.2.7 (Inequality; solution; equivalent inequalities).</h4>
+<p>An <em>inequality</em> is a statement $E_1\mathrel{R}E_2$ with <span class="nw">$R\in\{&lt;,\le,&gt;,\ge,\ne\}$.</span> Solutions, solution sets, and equivalence of inequalities are defined as for equations.</p>
+</section>
+
+<section class="box thm" id="n6-2-8" aria-labelledby="hn6-2-8"><h4 id="hn6-2-8">Theorem 6.2.8 (Properties of inequality).</h4>
+<p>Let $A,B$ be expressions and $c$ a real number. Then</p>
+<ol class="alpha"><li>$A&lt;B \iff A+c&lt;B+c \iff A-c&lt;B-c$;</li><li>if <span class="nw">$c&gt;0$:</span>  $A&lt;B \iff cA&lt;cB \iff A/c&lt;B/c$;</li><li>if <span class="nw">$c&lt;0$:</span>  $A&lt;B \iff cA&gt;cB \iff A/c&gt;B/c$  (the inequality <em>reverses</em>);</li><li>(Simplification) replacing an expression by an equal expression gives an equivalent inequality.</li></ol>
+<p>The same statements hold with $\le$ in place of <span class="nw">$&lt;$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Use the definition <span class="nw">$A&lt;B\iff B-A&gt;0$,</span> together with the facts that positives are closed under $+$ and $\times$ and that $(-1)\cdot(\text{positive})$ is negative. These are proved in Section 2.3 (Theorem <a href="MATH141-Lecture-Notes.pdf#page=26" title="Opens the PDF notes">2.3.29</a>). (a) <span class="nw">$(B+c)-(A+c)=B-A$.</span> (b) If $c&gt;0$ and <span class="nw">$B-A&gt;0$,</span> then <span class="nw">$c(B-A)=cB-cA&gt;0$.</span> Conversely, multiply by <span class="nw">$1/c&gt;0$.</span> (c) If <span class="nw">$c&lt;0$,</span> then <span class="nw">$-c&gt;0$,</span> so by (b) <span class="nw">$-cA&lt;-cB$,</span> which means <span class="nw">$cB&lt;cA$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<h3 id="s6-2-4"><span class="num">6.2.4</span> Using Algebra as a Problem-Solving Strategy <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box alg" id="n6-2-9" aria-labelledby="hn6-2-9"><h4 id="hn6-2-9">Strategy 6.2.9 (Using algebra).</h4>
+<p>(1) Name each unknown quantity with a variable and state its meaning and units. (2) Translate the conditions into equations or inequalities. (3) Solve, using Theorems <a href="#n6-2-4">6.2.4</a> and <a href="#n6-2-8">6.2.8</a>. (4) Interpret the solution in context and check it against the <em>original</em> conditions, not against the equations you derived.</p>
+</section>
+
+<section class="box ex" id="n6-2-10" aria-labelledby="hn6-2-10"><h4 id="hn6-2-10">Example 6.2.10.</h4>
+<p>&ldquo;Think of a number, add 5, double it, subtract 4, halve the result, and subtract the original number. The answer is always <span class="nw">$3$.&rdquo;</span> With $x$ as the number: $\frac{2(x+5)-4}{2}-x=(x+5)-2-x=3$. Algebra turns the trick into a proof.</p>
+</section>
+
+<h2 id="s6-3"><span class="num">6.3</span> Using Mathematical Models to Represent and Understand Quantitative Relationships</h2>
+
+<section class="box rem" id="n6-3-1" aria-labelledby="hn6-3-1"><h4 id="hn6-3-1">Remark 6.3.1 (Placement in these notes).</h4>
+<p>Sections 6.3 and 6.4 divide the material on graphs between them. This split is a best guess: coordinates, linear models, and slope here; nonlinear change and the interpretation of graphs in Section&nbsp;6.4.</p>
+</section>
+
+<h3 id="s6-3-1"><span class="num">6.3.1</span> Rectangular Coordinates <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n6-3-2" aria-labelledby="hn6-3-2"><h4 id="hn6-3-2">Definition 6.3.2 (Rectangular (Cartesian) coordinate system).</h4>
+<p>Two perpendicular number lines, the horizontal <em>$x$-axis</em> and the vertical <em>$y$-axis</em>, meet at the <em>origin</em> <span class="nw">$(0,0)$.</span> Each point $P$ of the plane corresponds to a unique <em>ordered pair</em> $(x,y)$ of real numbers. Here $x$ is the <em>$x$-coordinate</em> (signed horizontal distance from the $y$-axis) and $y$ is the <em>$y$-coordinate</em>. The axes divide the plane into four <em>quadrants</em>.</p>
+</section>
+
+<section class="box def" id="n6-3-3" aria-labelledby="hn6-3-3"><h4 id="hn6-3-3">Definition 6.3.3 (Graph of a function).</h4>
+<p>The <em>graph</em> of $f:D\to\R$ with $D\subseteq\R$ is the set $\{(x,f(x)) : x\in D\}$ of points in the plane.</p>
+</section>
+
+<section class="box thm" id="n6-3-4" aria-labelledby="hn6-3-4"><h4 id="hn6-3-4">Theorem 6.3.4 (Vertical line test). <span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span></h4>
+<p>A set $G$ of points in the plane is the graph of a function of $x$ if and only if every vertical line meets $G$ in at most one point.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> A vertical line $x=a$ meets $G$ in the points <span class="nw">$(a,y)\in G$.</span> &ldquo;At most one such $y$ for each <span class="nw">$a$&rdquo;</span> is exactly the defining condition of a function. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<h3 id="s6-3-2"><span class="num">6.3.2</span> Linear Functions and Slope <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n6-3-5" aria-labelledby="hn6-3-5"><h4 id="hn6-3-5">Definition 6.3.5 (Slope).</h4>
+<p>The <em>slope</em> of the non-vertical line through two points $(a,b)$ and $(c,d)$ with $a\neq c$ is
+\[m=\frac{\text{rise}}{\text{run}}=\frac{d-b}{c-a}.\]
+A horizontal line has slope <span class="nw">$0$.</span> A vertical line has no slope (its slope is undefined).</p>
+</section>
+
+<section class="box thm" id="n6-3-6" aria-labelledby="hn6-3-6"><h4 id="hn6-3-6">Theorem 6.3.6 (Slope is well-defined).</h4>
+<p>The slope of a non-vertical line does not depend on which two of its points are used.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Let $P_1,P_2$ and $Q_1,Q_2$ be two pairs of points on the line <span class="nw">$\ell$.</span> Draw right triangles with hypotenuses $\overline{P_1P_2}$ and $\overline{Q_1Q_2}$ and legs parallel to the axes. Corresponding angles formed by $\ell$ and the horizontal are congruent, so the triangles are similar (AA), and their leg ratios rise/run are equal. The signs agree because both pairs lie on the same line. (An algebraic proof: once it is known that $\ell$ has an equation <span class="nw">$y=mx+b$,</span> every pair of points gives $\frac{(mx_2+b)-(mx_1+b)}{x_2-x_1}=m$.) <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box def" id="n6-3-7" aria-labelledby="hn6-3-7"><h4 id="hn6-3-7">Definition 6.3.7 (Linear function; slope&ndash;intercept form).</h4>
+<p>A function $f$ is <em>linear</em> if $f(x)=mx+b$ for constants <span class="nw">$m,b\in\R$.</span> Its graph is the line <span class="nw">$y=mx+b$,</span> which has slope $m$ and <em>$y$-intercept</em> $b$ (it passes through <span class="nw">$(0,b)$).</span> The equation $y=mx+b$ is the <em>slope&ndash;intercept form</em>.</p>
+</section>
+
+<section class="box thm" id="n6-3-8" aria-labelledby="hn6-3-8"><h4 id="hn6-3-8">Theorem 6.3.8.</h4>
+<p>A non-vertical line with slope $m$ through $(0,b)$ has equation <span class="nw">$y=mx+b$.</span> Conversely, the graph of $y=mx+b$ is a line with slope <span class="nw">$m$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> By Theorem <a href="#n6-3-6">6.3.6</a>, a point $(x,y)$ with $x\neq0$ is on the line exactly when <span class="nw">$\frac{y-b}{x-0}=m$,</span> that is, <span class="nw">$y=mx+b$.</span> The point $(0,b)$ satisfies the equation too. For the converse, any two points of the graph give slope $m$ (see the proof of Theorem <a href="#n6-3-6">6.3.6</a>). Points with a common slope to a fixed point $(0,b)$ are collinear. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box thm" id="n6-3-9" aria-labelledby="hn6-3-9"><h4 id="hn6-3-9">Theorem 6.3.9 (Parallel lines).</h4>
+<p>Two distinct non-vertical lines are parallel if and only if they have the same slope.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Let the lines be $y=m_1x+b_1$ and <span class="nw">$y=m_2x+b_2$.</span> They meet where <span class="nw">$(m_1-m_2)x=b_2-b_1$.</span> If <span class="nw">$m_1=m_2$,</span> then $b_1\ne b_2$ (the lines are distinct), so there is no solution and the lines are parallel. If <span class="nw">$m_1\ne m_2$,</span> then $x=\frac{b_2-b_1}{m_1-m_2}$ is an intersection point. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box rem" id="n6-3-10" aria-labelledby="hn6-3-10"><h4 id="hn6-3-10">Remark 6.3.10.</h4>
+<p>If $m&gt;0$ the line rises from left to right, and if $m&lt;0$ it falls. The slope of a linear function is its constant <em>rate of change</em>: increasing $x$ by $1$ changes $f(x)$ by <span class="nw">$m$.</span> In sequence language, the values of a linear function at $x=1,2,3,\dots$ form an arithmetic sequence with common difference $m$ (Theorem <a href="#n6-1-10">6.1.10</a>).</p>
+</section>
+
+<h2 id="s6-4"><span class="num">6.4</span> Analyzing Change in Various Contexts</h2>
+
+<h3 id="s6-4-1"><span class="num">6.4.1</span> Nonlinear Functions <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n6-4-1" aria-labelledby="hn6-4-1"><h4 id="hn6-4-1">Definition 6.4.1 (Nonlinear function).</h4>
+<p>A function is <em>nonlinear</em> if its graph is not a (non-vertical) line, that is, it has no equation of the form <span class="nw">$y=mx+b$.</span> Examples are quadratic functions $f(x)=ax^2+bx+c$ with $a\neq0$ (graphs are parabolas) and exponential functions $f(x)=a\cdot r^x$ with <span class="nw">$a\ne0$,</span> <span class="nw">$r&gt;0$,</span> <span class="nw">$r\ne1$.</span></p>
+</section>
+
+<section class="box rem" id="n6-4-2" aria-labelledby="hn6-4-2"><h4 id="hn6-4-2">Remark 6.4.2.</h4>
+<p>On <span class="nw">$x=1,2,3,\dots$,</span> the values of a quadratic function have constant second differences (Theorem <a href="#n6-1-15">6.1.15</a>), and the values of an exponential function form a geometric sequence (Theorem <a href="#n6-1-10">6.1.10</a>).</p>
+</section>
+
+<h3 id="s6-4-2"><span class="num">6.4.2</span> Interpreting Graphs <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n6-4-3" aria-labelledby="hn6-4-3"><h4 id="hn6-4-3">Definition 6.4.3 (Discrete and continuous graphs).</h4>
+<p>A graph is <em>discrete</em> if it consists of isolated points, as when the domain is a set of whole numbers such as numbers of people or tickets. A graph drawn as an unbroken curve over an interval models a <em>continuous</em> quantity, such as time, distance, or temperature.</p>
+</section>
+
+<section class="box rem" id="n6-4-4" aria-labelledby="hn6-4-4"><h4 id="hn6-4-4">Remark 6.4.4.</h4>
+<p>In the text, interpreting graphs means reading qualitative behaviour from a graph: increasing or decreasing, steep or shallow (rate of change), constant (horizontal segments), maxima and minima. It also means matching graphs to verbal descriptions of real situations, such as distance&ndash;time graphs of a trip.</p>
+</section>
+
+<nav class="pager" aria-label="Chapters"><a href="chapter-5.html">&larr; Chapter 5</a><a href="#contents">Back to contents &uarr;</a><a href="./">All chapters &rarr;</a></nav>
+</main>
+<footer>MATH 141 · Ryan Pennell · Ivy Tech Community College, Bloomington. Following Bassarear &amp; Moss, <em>Mathematics for Elementary School Teachers</em>, 7th ed.</footer>
+</body>
+</html>
