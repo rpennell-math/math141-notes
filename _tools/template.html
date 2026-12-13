@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter {{CHAP}}: {{TITLE}} · MATH 141 Lecture Notes</title>
+<meta name="description" content="MATH 141 lecture notes, Chapter {{CHAP}} ({{TITLE}}), as an accessible web page: definitions, theorems with proofs, strategies and examples.">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], macros: { N:'\\mathbb{N}', W:'\\mathbb{W}', Z:'\\mathbb{Z}', Q:'\\mathbb{Q}', R:'\\mathbb{R}', card:['n(#1)',1], GCF:'\\operatorname{GCF}', LCM:'\\operatorname{LCM}', dollar:'\\$' } },
+  output: { linebreaks: { inline: true } }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+<style>
+  :root { --ink:#1d2433; --muted:#545d6e; --line:#e3e6ec; --bg:#fafbfc; --accent:#006648; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  .skip { position:absolute; left:-999px; top:0; background:#fff; color:var(--accent); padding:.5rem 1rem; z-index:10; font-family:system-ui,sans-serif; }
+  .skip:focus { left:1rem; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  header { background:#006648; color:#fff; padding:2.4rem 1.25rem 2rem; }
+  .wrap { max-width:800px; margin:0 auto; }
+  header .course { font-family:system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; font-size:.85rem; margin:0; }
+  header a { color:#fff; }
+  header h1 { font-size:2.1rem; margin:.3rem 0 .4rem; font-weight:normal; }
+  header p { margin:.2rem 0; }
+  .btns { margin-top:1.2rem; display:flex; gap:.75rem; flex-wrap:wrap; }
+  .btn { font-family:system-ui,sans-serif; display:inline-block; padding:.6rem 1.05rem; border-radius:6px; text-decoration:none; font-weight:600; font-size:.95rem; }
+  .btn.primary { background:#fff; color:#006648; }
+  .btn.ghost { border:1px solid #fff; color:#fff; }
+  main { padding:1.6rem 1.25rem 3rem; font-size:1.07rem; }
+  nav.toc, .key { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.9rem 1.25rem; margin-bottom:1.2rem; font-size:.97rem; }
+  nav.toc h2, .key h2 { font-family:system-ui,sans-serif; font-size:.85rem; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin:0 0 .4rem; font-weight:600; border:0; padding:0; }
+  nav.toc ol { margin:0; padding-left:0; list-style:none; }
+  nav.toc ol ol { padding-left:1.4rem; }
+  .nw { white-space:nowrap; }
+  nav.toc ol ol { columns:2; column-gap:2rem; font-size:.93rem; }
+  @media (max-width:600px) { nav.toc ol ol { columns:1; } }
+  .key ul { margin:0; padding-left:1.2rem; }
+  .key .sw { display:inline-block; width:.9rem; height:.9rem; border-radius:2px; vertical-align:-.1rem; margin-right:.3rem; border:1px solid; }
+  h2 { font-weight:normal; font-size:1.6rem; margin:2.4rem 0 .4rem; border-bottom:2px solid var(--accent); padding-bottom:.25rem; }
+  h3 { font-weight:normal; font-size:1.22rem; margin:1.8rem 0 .5rem; }
+  .num { font-family:system-ui,sans-serif; color:var(--accent); font-size:.85em; margin-right:.35rem; }
+  a.up { font-family:system-ui,sans-serif; font-size:.8rem; text-decoration:none; color:var(--muted); margin-left:.3rem; }
+  .box { background:var(--card); border:1px solid var(--line); border-left:5px solid; border-radius:6px; padding:.75rem 1.1rem .4rem; margin:1rem 0; scroll-margin-top:1rem; }
+  .box h4 { font-family:system-ui,sans-serif; font-size:.98rem; margin:0 0 .35rem; }
+  .box p { margin:.35rem 0 .55rem; }
+  .def   { border-left-color:#2b4c9b; background:#f6f8fd; } .def h4 { color:#2b4c9b; }
+  .thm   { border-left-color:#8a2323; background:#fdf7f7; } .thm h4 { color:#8a2323; }
+  .ax    { border-left-color:#8a4b00; background:#fdf8f1; } .ax h4 { color:#8a4b00; }
+  .alg   { border-left-color:#1f6b33; background:#f5faf6; } .alg h4 { color:#1f6b33; }
+  .model { border-left-color:#6b7280; background:#f6f7f8; } .model h4 { color:#4b5563; }
+  .ex, .rem { border-left-color:#c3c8d1; } .ex h4, .rem h4 { color:var(--muted); }
+  .proof { margin:-.3rem 0 1.2rem 1.1rem; }
+  .proof p { margin:.3rem 0; }
+  .qed { margin-left:.4rem; }
+  .supp { color:#8a4b00; }
+  .gd { font-family:system-ui,sans-serif; font-size:.75rem; color:#0b5e5e; border:1px solid #0b5e5e; border-radius:4px; padding:0 .3rem; font-weight:600; }
+  ol.alpha { list-style:lower-alpha; } ol.alpha li::marker { content:"(" counter(list-item, lower-alpha) ") "; }
+  .sc { font-variant:small-caps; }
+  figure { margin:1.2rem 0; text-align:center; }
+  figure img { width:100%; height:auto; }
+  figcaption { font-size:.95rem; color:var(--muted); margin-top:.4rem; text-align:left; }
+  .tablewrap mjx-container, .tablewrap mjx-container * { white-space:nowrap !important; }
+  .tablewrap { overflow-x:auto; }
+  table { border-collapse:collapse; margin:.6rem 0 .8rem; }
+  th, td { border-bottom:1px solid var(--line); padding:.35rem .9rem; text-align:left; white-space:nowrap; }
+  thead th { border-bottom:2px solid var(--ink); font-weight:600; font-family:system-ui,sans-serif; font-size:.95rem; }
+  a { color:var(--accent); }
+  :focus-visible { outline:3px solid #f2b705; outline-offset:2px; }
+  mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin-top:2.5rem; font-family:system-ui,sans-serif; font-size:.95rem; }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; padding:0 1rem 2.5rem; font-family:system-ui,sans-serif; }
+  @media print { header { background:none; color:var(--ink); } header a, .btns, .skip, a.up { display:none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the notes</a>
+<header>
+  <div class="wrap">
+    <p class="course"><a href="./">&larr; MATH 141 Lecture Notes</a></p>
+    <p class="course">Chapter {{CHAP}}</p>
+    <h1>{{TITLE}}</h1>
+    <p>Ryan Pennell · Ivy Tech Community College, Bloomington</p>
+    <div class="btns">
+      <a class="btn primary" href="MATH141-Lecture-Notes.pdf#page={{PDFPAGE}}">This chapter in the PDF</a>
+      <a class="btn ghost" href="./">All chapters</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="toc" id="contents" aria-labelledby="toc-h">
+<h2 id="toc-h">Contents</h2>
+{{TOC}}
+</nav>
+
+<div class="key">
+<h2>How to read this page</h2>
+<ul>
+<li>Every numbered item is labeled by type (Definition, Theorem, Strategy, and so on). The colored edge repeats the label: <span class="sw" style="background:#f6f8fd;border-color:#2b4c9b"></span>definitions, <span class="sw" style="background:#fdf7f7;border-color:#8a2323"></span>theorems, <span class="sw" style="background:#f5faf6;border-color:#1f6b33"></span>algorithms and strategies, <span class="sw" style="background:#f6f7f8;border-color:#6b7280"></span>remarks on models and pedagogy.</li>
+<li><span class="supp">&#9733;</span> marks a supplementary item that is not in the textbook. <span class="gd">GD&nbsp;n</span> marks an item added for standard n of the MATH 141 Guiding Document.</li>
+<li>Math is written so screen readers can read it aloud. Right-click (or long-press) any formula for zoom and speech options.</li>
+</ul>
+</div>
+
+{{BODY}}
+
+<nav class="pager" aria-label="Chapters">{{PREV}}<a href="#contents">Back to contents &uarr;</a>{{NEXT}}</nav>
+</main>
+<footer>MATH 141 · Ryan Pennell · Ivy Tech Community College, Bloomington. Following Bassarear &amp; Moss, <em>Mathematics for Elementary School Teachers</em>, 7th ed.</footer>
+</body>
+</html>
