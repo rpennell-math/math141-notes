@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1: Foundations for Learning Mathematics · MATH 141 Lecture Notes</title>
+<meta name="description" content="MATH 141 lecture notes, Chapter 1 (Foundations for Learning Mathematics), as an accessible web page: definitions, theorems with proofs, strategies and examples.">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], macros: { N:'\\mathbb{N}', W:'\\mathbb{W}', Z:'\\mathbb{Z}', Q:'\\mathbb{Q}', R:'\\mathbb{R}', card:['n(#1)',1], GCF:'\\operatorname{GCF}', LCM:'\\operatorname{LCM}' } },
+  output: { linebreaks: { inline: true } }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+<style>
+  :root { --ink:#1d2433; --muted:#545d6e; --line:#e3e6ec; --bg:#fafbfc; --accent:#006648; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  .skip { position:absolute; left:-999px; top:0; background:#fff; color:var(--accent); padding:.5rem 1rem; z-index:10; font-family:system-ui,sans-serif; }
+  .skip:focus { left:1rem; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  header { background:#006648; color:#fff; padding:2.4rem 1.25rem 2rem; }
+  .wrap { max-width:800px; margin:0 auto; }
+  header .course { font-family:system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; font-size:.85rem; margin:0; }
+  header a { color:#fff; }
+  header h1 { font-size:2.1rem; margin:.3rem 0 .4rem; font-weight:normal; }
+  header p { margin:.2rem 0; }
+  .btns { margin-top:1.2rem; display:flex; gap:.75rem; flex-wrap:wrap; }
+  .btn { font-family:system-ui,sans-serif; display:inline-block; padding:.6rem 1.05rem; border-radius:6px; text-decoration:none; font-weight:600; font-size:.95rem; }
+  .btn.primary { background:#fff; color:#006648; }
+  .btn.ghost { border:1px solid #fff; color:#fff; }
+  main { padding:1.6rem 1.25rem 3rem; font-size:1.07rem; }
+  nav.toc, .key { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.9rem 1.25rem; margin-bottom:1.2rem; font-size:.97rem; }
+  nav.toc h2, .key h2 { font-family:system-ui,sans-serif; font-size:.85rem; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin:0 0 .4rem; font-weight:600; border:0; padding:0; }
+  nav.toc ol { margin:0; padding-left:0; list-style:none; }
+  nav.toc ol ol { padding-left:1.4rem; }
+  .nw { white-space:nowrap; }
+  nav.toc ol ol { columns:2; column-gap:2rem; font-size:.93rem; }
+  @media (max-width:600px) { nav.toc ol ol { columns:1; } }
+  .key ul { margin:0; padding-left:1.2rem; }
+  .key .sw { display:inline-block; width:.9rem; height:.9rem; border-radius:2px; vertical-align:-.1rem; margin-right:.3rem; border:1px solid; }
+  h2 { font-weight:normal; font-size:1.6rem; margin:2.4rem 0 .4rem; border-bottom:2px solid var(--accent); padding-bottom:.25rem; }
+  h3 { font-weight:normal; font-size:1.22rem; margin:1.8rem 0 .5rem; }
+  .num { font-family:system-ui,sans-serif; color:var(--accent); font-size:.85em; margin-right:.35rem; }
+  a.up { font-family:system-ui,sans-serif; font-size:.8rem; text-decoration:none; color:var(--muted); margin-left:.3rem; }
+  .box { background:var(--card); border:1px solid var(--line); border-left:5px solid; border-radius:6px; padding:.75rem 1.1rem .4rem; margin:1rem 0; scroll-margin-top:1rem; }
+  .box h4 { font-family:system-ui,sans-serif; font-size:.98rem; margin:0 0 .35rem; }
+  .box p { margin:.35rem 0 .55rem; }
+  .def   { border-left-color:#2b4c9b; background:#f6f8fd; } .def h4 { color:#2b4c9b; }
+  .thm   { border-left-color:#8a2323; background:#fdf7f7; } .thm h4 { color:#8a2323; }
+  .ax    { border-left-color:#8a4b00; background:#fdf8f1; } .ax h4 { color:#8a4b00; }
+  .alg   { border-left-color:#1f6b33; background:#f5faf6; } .alg h4 { color:#1f6b33; }
+  .model { border-left-color:#6b7280; background:#f6f7f8; } .model h4 { color:#4b5563; }
+  .ex, .rem { border-left-color:#c3c8d1; } .ex h4, .rem h4 { color:var(--muted); }
+  .proof { margin:-.3rem 0 1.2rem 1.1rem; }
+  .proof p { margin:.3rem 0; }
+  .qed { margin-left:.4rem; }
+  .supp { color:#8a4b00; }
+  .gd { font-family:system-ui,sans-serif; font-size:.75rem; color:#0b5e5e; border:1px solid #0b5e5e; border-radius:4px; padding:0 .3rem; font-weight:600; }
+  ol.alpha { list-style:lower-alpha; } ol.alpha li::marker { content:"(" counter(list-item, lower-alpha) ") "; }
+  .tablewrap { overflow-x:auto; }
+  table { border-collapse:collapse; margin:.6rem 0 .8rem; }
+  th, td { border-bottom:1px solid var(--line); padding:.35rem .9rem; text-align:left; }
+  thead th { border-bottom:2px solid var(--ink); font-weight:600; font-family:system-ui,sans-serif; font-size:.95rem; }
+  a { color:var(--accent); }
+  :focus-visible { outline:3px solid #f2b705; outline-offset:2px; }
+  mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; }
+  .pager { display:flex; justify-content:space-between; gap:1rem; margin-top:2.5rem; font-family:system-ui,sans-serif; font-size:.95rem; }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; padding:0 1rem 2.5rem; font-family:system-ui,sans-serif; }
+  @media print { header { background:none; color:var(--ink); } header a, .btns, .skip, a.up { display:none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the notes</a>
+<header>
+  <div class="wrap">
+    <p class="course"><a href="./">&larr; MATH 141 Lecture Notes</a></p>
+    <p class="course">Chapter 1</p>
+    <h1>Foundations for Learning Mathematics</h1>
+    <p>Ryan Pennell · Ivy Tech Community College, Bloomington</p>
+    <div class="btns">
+      <a class="btn primary" href="MATH141-Lecture-Notes.pdf#page=7">This chapter in the PDF</a>
+      <a class="btn ghost" href="./">All chapters</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<nav class="toc" id="contents" aria-labelledby="toc-h">
+<h2 id="toc-h">Contents</h2>
+<ol><li><a href="#s1-1">1.1 What Is Mathematics?</a><ol><li><a href="#s1-1-1">1.1.1 Problem Solving</a></li><li><a href="#s1-1-2">1.1.2 Making a Drawing</a></li><li><a href="#s1-1-3">1.1.3 Guessing and Checking</a></li><li><a href="#s1-1-4">1.1.4 Making a Table</a></li><li><a href="#s1-1-5">1.1.5 Using a Model</a></li><li><a href="#s1-1-6">1.1.6 Working Backward</a></li><li><a href="#s1-1-7">1.1.7 Inductive Reasoning</a></li><li><a href="#s1-1-8">1.1.8 Solving a Simpler Problem</a></li><li><a href="#s1-1-9">1.1.9 Deductive Reasoning and Logic</a></li><li><a href="#s1-1-10">1.1.10 Venn Diagrams</a></li><li><a href="#s1-1-11">1.1.11 Conditional Statements</a></li><li><a href="#s1-1-12">1.1.12 Reasoning with Conditional Statements</a></li></ol></li><li><a href="#s1-2">1.2 Sets</a><ol><li><a href="#s1-2-1">1.2.1 Sets and Their Elements</a></li><li><a href="#s1-2-2">1.2.2 Relationships between Sets</a></li><li><a href="#s1-2-3">1.2.3 Operations on Sets</a></li></ol></li></ol>
+</nav>
+
+<div class="key">
+<h2>How to read this page</h2>
+<ul>
+<li>Every numbered item is labeled by type (Definition, Theorem, Strategy, and so on). The colored edge repeats the label: <span class="sw" style="background:#f6f8fd;border-color:#2b4c9b"></span>definitions, <span class="sw" style="background:#fdf7f7;border-color:#8a2323"></span>theorems, <span class="sw" style="background:#f5faf6;border-color:#1f6b33"></span>algorithms and strategies, <span class="sw" style="background:#f6f7f8;border-color:#6b7280"></span>remarks on models and pedagogy.</li>
+<li><span class="supp">&#9733;</span> marks a supplementary item that is not in the textbook. <span class="gd">GD&nbsp;n</span> marks an item added for standard n of the MATH 141 Guiding Document.</li>
+<li>Math is written so screen readers can read it aloud. Right-click (or long-press) any formula for zoom and speech options.</li>
+</ul>
+</div>
+
+<h2 id="s1-1"><span class="num">1.1</span> What Is Mathematics?</h2>
+
+<section class="box rem" id="n1-1-1" aria-labelledby="hn1-1-1"><h4 id="hn1-1-1">Remark 1.1.1 (Placement in these notes).</h4>
+<p>This section collects the problem-solving framework (Pólya and the strategies), inductive reasoning, and deductive reasoning and logic. The placement of the logic material is a best guess.</p>
+</section>
+
+<h3 id="s1-1-1"><span class="num">1.1.1</span> Problem Solving <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n1-1-2" aria-labelledby="hn1-1-2"><h4 id="hn1-1-2">Definition 1.1.2 (Problem; problem solving).</h4>
+<p>A <em>problem</em> is a situation in which a goal is to be reached but no method for reaching it is immediately known to the solver. <em>Problem solving</em> is the process by which such an unfamiliar situation is resolved. A task that the solver can finish with a procedure they already know is an <em>exercise</em>, not a problem. Whether something is a problem therefore depends on the solver.</p>
+</section>
+
+<section class="box alg" id="n1-1-3" aria-labelledby="hn1-1-3"><h4 id="hn1-1-3">Strategy 1.1.3 (Pólya&rsquo;s Four-Step Process).</h4>
+<ol class="num"><li><strong>Understanding the problem.</strong> Identify the unknown, the data, and the conditions. Restate the problem in your own words, and decide whether the information is sufficient, redundant, or contradictory.</li><li><strong>Devising a plan.</strong> Choose one or more strategies (below) that connect the data to the unknown.</li><li><strong>Carrying out the plan.</strong> Carry out the strategy, checking each step.</li><li><strong>Looking back.</strong> Check the result against the original conditions, and ask whether there is another way to get it, whether the method generalizes, and what related problems it solves.</li></ol>
+</section>
+
+<section class="box def" id="n1-1-4" aria-labelledby="hn1-1-4"><h4 id="hn1-1-4">Definition 1.1.4 (Conjecture).</h4>
+<p>A <em>conjecture</em> is a statement believed to be true that has not been proved. It becomes a <em>theorem</em> once it is proved and is <em>refuted</em> once a counterexample is found (Definition <a href="#n1-1-14">1.1.14</a>).</p>
+</section>
+
+<section class="box rem" id="n1-1-5" aria-labelledby="hn1-1-5"><h4 id="hn1-1-5">Remark 1.1.5.</h4>
+<p>Mathematics has many famous unsolved problems, for example Goldbach&rsquo;s conjecture (every even integer greater than $2$ is a sum of two primes) and the twin prime conjecture. The text uses them to show that mathematics is still a living subject.</p>
+</section>
+
+<h3 id="s1-1-2"><span class="num">1.1.2</span> Making a Drawing <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box alg" id="n1-1-6" aria-labelledby="hn1-1-6"><h4 id="hn1-1-6">Strategy 1.1.6 (Making a drawing).</h4>
+<p>Represent the objects and relations of the problem in a diagram, so that geometric or combinatorial structure can be seen directly.</p>
+</section>
+
+<h3 id="s1-1-3"><span class="num">1.1.3</span> Guessing and Checking <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box alg" id="n1-1-7" aria-labelledby="hn1-1-7"><h4 id="hn1-1-7">Strategy 1.1.7 (Guess and check).</h4>
+<p>Propose a candidate solution, test it against the conditions, and use how far it misses to refine the next guess. Done systematically, this is a search over a finite or ordered set of candidates.</p>
+</section>
+
+<h3 id="s1-1-4"><span class="num">1.1.4</span> Making a Table <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box alg" id="n1-1-8" aria-labelledby="hn1-1-8"><h4 id="hn1-1-8">Strategy 1.1.8 (Making a table).</h4>
+<p>Organize the cases or the successive values of a quantity in a table, so that patterns, omissions, and duplications can be spotted.</p>
+</section>
+
+<h3 id="s1-1-5"><span class="num">1.1.5</span> Using a Model <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box alg" id="n1-1-9" aria-labelledby="hn1-1-9"><h4 id="hn1-1-9">Strategy 1.1.9 (Using a model).</h4>
+<p>Replace the problem with a physical or symbolic model (tiles, rods, coins, a simulation) whose behaviour copies the relevant structure.</p>
+</section>
+
+<section class="box ex" id="n1-1-10" aria-labelledby="hn1-1-10"><h4 id="hn1-1-10">Example 1.1.10 (Gauss&rsquo;s sum).</h4>
+<p>To find <span class="nw">$S=1+2+\dots+100$,</span> write the sum forward and backward and add the two lines term by term:
+\[2S=\underbrace{101+101+\cdots+101}_{100\text{ terms}}=10100,\qquad S=5050.\]
+A model of two staircases of tiles fitted together into a $100\times 101$ rectangle shows the same identity.</p>
+</section>
+
+<h3 id="s1-1-6"><span class="num">1.1.6</span> Working Backward <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box alg" id="n1-1-11" aria-labelledby="hn1-1-11"><h4 id="hn1-1-11">Strategy 1.1.11 (Working backward).</h4>
+<p>When the final state is known and the operations that produced it are invertible, apply the inverse operations in reverse order to recover the initial state.</p>
+</section>
+
+<section class="box thm" id="n1-1-12" aria-labelledby="hn1-1-12"><h4 id="hn1-1-12">Theorem 1.1.12 (Tower Puzzle (Tower of Hanoi)).</h4>
+<p>The rules are: disks of distinct sizes sit on one of three pegs, one disk is moved at a time, and no disk may be placed on a smaller one. Under these rules the least number of moves needed to transfer a tower of $n$ disks to another peg is <span class="nw">$M_n=2^n-1$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> To move the largest disk, the other $n-1$ disks must all be on the third peg. So any solution moves an $(n-1)$-tower once, moves the largest disk at least once, and then moves the $(n-1)$-tower again, which gives <span class="nw">$M_n\ge 2M_{n-1}+1$.</span> That plan also achieves the bound, so $M_n=2M_{n-1}+1$ with <span class="nw">$M_1=1$.</span> If <span class="nw">$M_{n-1}=2^{n-1}-1$,</span> then <span class="nw">$M_n=2(2^{n-1}-1)+1=2^n-1$,</span> and the formula follows by induction (Axiom <a href="#n1-1-16">1.1.16</a>). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<h3 id="s1-1-7"><span class="num">1.1.7</span> Inductive Reasoning <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n1-1-13" aria-labelledby="hn1-1-13"><h4 id="hn1-1-13">Definition 1.1.13 (Inductive reasoning).</h4>
+<p><em>Inductive reasoning</em> is the process of forming general conclusions from observations, patterns, or experiments. Its conclusions are conjectures: they are probable, not certain.</p>
+</section>
+
+<section class="box def" id="n1-1-14" aria-labelledby="hn1-1-14"><h4 id="hn1-1-14">Definition 1.1.14 (Counterexample).</h4>
+<p>A <em>counterexample</em> to a universal statement &ldquo;for all $x$ in <span class="nw">$S$,</span> <span class="nw">$P(x)$&rdquo;</span> is a particular $x_0\in S$ for which $P(x_0)$ is false. One counterexample disproves a universal statement. No number of confirming examples proves one.</p>
+</section>
+
+<section class="box ex" id="n1-1-15" aria-labelledby="hn1-1-15"><h4 id="hn1-1-15">Example 1.1.15.</h4>
+<p>&ldquo;$n^2+n+41$ is prime for every <span class="nw">$n\in\W$&rdquo;</span> holds for <span class="nw">$n=0,1,\dots,39$,</span> but $n=40$ gives <span class="nw">$41^2$,</span> which is composite.</p>
+</section>
+
+<section class="box ax" id="n1-1-16" aria-labelledby="hn1-1-16"><h4 id="hn1-1-16">Axiom 1.1.16 (Principle of Mathematical Induction). <span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span></h4>
+<p>Let $P(n)$ be a statement about <span class="nw">$n\in\N$.</span> If $P(1)$ is true, and $P(k)\Rightarrow P(k+1)$ for every <span class="nw">$k\in\N$,</span> then $P(n)$ is true for every <span class="nw">$n\in\N$.</span></p>
+</section>
+
+<section class="box rem" id="n1-1-17" aria-labelledby="hn1-1-17"><h4 id="hn1-1-17">Remark 1.1.17.</h4>
+<p>Despite the name, <em>mathematical induction</em> is a form of <em>deductive</em> reasoning (see Deductive Reasoning and Logic, below). It turns a pattern found by inductive reasoning into a theorem, as in Theorems <a href="#n1-1-12">1.1.12</a>, <a href="MATH141-Lecture-Notes.pdf#page=61" title="Opens the PDF notes">6.1.5</a> and <a href="MATH141-Lecture-Notes.pdf#page=62" title="Opens the PDF notes">6.1.10</a>.</p>
+</section>
+
+<h3 id="s1-1-8"><span class="num">1.1.8</span> Solving a Simpler Problem <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box alg" id="n1-1-18" aria-labelledby="hn1-1-18"><h4 id="hn1-1-18">Strategy 1.1.18 (Solving a simpler problem).</h4>
+<p>Replace the problem with a smaller or more special version (fewer objects, smaller numbers), solve that, and look for a pattern that carries over to the original. The derivation of $M_n=2^n-1$ in Theorem <a href="#n1-1-12">1.1.12</a> is an example.</p>
+</section>
+
+<h3 id="s1-1-9"><span class="num">1.1.9</span> Deductive Reasoning and Logic <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n1-1-19" aria-labelledby="hn1-1-19"><h4 id="hn1-1-19">Definition 1.1.19 (Statement; premise; argument).</h4>
+<p>A <em>statement</em> (or <em>proposition</em>) is a sentence that is either true or false, but not both. An <em>argument</em> is a list of statements called <em>premises</em>, followed by a statement called the <em>conclusion</em>.</p>
+</section>
+
+<section class="box def" id="n1-1-20" aria-labelledby="hn1-1-20"><h4 id="hn1-1-20">Definition 1.1.20 (Deductive reasoning; validity).</h4>
+<p><em>Deductive reasoning</em> is the process of drawing conclusions that follow <em>necessarily</em> from given premises. An argument is <em>valid</em> if the conclusion is true in every case where all the premises are true. Otherwise the argument (and its reasoning) is <em>invalid</em>.</p>
+</section>
+
+<section class="box rem" id="n1-1-21" aria-labelledby="hn1-1-21"><h4 id="hn1-1-21">Remark 1.1.21.</h4>
+<p>Validity is about form, not content. A valid argument can have a false conclusion if a premise is false, and an invalid argument can happen to have a true conclusion. Compare inductive reasoning, earlier in this section, whose conclusions are only probable.</p>
+</section>
+
+<h3 id="s1-1-10"><span class="num">1.1.10</span> Venn Diagrams <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n1-1-22" aria-labelledby="hn1-1-22"><h4 id="hn1-1-22">Definition 1.1.22 (Categorical statements).</h4>
+<p>For sets $A$ and $B$ (with universal set <span class="nw">$U$):</span></p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Statement</th><th scope="col">Set-theoretic meaning</th></tr></thead><tbody><tr><td>All $A$ are $B$</td><td>$A\subseteq B$</td></tr><tr><td>No $A$ are $B$</td><td>$A\cap B=\varnothing$</td></tr><tr><td>Some $A$ are $B$</td><td>$A\cap B\neq\varnothing$</td></tr><tr><td>Some $A$ are not $B$</td><td>$A\cap B'\neq\varnothing$  (equivalently <span class="nw">$A\not\subseteq B$)</span></td></tr></tbody></table></div>
+</section>
+
+<section class="box alg" id="n1-1-23" aria-labelledby="hn1-1-23"><h4 id="hn1-1-23">Algorithm 1.1.23 (Testing validity with Venn diagrams).</h4>
+<p>(1) Draw a diagram that makes every premise true, in the most general way possible. (2) If the conclusion is true in <em>every</em> such diagram, the argument is valid. (3) If some diagram satisfying all the premises makes the conclusion false, that diagram is a counterexample, and the argument is invalid.</p>
+</section>
+
+<section class="box ex" id="n1-1-24" aria-labelledby="hn1-1-24"><h4 id="hn1-1-24">Example 1.1.24.</h4>
+<p>&ldquo;All teachers are patient. Kim is a teacher. Therefore Kim is patient.&rdquo; This argument is valid: <span class="nw">$\text{Kim}\in T\subseteq P$.</span> &ldquo;All teachers are patient. Kim is patient. Therefore Kim is a teacher.&rdquo; This one is invalid: Kim can be placed in <span class="nw">$P\setminus T$.</span></p>
+</section>
+
+<section class="box thm" id="n1-1-25" aria-labelledby="hn1-1-25"><h4 id="hn1-1-25">Theorem 1.1.25 (Negations of quantified statements). <span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span></h4>
+<p>The negation of &ldquo;All $A$ are <span class="nw">$B$&rdquo;</span> is &ldquo;Some $A$ are not <span class="nw">$B$&rdquo;.</span> The negation of &ldquo;Some $A$ are <span class="nw">$B$&rdquo;</span> is &ldquo;No $A$ are <span class="nw">$B$&rdquo;.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> $\neg(A\subseteq B)\iff \exists x\,(x\in A\wedge x\notin B) \iff A\cap B'\neq\varnothing$, and $\neg(A\cap B\neq\varnothing) \iff A\cap B=\varnothing$. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<h3 id="s1-1-11"><span class="num">1.1.11</span> Conditional Statements <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n1-1-26" aria-labelledby="hn1-1-26"><h4 id="hn1-1-26">Definition 1.1.26 (Negation, conjunction, disjunction). <span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span></h4>
+<p>For statements <span class="nw">$p,q$:</span> the <em>negation</em> $\neg p$ (&ldquo;not <span class="nw">$p$&rdquo;)</span> is true exactly when $p$ is false. The <em>conjunction</em> $p\wedge q$ is true exactly when both are true. The <em>disjunction</em> $p\vee q$ is true when at least one is true.</p>
+</section>
+
+<section class="box def" id="n1-1-27" aria-labelledby="hn1-1-27"><h4 id="hn1-1-27">Definition 1.1.27 (Conditional statement).</h4>
+<p>A <em>conditional statement</em> is a statement of the form &ldquo;if <span class="nw">$p$,</span> then <span class="nw">$q$&rdquo;,</span> written <span class="nw">$p\Rightarrow q$.</span> Here $p$ is the <em>hypothesis</em> (&ldquo;if part&rdquo;, antecedent) and $q$ is the <em>conclusion</em> (&ldquo;then part&rdquo;, consequent). It is false only when $p$ is true and $q$ is false:</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">$p$</th><th scope="col">$q$</th><th scope="col">$p\Rightarrow q$</th></tr></thead><tbody><tr><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td></tr></tbody></table></div>
+</section>
+
+<section class="box def" id="n1-1-28" aria-labelledby="hn1-1-28"><h4 id="hn1-1-28">Definition 1.1.28 (Converse, inverse, contrapositive).</h4>
+<p>For the conditional <span class="nw">$p\Rightarrow q$:</span></p>
+<ul><li>the <em>converse</em> is <span class="nw">$q\Rightarrow p$;</span></li><li>the <em>inverse</em> is <span class="nw">$\neg p\Rightarrow\neg q$;</span></li><li>the <em>contrapositive</em> is <span class="nw">$\neg q\Rightarrow\neg p$.</span></li></ul>
+</section>
+
+<section class="box def" id="n1-1-29" aria-labelledby="hn1-1-29"><h4 id="hn1-1-29">Definition 1.1.29 (Logical equivalence).</h4>
+<p>Two statements are <em>logically equivalent</em>, written <span class="nw">$P\equiv Q$,</span> if they have the same truth value in every case. That is, whenever one is true the other is true, and whenever one is false the other is false.</p>
+</section>
+
+<section class="box thm" id="n1-1-30" aria-labelledby="hn1-1-30"><h4 id="hn1-1-30">Theorem 1.1.30 (Contrapositive equivalence).</h4>
+<p>(a) $p\Rightarrow q \equiv \neg q\Rightarrow\neg p$.  (b) $q\Rightarrow p\equiv \neg p\Rightarrow\neg q$ (the converse and the inverse are equivalent).  (c) In general, $p\Rightarrow q$ is <em>not</em> equivalent to its converse.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> (a) Both sides are false exactly when $p$ is true and $q$ is false: for <span class="nw">$\neg q\Rightarrow\neg p$,</span> that is the case &ldquo;$\neg q$ true and $\neg p$ false&rdquo;. (b) is (a) applied to <span class="nw">$q\Rightarrow p$.</span> (c) Take $p$ false and $q$ true: then $p\Rightarrow q$ is true and $q\Rightarrow p$ is false. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box def" id="n1-1-31" aria-labelledby="hn1-1-31"><h4 id="hn1-1-31">Definition 1.1.31 (Biconditional).</h4>
+<p>The <em>biconditional</em> &ldquo;$p$ if and only if <span class="nw">$q$&rdquo;,</span> written <span class="nw">$p\iff q$,</span> is the conjunction $(p\Rightarrow q)\wedge(q\Rightarrow p)$ of a conditional and its converse. It is true exactly when $p$ and $q$ have the same truth value.</p>
+</section>
+
+<section class="box rem" id="n1-1-32" aria-labelledby="hn1-1-32"><h4 id="hn1-1-32">Remark 1.1.32.</h4>
+<p>Mathematical definitions are biconditionals, even when they are written &ldquo;if&rdquo;. Many theorems in these notes, such as the divisibility tests of Section 4.2, are biconditionals proved one direction at a time.</p>
+</section>
+
+<h3 id="s1-1-12"><span class="num">1.1.12</span> Reasoning with Conditional Statements <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box thm" id="n1-1-33" aria-labelledby="hn1-1-33"><h4 id="hn1-1-33">Theorem 1.1.33 (Law of Detachment (modus ponens)).</h4>
+<p>From the premises $p\Rightarrow q$ and <span class="nw">$p$,</span> one may validly conclude <span class="nw">$q$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> In the only row of the truth table where $p\Rightarrow q$ and $p$ are both true, $q$ is true. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box thm" id="n1-1-34" aria-labelledby="hn1-1-34"><h4 id="hn1-1-34">Theorem 1.1.34 (Law of Contraposition (modus tollens)).</h4>
+<p>From the premises $p\Rightarrow q$ and <span class="nw">$\neg q$,</span> one may validly conclude <span class="nw">$\neg p$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> By Theorem <a href="#n1-1-30">1.1.30</a>(a), $p\Rightarrow q\equiv\neg q\Rightarrow\neg p$. Now apply Theorem <a href="#n1-1-33">1.1.33</a>. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box thm" id="n1-1-35" aria-labelledby="hn1-1-35"><h4 id="hn1-1-35">Theorem 1.1.35 (Law of Syllogism (chain rule)). <span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span></h4>
+<p>From the premises $p\Rightarrow q$ and <span class="nw">$q\Rightarrow r$,</span> one may validly conclude <span class="nw">$p\Rightarrow r$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> If $p$ is true, then $q$ is true by detachment, and so $r$ is true. If $p$ is false, then $p\Rightarrow r$ is true vacuously. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box rem" id="n1-1-36" aria-labelledby="hn1-1-36"><h4 id="hn1-1-36">Remark 1.1.36 (Two common fallacies).</h4>
+<p><em>Affirming the conclusion</em>: from $p\Rightarrow q$ and <span class="nw">$q$,</span> concluding <span class="nw">$p$.</span> <em>Denying the hypothesis</em>: from $p\Rightarrow q$ and <span class="nw">$\neg p$,</span> concluding <span class="nw">$\neg q$.</span> Both are invalid. They confuse a conditional with its converse or its inverse (Theorem <a href="#n1-1-30">1.1.30</a>(c)).</p>
+</section>
+
+<h2 id="s1-2"><span class="num">1.2</span> Sets</h2>
+
+<h3 id="s1-2-1"><span class="num">1.2.1</span> Sets and Their Elements <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n1-2-1" aria-labelledby="hn1-2-1"><h4 id="hn1-2-1">Definition 1.2.1 (Set; element).</h4>
+<p>A <em>set</em> is a well-defined collection of objects, called its <em>elements</em> or <em>members</em>. &ldquo;Well-defined&rdquo; means that every object either is or is not in the set. We write $k\in S$ if $k$ is an element of <span class="nw">$S$,</span> and $k\notin S$ otherwise.</p>
+</section>
+
+<section class="box def" id="n1-2-2" aria-labelledby="hn1-2-2"><h4 id="hn1-2-2">Definition 1.2.2 (Describing sets).</h4>
+<p>A set may be described in words, by listing its elements in braces (<em>roster notation</em>), e.g. <span class="nw">$\{2,4,6,8\}$,</span> or by a property (<em>set-builder notation</em>), e.g. $\{x\in\W : x \text{ is even and } 0&lt;x&lt;10\}$. Neither the order of listing nor repetitions matter.</p>
+</section>
+
+<section class="box def" id="n1-2-3" aria-labelledby="hn1-2-3"><h4 id="hn1-2-3">Definition 1.2.3 (Empty set).</h4>
+<p>The <em>empty set</em> (or <em>null set</em>), written $\varnothing$ or <span class="nw">$\{\ \}$,</span> is the set with no elements.</p>
+</section>
+
+<section class="box def" id="n1-2-4" aria-labelledby="hn1-2-4"><h4 id="hn1-2-4">Definition 1.2.4 (One-to-one correspondence).</h4>
+<p>Two sets $A$ and $B$ are in <em>one-to-one correspondence</em> if there is a pairing of the elements of $A$ with the elements of $B$ in which each element of $A$ is paired with exactly one element of <span class="nw">$B$,</span> and each element of $B$ is paired with exactly one element of <span class="nw">$A$.</span> Equivalently, there is a bijection <span class="nw">$A\to B$.</span></p>
+</section>
+
+<section class="box def" id="n1-2-5" aria-labelledby="hn1-2-5"><h4 id="hn1-2-5">Definition 1.2.5 (Same number of elements; finite and infinite sets).</h4>
+<p>Two sets have the <em>same number of elements</em> (are <em>equivalent</em>, <span class="nw">$A\sim B$)</span> if they can be put into one-to-one correspondence. A set is <em>finite</em> if it is empty or equivalent to $\{1,2,\dots,n\}$ for some <span class="nw">$n\in\N$.</span> In that case $\card{A}=n$ (and <span class="nw">$\card{\varnothing}=0$).</span> A set that is not finite is <em>infinite</em>.</p>
+</section>
+
+<section class="box rem" id="n1-2-6" aria-labelledby="hn1-2-6"><h4 id="hn1-2-6">Remark 1.2.6.</h4>
+<p>Counting is building a one-to-one correspondence with <span class="nw">$\{1,\dots,n\}$.</span> This is how the text defines <em>whole number</em> in Section 2.1: the number of elements of a finite set.</p>
+</section>
+
+<section class="box thm" id="n1-2-7" aria-labelledby="hn1-2-7"><h4 id="hn1-2-7">Theorem 1.2.7.</h4>
+<p>$\N$ is infinite. More generally, a set that is equivalent to a proper subset of itself is infinite.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> The map $n\mapsto 2n$ pairs $\N$ with its proper subset of even numbers. For the general statement, suppose $A$ is finite with <span class="nw">$\card{A}=n$.</span> Then (by induction on <span class="nw">$n$,</span> using the pigeonhole principle) every proper subset of $A$ has fewer than $n$ elements, so it cannot be equivalent to <span class="nw">$A$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box model" id="n1-2-8" aria-labelledby="hn1-2-8"><h4 id="hn1-2-8">Model & Pedagogy Remark 1.2.8 (Venn diagrams).</h4>
+<p>A <em>Venn diagram</em> shows sets as regions (usually circles) inside a rectangle that stands for the universal set. Shading shows relations and operations. Venn diagrams are a visual proof aid for identities with two or three sets, and for counting problems (Theorem <a href="#n1-2-18">1.2.18</a>).</p>
+</section>
+
+<h3 id="s1-2-2"><span class="num">1.2.2</span> Relationships between Sets <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n1-2-9" aria-labelledby="hn1-2-9"><h4 id="hn1-2-9">Definition 1.2.9 (Universal set).</h4>
+<p>A <em>universal set</em> $U$ is a set that contains every element under consideration in a given context.</p>
+</section>
+
+<section class="box def" id="n1-2-10" aria-labelledby="hn1-2-10"><h4 id="hn1-2-10">Definition 1.2.10 (Subset; proper subset; equality).</h4>
+<p>$A$ is a <em>subset</em> of <span class="nw">$B$,</span> written <span class="nw">$A\subseteq B$,</span> if every element of $A$ is an element of <span class="nw">$B$.</span> $A$ is a <em>proper subset</em> of <span class="nw">$B$,</span> written <span class="nw">$A\subsetneq B$,</span> if $A\subseteq B$ and $B$ has an element not in <span class="nw">$A$.</span> Sets $A$ and $B$ are <em>equal</em>, <span class="nw">$A=B$,</span> if $A\subseteq B$ and <span class="nw">$B\subseteq A$.</span></p>
+</section>
+
+<section class="box thm" id="n1-2-11" aria-labelledby="hn1-2-11"><h4 id="hn1-2-11">Theorem 1.2.11 (Basic subset facts).</h4>
+<p>For all sets <span class="nw">$A,B,C$:</span> (a) <span class="nw">$\varnothing\subseteq A$;</span> (b) <span class="nw">$A\subseteq A$;</span> (c) if $A\subseteq B$ and <span class="nw">$B\subseteq C$,</span> then <span class="nw">$A\subseteq C$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> (a) The statement &ldquo;$x\in\varnothing\Rightarrow x\in A$&rdquo; is vacuously true. (b) is immediate. (c) If <span class="nw">$x\in A$,</span> then <span class="nw">$x\in B$,</span> and therefore <span class="nw">$x\in C$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box thm" id="n1-2-12" aria-labelledby="hn1-2-12"><h4 id="hn1-2-12">Theorem 1.2.12 (Number of subsets). <span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span></h4>
+<p>A set with $n$ elements has exactly $2^n$ subsets.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> To form a subset, decide independently for each of the $n$ elements whether to include it. This gives $2\cdot2\cdots2=2^n$ choices. (Compare row $n$ of Pascal&rsquo;s triangle, Theorem <a href="MATH141-Lecture-Notes.pdf#page=62" title="Opens the PDF notes">6.1.7</a>(c).) <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box def" id="n1-2-13" aria-labelledby="hn1-2-13"><h4 id="hn1-2-13">Definition 1.2.13 (Disjoint sets).</h4>
+<p>Sets $A$ and $B$ are <em>disjoint</em> if they have no elements in common, that is, <span class="nw">$A\cap B=\varnothing$.</span></p>
+</section>
+
+<h3 id="s1-2-3"><span class="num">1.2.3</span> Operations on Sets <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
+
+<section class="box def" id="n1-2-14" aria-labelledby="hn1-2-14"><h4 id="hn1-2-14">Definition 1.2.14 (Intersection, union, complement).</h4>
+<p>Let <span class="nw">$A,B\subseteq U$.</span></p>
+<ul><li>The <em>intersection</em> is $A\cap B=\{x : x\in A \text{ and } x\in B\}$.</li><li>The <em>union</em> is $A\cup B=\{x : x\in A \text{ or } x\in B\}$. Here &ldquo;or&rdquo; is inclusive.</li><li>The <em>complement</em> of $A$ (relative to <span class="nw">$U$)</span> is <span class="nw">$A'=\{x\in U : x\notin A\}$.</span></li></ul>
+</section>
+
+<section class="box rem" id="n1-2-15" aria-labelledby="hn1-2-15"><h4 id="hn1-2-15">Remark 1.2.15.</h4>
+<p>The text phrases complements as a pair: if $A$ and $B$ are disjoint and <span class="nw">$A\cup B=U$,</span> then $A'=B$ and <span class="nw">$B'=A$.</span> Theorem <a href="#n1-2-16">1.2.16</a> shows this agrees with the definition above.</p>
+</section>
+
+<section class="box thm" id="n1-2-16" aria-labelledby="hn1-2-16"><h4 id="hn1-2-16">Theorem 1.2.16.</h4>
+<p>For <span class="nw">$A,B\subseteq U$:</span>  $B=A' \iff (A\cap B=\varnothing \text{ and } A\cup B=U)$. Also, <span class="nw">$(A')'=A$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> (<span class="nw">$\Rightarrow$)</span> No $x$ is both in $A$ and not in <span class="nw">$A$,</span> and every $x\in U$ is either in $A$ or not in <span class="nw">$A$.</span> (<span class="nw">$\Leftarrow$)</span> If <span class="nw">$x\in B$,</span> then $x\notin A$ (disjointness), so <span class="nw">$x\in A'$.</span> If <span class="nw">$x\in A'$,</span> then <span class="nw">$x\notin A$,</span> and since <span class="nw">$x\in A\cup B$,</span> we get <span class="nw">$x\in B$.</span> For the last claim, apply the equivalence twice, using the symmetry of its right-hand side in $A$ and <span class="nw">$B$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box thm" id="n1-2-17" aria-labelledby="hn1-2-17"><h4 id="hn1-2-17">Theorem 1.2.17 (Algebra of sets).</h4>
+<p>For subsets $A,B,C$ of <span class="nw">$U$:</span></p>
+<ol class="alpha"><li>(Commutative) <span class="nw">$A\cup B=B\cup A$,</span>  <span class="nw">$A\cap B=B\cap A$;</span></li><li>(Associative) <span class="nw">$(A\cup B)\cup C=A\cup(B\cup C)$,</span>  <span class="nw">$(A\cap B)\cap C=A\cap(B\cap C)$;</span></li><li>(Distributive) $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$,  $A\cup(B\cap C)=(A\cup B)\cap(A\cup C)$;</li><li>(De Morgan)<span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span> <span class="nw">$(A\cup B)'=A'\cap B'$,</span>  <span class="nw">$(A\cap B)'=A'\cup B'$.</span></li></ol>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Each identity follows from the corresponding law of logic, applied to the statements &ldquo;<span class="nw">$x\in A$&rdquo;,</span> &ldquo;<span class="nw">$x\in B$&rdquo;,</span> &ldquo;<span class="nw">$x\in C$&rdquo;.</span> For example, for the first De Morgan law: $x\in(A\cup B)' \iff \neg(x\in A \vee x\in B) \iff (x\notin A)\wedge(x\notin B)\iff x\in A'\cap B'$. A truth table (Section 1.1, Deductive Reasoning and Logic) or a Venn diagram with every region shaded checks each case. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box thm" id="n1-2-18" aria-labelledby="hn1-2-18"><h4 id="hn1-2-18">Theorem 1.2.18 (Inclusion&ndash;exclusion for two sets).</h4>
+<p>If $A$ and $B$ are finite, then $\card{A\cup B}=\card{A}+\card{B}-\card{A\cap B}$. In particular, if <span class="nw">$A\cap B=\varnothing$,</span> then $\card{A\cup B}=\card{A}+\card{B}$.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> $A\cup B$ is the union of the pairwise disjoint sets <span class="nw">$A\setminus B$,</span> <span class="nw">$A\cap B$,</span> and <span class="nw">$B\setminus A$.</span> In <span class="nw">$\card{A}+\card{B}$,</span> the elements of $A\cap B$ are counted twice and all others once. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box rem" id="n1-2-19" aria-labelledby="hn1-2-19"><h4 id="hn1-2-19">Remark 1.2.19.</h4>
+<p>The disjoint case of Theorem <a href="#n1-2-18">1.2.18</a> is the basis for the definition of whole-number addition in Section 3.1.</p>
+</section>
+
+<section class="box thm" id="n1-2-20" aria-labelledby="hn1-2-20"><h4 id="hn1-2-20">Theorem 1.2.20 (Inclusion&ndash;exclusion for three sets). <span class="gd" title="Added for MATH 141 Guiding Document standard 21">GD&nbsp;21</span></h4>
+<p>For finite sets <span class="nw">$A,B,C$:</span>
+\[\card{A\cup B\cup C}=\card A+\card B+\card C-\card{A\cap B}-\card{A\cap C}-\card{B\cap C}+\card{A\cap B\cap C}.\]</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> An element that lies in exactly $j\ge1$ of the three sets is counted $j-\binom j2+\binom j3$ times on the right: once if <span class="nw">$j=1$,</span> $2-1=1$ time if <span class="nw">$j=2$,</span> and $3-3+1=1$ time if <span class="nw">$j=3$.</span> So each element of the union is counted exactly once. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box alg" id="n1-2-21" aria-labelledby="hn1-2-21"><h4 id="hn1-2-21">Algorithm 1.2.21 (Solving Venn-diagram problems). <span class="gd" title="Added for MATH 141 Guiding Document standard 21">GD&nbsp;21</span></h4>
+<p>(1) Draw one region per set inside a rectangle for the universal set. (2) Fill in the innermost region (the intersection of all the sets) first. (3) Work outward, subtracting the counts already placed from each given total. (4) Find the region outside every circle by subtracting the size of the union from <span class="nw">$\card U$.</span> (5) Check that the regions add up to every given total.</p>
+</section>
+
+<section class="box ex" id="n1-2-22" aria-labelledby="hn1-2-22"><h4 id="hn1-2-22">Example 1.2.22 (Real-life Venn problems). <span class="gd" title="Added for MATH 141 Guiding Document standard 21">GD&nbsp;21</span></h4>
+<p>(a) A survey of $50$ teachers found that $28$ use base-ten blocks, $22$ use fraction strips, and $10$ use both. The overlap gets <span class="nw">$10$,</span> so &ldquo;blocks only&rdquo; is $18$ and &ldquo;strips only&rdquo; is <span class="nw">$12$.</span> The union has $18+10+12=40$ teachers (equivalently <span class="nw">$28+22-10$,</span> by Theorem <a href="#n1-2-18">1.2.18</a>), so $50-40=10$ use neither.
+(b) Of $40$ students, $30$ take at least one of art, music, or drama: $18$ take art, $15$ music, $12$ drama, $7$ art and music, $5$ art and drama, and $4$ music and drama. If $x$ take all three, Theorem <a href="#n1-2-20">1.2.20</a> gives <span class="nw">$30=18+15+12-7-5-4+x$,</span> so <span class="nw">$x=1$,</span> and $10$ students take none of the three.</p>
+</section>
+
+<div class="pager"><a href="./">&larr; All chapters</a><a href="#contents">Back to contents &uarr;</a></div>
+</main>
+<footer>MATH 141 · Ryan Pennell · Ivy Tech Community College, Bloomington. Following Bassarear &amp; Moss, <em>Mathematics for Elementary School Teachers</em>, 7th ed.</footer>
+</body>
+</html>
