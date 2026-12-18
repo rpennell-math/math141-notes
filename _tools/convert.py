@@ -43,6 +43,8 @@ def cref(keys, cap=False):
     for kind, num in items:
         if num.startswith(f"{chap}."):
             links.append(f'<a href="#{anchor(num)}">{num}</a>')
+        elif 1 <= int(num.split(".")[0]) <= 6:
+            links.append(f'<a href="chapter-{num.split(".")[0]}.html#{anchor(num)}">{num}</a>')
         else:
             pg = pdfpage(kind, num)
             href = f"MATH141-Lecture-Notes.pdf#page={pg}" if pg else "MATH141-Lecture-Notes.pdf"
@@ -74,6 +76,7 @@ def inline(s):
     s = s.replace("---", "&mdash;").replace("--", "&ndash;")
     s = s.replace(r"\'o", "ó").replace(r"P\&rsquo;olya", "Pólya").replace("e.g.\\ ", "e.g. ")
     s = re.sub(r"\\textsc\{([^{}]*)\}", r'<span class="sc">\1</span>', s)
+    s = re.sub(r"\\strike\{([^{}]*)\}", r'<s>\1</s><span class="sr"> (crossed out)</span>', s)
     s = re.sub(r"\\(small|noindent|medskip|smallskip|bigskip)\b\s*", "", s)
     s = re.sub(r"\\(dots|ldots)\b", "&hellip;", s)
     s = s.replace(r"\qquad", "&emsp;&emsp;").replace(r"\quad", "&emsp;").replace(r"\,", "&thinsp;")

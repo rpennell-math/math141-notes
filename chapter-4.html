@@ -84,7 +84,7 @@ MathJax = {
     <h1>Understanding Multiplication and Division</h1>
     <p>Ryan Pennell · Ivy Tech Community College, Bloomington</p>
     <div class="btns">
-      <a class="btn primary" href="MATH141-Lecture-Notes.pdf#page=40">This chapter in the PDF</a>
+      <a class="btn primary" href="MATH141-Lecture-Notes.pdf#page=42">This chapter in the PDF</a>
       <a class="btn ghost" href="./">All chapters</a>
     </div>
   </div>
@@ -117,7 +117,7 @@ The numbers $r$ and $s$ are called <em>factors</em> of the product.</p>
 <p>If $\card{R}=r$ and <span class="nw">$\card{S}=s$,</span> then <span class="nw">$r\times s=\card{R\times S}$,</span> where $R\times S=\{(x,y):x\in R,\,y\in S\}$.</p>
 </section>
 
-<div class="proof"><p><em>Proof.</em> $R\times S=\bigcup_{x\in R}\{x\}\times S$, a union of $r$ pairwise disjoint sets, each equivalent to <span class="nw">$S$.</span> By Definition <a href="MATH141-Lecture-Notes.pdf" title="Opens the PDF notes">3.1.1</a> applied repeatedly, it has $s+\cdots+s$ ($r$ times) elements. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> $R\times S=\bigcup_{x\in R}\{x\}\times S$, a union of $r$ pairwise disjoint sets, each equivalent to <span class="nw">$S$.</span> By Definition <a href="chapter-3.html#n3-1-1">3.1.1</a> applied repeatedly, it has $s+\cdots+s$ ($r$ times) elements. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
 <section class="box model" id="n4-1-3" aria-labelledby="hn4-1-3"><h4 id="hn4-1-3">Model & Pedagogy Remark 4.1.3 (Concepts and models of multiplication).</h4>
 <p>The text uses three models. <em>Repeated addition</em>: $r$ groups of <span class="nw">$s$.</span> The <em>rectangular array</em>: $r$ rows of $s$ objects, which makes commutativity visible by rotating the array. The <em>tree diagram</em>: $r$ branches, each splitting into <span class="nw">$s$,</span> which counts choices and is Lemma <a href="#n4-1-2">4.1.2</a> in visual form (the <em>fundamental counting principle</em>). Base-ten pieces show $3\times14$ as three copies of one long and four units, regrouped into $4$ longs and $2$ units.</p>
@@ -134,7 +134,7 @@ The numbers $r$ and $s$ are called <em>factors</em> of the product.</p>
 </section>
 
 <section class="box alg" id="n4-1-6" aria-labelledby="hn4-1-6"><h4 id="hn4-1-6">Algorithm 4.1.6 (Egyptian doubling (Rhind Papyrus)).</h4>
-<p>To compute <span class="nw">$a\times b$,</span> list $1,2,4,8,\dots$ alongside <span class="nw">$b,2b,4b,8b,\dots$.</span> Choose powers of two that sum to $a$ (its base-two representation, Theorem <a href="MATH141-Lecture-Notes.pdf#page=16" title="Opens the PDF notes">2.1.6</a>), and add the matching multiples of <span class="nw">$b$.</span> Correctness follows from the distributive property.</p>
+<p>To compute <span class="nw">$a\times b$,</span> list $1,2,4,8,\dots$ alongside <span class="nw">$b,2b,4b,8b,\dots$.</span> Choose powers of two that sum to $a$ (its base-two representation, Theorem <a href="chapter-2.html#n2-1-6">2.1.6</a>), and add the matching multiples of <span class="nw">$b$.</span> Correctness follows from the distributive property.</p>
 </section>
 
 <section class="box alg" id="n4-1-7" aria-labelledby="hn4-1-7"><h4 id="hn4-1-7">Algorithm 4.1.7 (Lattice multiplication). <span class="gd" title="Added for MATH 141 Guiding Document standard 7">GD&nbsp;7</span></h4>
@@ -149,63 +149,107 @@ The numbers $r$ and $s$ are called <em>factors</em> of the product.</p>
 
 <div class="proof"><p><em>Proof.</em> Suppose the cell in the column of digit $b_j$ (place value <span class="nw">$10^j$)</span> and the row of digit $a_i$ (place value <span class="nw">$10^i$)</span> holds <span class="nw">$a_ib_j=10t+u$.</span> By the distributive property, this cell contributes $a_ib_j\,10^{i+j}=t\cdot10^{i+j+1}+u\cdot10^{i+j}$ to $\big(\sum a_i10^i\big)\big(\sum b_j10^j\big)$. The diagonals put the units digit $u$ of every cell with <span class="nw">$i+j=k$,</span> and the tens digit $t$ of every cell with <span class="nw">$i+j=k-1$,</span> in the same strip. So the $k$th strip from the lower right, counting from <span class="nw">$0$,</span> collects exactly the terms with place value <span class="nw">$10^k$.</span> Adding the strips with carries is then the addition algorithm. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
+<section class="box alg" id="n4-1-9" aria-labelledby="hn4-1-9"><h4 id="hn4-1-9">Algorithm 4.1.9 (Vertical and crosswise). <span class="gd" title="Added for MATH 141 Guiding Document standard 7">GD&nbsp;7</span></h4>
+<p>To multiply two-digit numbers $10a+b$ and <span class="nw">$10c+d$:</span> multiply the tens digits (<span class="nw">$ac$),</span> add the two cross products (<span class="nw">$ad+bc$),</span> and multiply the ones digits (<span class="nw">$bd$).</span> Write these three results in the hundreds, tens, and ones places, carrying from right to left. For <span class="nw">$23\times41$:</span> <span class="nw">$2\cdot4=8$;</span> <span class="nw">$2\cdot1+3\cdot4=14$;</span> <span class="nw">$3\cdot1=3$.</span> The ones place is <span class="nw">$3$;</span> the tens place is <span class="nw">$14$,</span> so write $4$ and carry <span class="nw">$1$;</span> the hundreds place is <span class="nw">$8+1=9$.</span> So <span class="nw">$23\times41=943$.</span></p>
+</section>
+
+<div class="proof"><p><em>Why it works.</em> By the distributive property, $(10a+b)(10c+d)=100ac+10(ad+bc)+bd$. This is the partial-products algorithm with the two middle partial products combined. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box model" id="n4-1-10" aria-labelledby="hn4-1-10"><h4 id="hn4-1-10">Model & Pedagogy Remark 4.1.10 (Line multiplication and Napier&rsquo;s bones). <span class="gd" title="Added for MATH 141 Guiding Document standard 7">GD&nbsp;7</span></h4>
+<p><em>Japanese line multiplication</em> draws each digit of one factor as a group of parallel lines and each digit of the other as a group of crossing lines. The intersections, counted in diagonal regions, are exactly <span class="nw">$ac$,</span> <span class="nw">$ad+bc$,</span> and <span class="nw">$bd$:</span> for $12\times13$ the regions hold <span class="nw">$1$,</span> <span class="nw">$5$,</span> and $6$ intersections, giving <span class="nw">$156$.</span> <em>Napier&rsquo;s bones</em> (John Napier, 1617) are rods printed with the multiples of one digit, each multiple split diagonally into tens and ones as in a lattice cell. Laying the <span class="nw">$4$,</span> <span class="nw">$6$,</span> and $7$ rods side by side and reading the row for $3$ gives the cells <span class="nw">$12$,</span> <span class="nw">$18$,</span> <span class="nw">$21$.</span> Adding along the diagonals from the right gives <span class="nw">$1$;</span> $2+8=10$ (write <span class="nw">$0$,</span> carry <span class="nw">$1$);</span> <span class="nw">$1+2+1=4$;</span> <span class="nw">$1$.</span> So <span class="nw">$467\times3=1401$.</span> Both are the lattice method (Algorithm <a href="#n4-1-7">4.1.7</a>) in another form, and all three are vertical and crosswise drawn out.</p>
+</section>
+
+<section class="box alg" id="n4-1-11" aria-labelledby="hn4-1-11"><h4 id="hn4-1-11">Algorithm 4.1.11 (Russian peasant multiplication). <span class="gd" title="Added for MATH 141 Guiding Document standard 7">GD&nbsp;7</span></h4>
+<p>To multiply <span class="nw">$a\times b$,</span> write $a$ and $b$ at the top of two columns. Repeatedly halve the left number, dropping any remainder, and double the right number, until the left number is <span class="nw">$1$.</span> Cross out every row whose left number is even. The product is the sum of the right numbers that remain. For <span class="nw">$18\times23$:</span></p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Halve</th><th scope="col">Double</th></tr></thead><tbody><tr><td>18</td><td><s>23</s><span class="sr"> (crossed out)</span></td></tr><tr><td>9</td><td>46</td></tr><tr><td>4</td><td><s>92</s><span class="sr"> (crossed out)</span></td></tr><tr><td>2</td><td><s>184</s><span class="sr"> (crossed out)</span></td></tr><tr><td>1</td><td>368</td></tr></tbody></table></div>
+<p>so <span class="nw">$18\times23=46+368=414$.</span></p>
+</section>
+
+<section class="box thm" id="n4-1-12" aria-labelledby="hn4-1-12"><h4 id="hn4-1-12">Theorem 4.1.12.</h4>
+<p>Russian peasant multiplication gives <span class="nw">$a\times b$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Let the rows be <span class="nw">$(L_0,R_0)=(a,b)$,</span> <span class="nw">$L_{i+1}=\lfloor L_i/2\rfloor$,</span> and <span class="nw">$R_{i+1}=2R_i$.</span> By the Division Algorithm, $L_i=2L_{i+1}+\epsilon_i$ with <span class="nw">$\epsilon_i\in\{0,1\}$,</span> and $\epsilon_i=1$ exactly when $L_i$ is odd. Then $L_iR_i=L_{i+1}R_{i+1}+\epsilon_iR_i$. Applying this from the first row to the last (where the left number is <span class="nw">$1$,</span> and halving again would give <span class="nw">$0$)</span> gives <span class="nw">$ab=\sum_i\epsilon_iR_i$,</span> the sum of the right numbers in odd rows. The odd rows read from the bottom up are the base-two digits of $a$ (<span class="nw">$18=10010_{\text{two}}$),</span> so this is the Egyptian doubling method (Algorithm <a href="#n4-1-6">4.1.6</a>) with the binary expansion found by repeated division (Section 2.1). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
 <h3 id="s4-1-2"><span class="num">4.1.2</span> Number Properties <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box thm" id="n4-1-9" aria-labelledby="hn4-1-9"><h4 id="hn4-1-9">Theorem 4.1.9 (Properties of whole-number multiplication).</h4>
+<section class="box thm" id="n4-1-13" aria-labelledby="hn4-1-13"><h4 id="hn4-1-13">Theorem 4.1.13 (Properties of whole-number multiplication).</h4>
 <p>For all <span class="nw">$a,b,c\in\W$:</span></p>
 <ol class="alpha"><li>(Closure) $a\times b$ is a unique whole number;</li><li>(Identity) <span class="nw">$1\times a=a\times1=a$,</span> and $1$ is the only multiplicative identity;</li><li>(Commutative) <span class="nw">$a\times b=b\times a$;</span></li><li>(Associative) $(a\times b)\times c=a\times(b\times c)$;</li><li>(Distributive) $a\times(b+c)=a\times b+a\times c$;</li><li>(Zero property)<span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span> <span class="nw">$a\times0=0\times a=0$.</span></li></ol>
 </section>
 
 <div class="proof"><p><em>Proof.</em> Use Lemma <a href="#n4-1-2">4.1.2</a> with sets $A,B,C$ of the given sizes. (a) $A\times B$ is finite. (b) $\{1\}\times A\sim A\sim A\times\{1\}$; uniqueness follows as for <span class="nw">$0$.</span> (c) $(x,y)\mapsto(y,x)$ is a bijection <span class="nw">$A\times B\to B\times A$.</span> (d) $((x,y),z)\mapsto(x,(y,z))$ is a bijection. (e) With <span class="nw">$B\cap C=\varnothing$:</span> $A\times(B\cup C)=(A\times B)\cup(A\times C)$, and the two pieces are disjoint. (f) <span class="nw">$A\times\varnothing=\varnothing$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
-<section class="box rem" id="n4-1-10" aria-labelledby="hn4-1-10"><h4 id="hn4-1-10">Remark 4.1.10.</h4>
+<section class="box rem" id="n4-1-14" aria-labelledby="hn4-1-14"><h4 id="hn4-1-14">Remark 4.1.14.</h4>
 <p>Distributivity over subtraction also holds: $a(b-c)=ab-ac$ for <span class="nw">$b\ge c$,</span> since <span class="nw">$ac+a(b-c)=a(c+(b-c))=ab$.</span> The distributive property is what makes the partial-products and standard algorithms correct.</p>
 </section>
 
 <h3 id="s4-1-3"><span class="num">4.1.3</span> Basic Multiplication Facts <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box thm" id="n4-1-11" aria-labelledby="hn4-1-11"><h4 id="hn4-1-11">Theorem 4.1.11 (Patterns in the multiplication facts). <span class="gd" title="Added for MATH 141 Guiding Document standard 5">GD&nbsp;5</span></h4>
+<section class="box thm" id="n4-1-15" aria-labelledby="hn4-1-15"><h4 id="hn4-1-15">Theorem 4.1.15 (Patterns in the multiplication facts). <span class="gd" title="Added for MATH 141 Guiding Document standard 5">GD&nbsp;5</span></h4>
 <p>For whole numbers $a$ and <span class="nw">$n$:</span></p>
 <ol class="alpha"><li>(Skip counting) the multiples $a,2a,3a,\dots$ go up by <span class="nw">$a$,</span> since <span class="nw">$(n+1)a=na+a$;</span></li><li>(Fives) $5n$ ends in $0$ if $n$ is even and in $5$ if $n$ is odd;</li><li>(Nines) for <span class="nw">$1\le n\le10$,</span> <span class="nw">$9n=10(n-1)+(10-n)$,</span> so the tens digit of $9n$ is $n-1$ and its two digits add to <span class="nw">$9$;</span></li><li>(Derived facts) <span class="nw">$a(b+c)=ab+ac$,</span> so an unknown fact comes from known ones, such as <span class="nw">$7\times8=7\times5+7\times3$;</span></li><li>(Turn-around facts) <span class="nw">$a\times b=b\times a$,</span> so only $55$ of the $100$ multiplication facts are different.</li></ol>
 </section>
 
-<div class="proof"><p><em>Proof.</em> (a) Distributivity. (b) If <span class="nw">$n=2k$,</span> then <span class="nw">$5n=10k$;</span> if <span class="nw">$n=2k+1$,</span> then <span class="nw">$5n=10k+5$.</span> (c) <span class="nw">$9n=10n-n=10(n-1)+(10-n)$,</span> and for $1\le n\le10$ both $n-1$ and $10-n$ are digits, with sum <span class="nw">$9$.</span> (d) and (e) are Theorem <a href="#n4-1-9">4.1.9</a>. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> (a) Distributivity. (b) If <span class="nw">$n=2k$,</span> then <span class="nw">$5n=10k$;</span> if <span class="nw">$n=2k+1$,</span> then <span class="nw">$5n=10k+5$.</span> (c) <span class="nw">$9n=10n-n=10(n-1)+(10-n)$,</span> and for $1\le n\le10$ both $n-1$ and $10-n$ are digits, with sum <span class="nw">$9$.</span> (d) and (e) are Theorem <a href="#n4-1-13">4.1.13</a>. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
-<section class="box ex" id="n4-1-12" aria-labelledby="hn4-1-12"><h4 id="hn4-1-12">Example 4.1.12 (Repeated addition, arrays, and skip counting). <span class="gd" title="Added for MATH 141 Guiding Document standard 5">GD&nbsp;5</span><span class="gd" title="Added for MATH 141 Guiding Document standard 6">GD&nbsp;6</span></h4>
+<section class="box ex" id="n4-1-16" aria-labelledby="hn4-1-16"><h4 id="hn4-1-16">Example 4.1.16 (Repeated addition, arrays, and skip counting). <span class="gd" title="Added for MATH 141 Guiding Document standard 5">GD&nbsp;5</span><span class="gd" title="Added for MATH 141 Guiding Document standard 6">GD&nbsp;6</span></h4>
 <p>Four groups of $3$ apples: <span class="nw">$3+3+3+3=12$,</span> so <span class="nw">$4\times3=12$.</span> As an array this is $4$ rows of <span class="nw">$3$;</span> the factors are $4$ and <span class="nw">$3$,</span> and the product is <span class="nw">$12$.</span> Skip counting by $4$ gives <span class="nw">$4,8,12,16,20$,</span> so <span class="nw">$5\times4=20$.</span> The fives facts $5,10,15,20$ alternate between ending in $5$ and ending in <span class="nw">$0$.</span> <em>Comparing strategies</em>: for <span class="nw">$6\times4$,</span> repeated addition (<span class="nw">$4+4+4+4+4+4$)</span> and skip counting (<span class="nw">$4,8,\dots,24$)</span> both count six equal groups of four. <em>Error analysis</em>: &ldquo;$5\times3=8$ because <span class="nw">$5+3=8$&rdquo;</span> confuses the operations. $5\times3$ is five groups of three, <span class="nw">$3+3+3+3+3=15$,</span> while $5+3$ joins a set of $5$ to a set of <span class="nw">$3$.</span></p>
 </section>
 
-<section class="box model" id="n4-1-13" aria-labelledby="hn4-1-13"><h4 id="hn4-1-13">Model & Pedagogy Remark 4.1.13 (Number-line and set models for multiplication). <span class="gd" title="Added for MATH 141 Guiding Document standard 6">GD&nbsp;6</span></h4>
+<section class="box model" id="n4-1-17" aria-labelledby="hn4-1-17"><h4 id="hn4-1-17">Model & Pedagogy Remark 4.1.17 (Number-line and set models for multiplication). <span class="gd" title="Added for MATH 141 Guiding Document standard 6">GD&nbsp;6</span></h4>
 <p>On a number line, $3\times4$ is three jumps of length $4$ from <span class="nw">$0$,</span> landing at <span class="nw">$4$,</span> <span class="nw">$8$,</span> and <span class="nw">$12$.</span> With counters, it is three equal groups of four. Division reverses both models: $12\div3$ asks how many jumps of $3$ reach $12$ (measurement) or how long each of $3$ equal jumps must be (sharing).</p>
 </section>
 
 <h3 id="s4-1-4"><span class="num">4.1.4</span> Mental Calculations <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box alg" id="n4-1-14" aria-labelledby="hn4-1-14"><h4 id="hn4-1-14">Strategy 4.1.14 (Compatible numbers and substitution for products).</h4>
+<section class="box alg" id="n4-1-18" aria-labelledby="hn4-1-18"><h4 id="hn4-1-18">Strategy 4.1.18 (Compatible numbers and substitution for products).</h4>
 <p>Group factors whose product is convenient: $25\times 17\times 4=(25\times4)\times17$. Or split a factor: <span class="nw">$7\times 98=7(100-2)=700-14$.</span></p>
 </section>
 
-<section class="box thm" id="n4-1-15" aria-labelledby="hn4-1-15"><h4 id="hn4-1-15">Theorem 4.1.15 (Equal products).</h4>
+<section class="box thm" id="n4-1-19" aria-labelledby="hn4-1-19"><h4 id="hn4-1-19">Theorem 4.1.19 (Equal products).</h4>
 <p>If $k\neq0$ divides <span class="nw">$a$,</span> then $a\times b=(a\div k)\times(b\times k)$.</p>
 </section>
 
 <div class="proof"><p><em>Proof.</em> Write <span class="nw">$a=kq$.</span> Then <span class="nw">$(a\div k)(bk)=q(bk)=(kq)b=ab$,</span> by commutativity and associativity. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
-<section class="box ex" id="n4-1-16" aria-labelledby="hn4-1-16"><h4 id="hn4-1-16">Example 4.1.16.</h4>
+<section class="box ex" id="n4-1-20" aria-labelledby="hn4-1-20"><h4 id="hn4-1-20">Example 4.1.20.</h4>
 <p>$16\times 25=8\times50=4\times100=400$.</p>
 </section>
 
-<section class="box alg" id="n4-1-17" aria-labelledby="hn4-1-17"><h4 id="hn4-1-17">Strategy 4.1.17 (Doubling and halving; multiplying by $5$). <span class="gd" title="Added for MATH 141 Guiding Document standard 9">GD&nbsp;9</span></h4>
-<p>To multiply by <span class="nw">$5$,</span> multiply by $10$ and halve: <span class="nw">$5\times36=360\div2=180$.</span> To multiply by <span class="nw">$4$,</span> double twice: <span class="nw">$4\times23=46\times2=92$.</span> Equal products (Theorem <a href="#n4-1-15">4.1.15</a>) let one factor be doubled while the other is halved. Reassociate to make friendly products: $12\times17\times5=(12\times5)\times17=60\times17=1020$.</p>
+<section class="box alg" id="n4-1-21" aria-labelledby="hn4-1-21"><h4 id="hn4-1-21">Strategy 4.1.21 (Doubling and halving; multiplying by $5$). <span class="gd" title="Added for MATH 141 Guiding Document standard 9">GD&nbsp;9</span></h4>
+<p>To multiply by <span class="nw">$5$,</span> multiply by $10$ and halve: <span class="nw">$5\times36=360\div2=180$.</span> To multiply by <span class="nw">$4$,</span> double twice: <span class="nw">$4\times23=46\times2=92$.</span> Equal products (Theorem <a href="#n4-1-19">4.1.19</a>) let one factor be doubled while the other is halved. Reassociate to make friendly products: $12\times17\times5=(12\times5)\times17=60\times17=1020$.</p>
+</section>
+
+<section class="box thm" id="n4-1-22" aria-labelledby="hn4-1-22"><h4 id="hn4-1-22">Theorem 4.1.22 (Multiplying by special numbers). <span class="gd" title="Added for MATH 141 Guiding Document standard 9">GD&nbsp;9</span></h4>
+<p>For a whole number <span class="nw">$n$:</span></p>
+<ol class="alpha"><li>(By <span class="nw">$11$)</span> If $n=10a+b$ is a two-digit number, then <span class="nw">$11n=100a+10(a+b)+b$:</span> write <span class="nw">$a$,</span> then <span class="nw">$a+b$,</span> then <span class="nw">$b$,</span> carrying if <span class="nw">$a+b\ge10$.</span></li><li>(By <span class="nw">$9$,</span> <span class="nw">$99$,</span> <span class="nw">$999$)</span> <span class="nw">$n\times(10^k-1)=n\times10^k-n$.</span></li><li>(By <span class="nw">$25$,</span> <span class="nw">$50$,</span> <span class="nw">$125$)</span> <span class="nw">$25n=100n\div4$,</span>  <span class="nw">$50n=100n\div2$,</span> and <span class="nw">$125n=1000n\div8$.</span></li><li>(By $101$ and <span class="nw">$1001$)</span> If $n$ is a two-digit number, then $101n=100n+n$ is $n$ written twice. If $n$ is a three-digit number, then $1001n$ is $n$ written twice.</li></ol>
+</section>
+
+<div class="proof"><p><em>Proof.</em> (a) $11(10a+b)=110a+11b=100a+10a+10b+b$. (b) and (d) are the distributive property: <span class="nw">$n(10^k\pm1)=n\cdot10^k\pm n$,</span> and for (d) the number $100n$ (or <span class="nw">$1000n$)</span> ends in two (or three) zeros, so adding $n$ fills them with the digits of <span class="nw">$n$.</span> (c) <span class="nw">$100=25\times4$,</span> <span class="nw">$100=50\times2$,</span> and <span class="nw">$1000=125\times8$,</span> so these are equal products (Theorem <a href="#n4-1-19">4.1.19</a>). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box ex" id="n4-1-23" aria-labelledby="hn4-1-23"><h4 id="hn4-1-23">Example 4.1.23. <span class="gd" title="Added for MATH 141 Guiding Document standard 9">GD&nbsp;9</span></h4>
+<p>$72\times11=792$ (<span class="nw">$7$,</span> <span class="nw">$7+2$,</span> <span class="nw">$2$).</span> $85\times11=935$ (<span class="nw">$8$,</span> <span class="nw">$13$,</span> <span class="nw">$5$:</span> write $3$ and carry <span class="nw">$1$).</span> <span class="nw">$47\times99=4700-47=4653$.</span> <span class="nw">$58\times99=5800-58=5742$.</span> <span class="nw">$36\times25=3600\div4=900$.</span> <span class="nw">$48\times125=48{,}000\div8=6000$.</span> <span class="nw">$37\times101=3737$.</span> <span class="nw">$452\times1001=452{,}452$,</span> the party trick of Section 4.1.5 read backward.</p>
+</section>
+
+<section class="box thm" id="n4-1-24" aria-labelledby="hn4-1-24"><h4 id="hn4-1-24">Theorem 4.1.24 (Products near a base, and around a midpoint). <span class="gd" title="Added for MATH 141 Guiding Document standard 9">GD&nbsp;9</span></h4>
+<p>For numbers <span class="nw">$B$,</span> <span class="nw">$a$,</span> <span class="nw">$b$,</span> <span class="nw">$m$,</span> <span class="nw">$d$:</span></p>
+<ol class="alpha"><li>(Near a base) <span class="nw">$(B-a)(B-b)=B\,(B-a-b)+ab$.</span></li><li>(Same tens digit, ones digits summing to <span class="nw">$10$)</span> If <span class="nw">$b+c=10$,</span> then <span class="nw">$(10a+b)(10a+c)=100\,a(a+1)+bc$.</span></li><li>(Around a midpoint) <span class="nw">$(m-d)(m+d)=m^2-d^2$.</span></li></ol>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Expand with the distributive property (with integers allowed, Section 4.4). (a) $(B-a)(B-b)=B^2-aB-bB+ab=B(B-a-b)+ab$. (b) $(10a+b)(10a+c)=100a^2+10a(b+c)+bc=100a^2+100a+bc$. (c) <span class="nw">$(m-d)(m+d)=m^2+md-dm-d^2$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box ex" id="n4-1-25" aria-labelledby="hn4-1-25"><h4 id="hn4-1-25">Example 4.1.25. <span class="gd" title="Added for MATH 141 Guiding Document standard 9">GD&nbsp;9</span></h4>
+<p>(a) With <span class="nw">$B=100$:</span> <span class="nw">$97\times94$:</span> $97-6=91$ and <span class="nw">$3\times6=18$,</span> so <span class="nw">$9118$;</span> <span class="nw">$96\times93=8928$.</span> If <span class="nw">$ab\ge100$,</span> carry: <span class="nw">$88\times85=7300+180=7480$.</span> (b) <span class="nw">$43\times47$:</span> $4\times5=20$ and <span class="nw">$3\times7=21$,</span> so <span class="nw">$2021$;</span> <span class="nw">$62\times68=4216$.</span> (c) <span class="nw">$48\times52=2500-4=2496$;</span> <span class="nw">$47\times53=2500-9=2491$.</span> Each shortcut is a mental version of an area model in which a rectangle is rearranged into a square plus or minus a small piece.</p>
 </section>
 
 <h3 id="s4-1-5"><span class="num">4.1.5</span> Nearly Magic Multiplication <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box rem" id="n4-1-18" aria-labelledby="hn4-1-18"><h4 id="hn4-1-18">Remark 4.1.18.</h4>
+<section class="box rem" id="n4-1-26" aria-labelledby="hn4-1-26"><h4 id="hn4-1-26">Remark 4.1.26.</h4>
 <p>Each of these products looks rigged, but each has an explanation, and most explanations take only a line or two. They make good warm-ups because the explanations use exactly the ideas of this section: partial products, place value, and the properties of multiplication.</p>
 </section>
 
-<section class="box ex" id="n4-1-19" aria-labelledby="hn4-1-19"><h4 id="hn4-1-19">Example 4.1.19 (Digit staircases).</h4>
+<section class="box ex" id="n4-1-27" aria-labelledby="hn4-1-27"><h4 id="hn4-1-27">Example 4.1.27 (Digit staircases).</h4>
 <p>\begin{align*}
 1 \times 1 &amp;= 1\\
 11 \times 11 &amp;= 121\\
@@ -217,7 +261,7 @@ The numbers $r$ and $s$ are called <em>factors</em> of the product.</p>
 <em>Why it works:</em> every partial product is a row of 1s, so the column sums climb by 1 and then fall back down. The pattern breaks at ten 1s, because a column sum reaches 10 and has to carry: $1{,}111{,}111{,}111^2=1{,}234{,}567{,}900{,}987{,}654{,}321$.</p>
 </section>
 
-<section class="box ex" id="n4-1-20" aria-labelledby="hn4-1-20"><h4 id="hn4-1-20">Example 4.1.20 (Repdigits from nowhere).</h4>
+<section class="box ex" id="n4-1-28" aria-labelledby="hn4-1-28"><h4 id="hn4-1-28">Example 4.1.28 (Repdigits from nowhere).</h4>
 <p>\begin{align*}
 12345679 \times 9 &amp;= 111{,}111{,}111\\
 12345679 \times 27 &amp;= 333{,}333{,}333\\
@@ -229,7 +273,7 @@ The numbers $r$ and $s$ are called <em>factors</em> of the product.</p>
 <em>Why it works:</em> $111{,}111{,}111 = 9 \times 12{,}345{,}679$, <span class="nw">$111 = 3 \times 37$,</span> and <span class="nw">$111{,}111=33\times3367$.</span> These are the repunits (numbers made entirely of 1s) factored backward. Multiplying by $27=9\times3$ or $81=9\times9$ then multiplies the repunit by $3$ or <span class="nw">$9$.</span></p>
 </section>
 
-<section class="box ex" id="n4-1-21" aria-labelledby="hn4-1-21"><h4 id="hn4-1-21">Example 4.1.21 (The pyramids).</h4>
+<section class="box ex" id="n4-1-29" aria-labelledby="hn4-1-29"><h4 id="hn4-1-29">Example 4.1.29 (The pyramids).</h4>
 <p>\begin{align*}
 1 \times 8 + 1 &amp;= 9 &amp; 1 \times 9 + 2 &amp;= 11\\
 12 \times 8 + 2 &amp;= 98 &amp; 12 \times 9 + 3 &amp;= 111\\
@@ -239,7 +283,7 @@ The numbers $r$ and $s$ are called <em>factors</em> of the product.</p>
 <em>Why it works:</em> let $R_n=123\cdots n$ (for <span class="nw">$n\le9$),</span> so <span class="nw">$R_n=10R_{n-1}+n$.</span> Then $9R_n+(n+1)=10\big(9R_{n-1}+n\big)+1$. So if $9R_{n-1}+n$ is a row of $n$ ones, then $9R_n+(n+1)$ is a row of $n+1$ ones, and the right-hand pyramid follows by induction from <span class="nw">$1\times9+2=11$.</span> For the left-hand pyramid, $8R_n+n=\big(9R_n+(n+1)\big)-(R_n+1)$. For example, <span class="nw">$11111-1235=9876$.</span></p>
 </section>
 
-<section class="box ex" id="n4-1-22" aria-labelledby="hn4-1-22"><h4 id="hn4-1-22">Example 4.1.22 (The cyclic number 142857).</h4>
+<section class="box ex" id="n4-1-30" aria-labelledby="hn4-1-30"><h4 id="hn4-1-30">Example 4.1.30 (The cyclic number 142857).</h4>
 <p>\begin{align*}
 142857 \times 2 &amp;= 285714\\
 142857 \times 3 &amp;= 428571\\
@@ -248,10 +292,10 @@ The numbers $r$ and $s$ are called <em>factors</em> of the product.</p>
 142857 \times 6 &amp;= 857142\\
 142857 \times 7 &amp;= 999999
 \end{align*}
-<em>Why it works:</em> $\tfrac{1}{7} = 0.\overline{142857}$, so multiplying by 2 through 6 just starts the same repeating decimal at a different spot (compare Theorem <a href="MATH141-Lecture-Notes.pdf#page=24" title="Opens the PDF notes">2.3.13</a>). And $142857\times7=999999$ because $7\times0.\overline{142857}=0.\overline{9}=1$.</p>
+<em>Why it works:</em> $\tfrac{1}{7} = 0.\overline{142857}$, so multiplying by 2 through 6 just starts the same repeating decimal at a different spot (compare Theorem <a href="chapter-2.html#n2-3-13">2.3.13</a>). And $142857\times7=999999$ because $7\times0.\overline{142857}=0.\overline{9}=1$.</p>
 </section>
 
-<section class="box ex" id="n4-1-23" aria-labelledby="hn4-1-23"><h4 id="hn4-1-23">Example 4.1.23 (Multiplying reverses the digits).</h4>
+<section class="box ex" id="n4-1-31" aria-labelledby="hn4-1-31"><h4 id="hn4-1-31">Example 4.1.31 (Multiplying reverses the digits).</h4>
 <p>\begin{align*}
 1089 \times 9 &amp;= 9801\\
 2178 \times 4 &amp;= 8712
@@ -259,7 +303,7 @@ The numbers $r$ and $s$ are called <em>factors</em> of the product.</p>
 These are the only 4-digit numbers that do this. (A computer search over all 4-digit numbers and multipliers 2 through 9 confirms it.)</p>
 </section>
 
-<section class="box ex" id="n4-1-24" aria-labelledby="hn4-1-24"><h4 id="hn4-1-24">Example 4.1.24 (Reverse both numbers, same product).</h4>
+<section class="box ex" id="n4-1-32" aria-labelledby="hn4-1-32"><h4 id="hn4-1-32">Example 4.1.32 (Reverse both numbers, same product).</h4>
 <p>\begin{align*}
 12 \times 42 &amp;= 21 \times 24 = 504\\
 13 \times 62 &amp;= 31 \times 26 = 806\\
@@ -269,7 +313,7 @@ These are the only 4-digit numbers that do this. (A computer search over all 4-d
 <p><em>Try it:</em> prove this. Write the two-digit numbers as $10a + b$ and <span class="nw">$10c + d$,</span> then compare $(10a+b)(10c+d)$ with $(10b+a)(10d+c)$ using partial products.</p>
 </section>
 
-<section class="box ex" id="n4-1-25" aria-labelledby="hn4-1-25"><h4 id="hn4-1-25">Example 4.1.25 (Vampire numbers).</h4>
+<section class="box ex" id="n4-1-33" aria-labelledby="hn4-1-33"><h4 id="hn4-1-33">Example 4.1.33 (Vampire numbers).</h4>
 <p>In each of these, the product uses exactly the same digits as the two factors.
 \begin{align*}
 21 \times 60 &amp;= 1260 &amp; 15 \times 93 &amp;= 1395\\
@@ -278,14 +322,14 @@ These are the only 4-digit numbers that do this. (A computer search over all 4-d
 \end{align*}</p>
 </section>
 
-<section class="box ex" id="n4-1-26" aria-labelledby="hn4-1-26"><h4 id="hn4-1-26">Example 4.1.26 (A party trick: 1001).</h4>
+<section class="box ex" id="n4-1-34" aria-labelledby="hn4-1-34"><h4 id="hn4-1-34">Example 4.1.34 (A party trick: 1001).</h4>
 <p>Try this:</p>
 <ol class="num"><li>Pick any 3-digit number and write it twice. For example, 456 becomes 456{,}456.</li><li>Divide by 7.</li><li>Divide the result by 11.</li><li>Divide that result by 13.</li></ol>
 <p>You get your original number back every time.</p>
 <p><em>Why it works:</em> <span class="nw">$7 \times 11 \times 13 = 1001$,</span> and $\overline{abcabc} = \overline{abc} \times 1001$. By the distributive property, $\overline{abc}\times1001=\overline{abc}\times1000+\overline{abc}$.</p>
 </section>
 
-<section class="box ex" id="n4-1-27" aria-labelledby="hn4-1-27"><h4 id="hn4-1-27">Example 4.1.27 (A shortcut that looks like magic).</h4>
+<section class="box ex" id="n4-1-35" aria-labelledby="hn4-1-35"><h4 id="hn4-1-35">Example 4.1.35 (A shortcut that looks like magic).</h4>
 <p>\[999 \times 456 = 455{,}544\]
 Take one less than the number (<span class="nw">$455$),</span> then write $999$ minus that (<span class="nw">$544$)</span> after it.</p>
 <p><em>Why it works:</em> $999 \times 456 = 456{,}000 - 456$ by the distributive property, and $456{,}000-456=455{,}000+(1000-456)=455{,}000+544$.</p>
@@ -293,26 +337,26 @@ Take one less than the number (<span class="nw">$455$),</span> then write $999$ 
 
 <h3 id="s4-1-6"><span class="num">4.1.6</span> Estimation of Products <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box rem" id="n4-1-28" aria-labelledby="hn4-1-28"><h4 id="hn4-1-28">Remark 4.1.28.</h4>
+<section class="box rem" id="n4-1-36" aria-labelledby="hn4-1-36"><h4 id="hn4-1-36">Remark 4.1.36.</h4>
 <p>Rounding, compatible numbers, and front-end estimation (Section 3.1) apply to products. When rounding the two factors in opposite directions, the errors partly cancel. Rounding both up gives an overestimate, and truncating both gives an underestimate. This bracketing is useful for checking answers.</p>
 </section>
 
 <h3 id="s4-1-7"><span class="num">4.1.7</span> Exponents <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box def" id="n4-1-29" aria-labelledby="hn4-1-29"><h4 id="hn4-1-29">Definition 4.1.29 (Exponentiation).</h4>
+<section class="box def" id="n4-1-37" aria-labelledby="hn4-1-37"><h4 id="hn4-1-37">Definition 4.1.37 (Exponentiation).</h4>
 <p>For a number $b$ and <span class="nw">$n\in\W$,</span> with $b$ and $n$ not both <span class="nw">$0$:</span>
 \[b^n=\underbrace{b\times b\times\cdots\times b}_{n \text{ factors}}\quad(n\ge 2),\qquad b^1=b,\qquad b^0=1\ (b\neq0).\]
 $b$ is the <em>base</em>, $n$ the <em>exponent</em>, $b^n$ is the <em>$n$th power of $b$</em>, and $b^n$ is said to be in <em>exponential form</em>. The expression $0^0$ is left undefined.</p>
 </section>
 
-<section class="box thm" id="n4-1-30" aria-labelledby="hn4-1-30"><h4 id="hn4-1-30">Theorem 4.1.30 (Laws of exponents).</h4>
+<section class="box thm" id="n4-1-38" aria-labelledby="hn4-1-38"><h4 id="hn4-1-38">Theorem 4.1.38 (Laws of exponents).</h4>
 <p>For $a,b\neq0$ and <span class="nw">$m,n\in\W$:</span></p>
 <ol class="alpha"><li><span class="nw">$a^m\times a^n=a^{m+n}$;</span></li><li>$a^m\div a^n=a^{m-n}$ for <span class="nw">$m\ge n$;</span></li><li><span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span> <span class="nw">$(a^m)^n=a^{mn}$;</span></li><li><span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span> <span class="nw">$(ab)^n=a^nb^n$.</span></li></ol>
 </section>
 
 <div class="proof"><p><em>Proof.</em> (a) For <span class="nw">$m,n\ge1$,</span> the product is $m$ factors of $a$ followed by $n$ more, which is $m+n$ factors (associativity). If $m=0$ or <span class="nw">$n=0$,</span> then $a^0=1$ is the identity. (b) By (a), <span class="nw">$a^n\times a^{m-n}=a^m$,</span> which is the definition of <span class="nw">$a^m\div a^n$.</span> (c) $n$ blocks of $m$ factors make $mn$ factors. (d) Rearrange the $2n$ factors (commutativity and associativity). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
-<section class="box rem" id="n4-1-31" aria-labelledby="hn4-1-31"><h4 id="hn4-1-31">Remark 4.1.31.</h4>
+<section class="box rem" id="n4-1-39" aria-labelledby="hn4-1-39"><h4 id="hn4-1-39">Remark 4.1.39.</h4>
 <p>The convention $a^0=1$ is <em>forced</em> by (b): $a^n\div a^n=1$ must equal <span class="nw">$a^{n-n}=a^0$.</span></p>
 </section>
 
@@ -351,9 +395,23 @@ $b$ is the <em>base</em>, $n$ the <em>exponent</em>, $b^n$ is the <em>$n$th powe
 <p>With base-ten pieces, the sharing concept underlies the standard algorithm. Share the flats first, trade any leftover flats for longs, share the longs, and so on. The <em>scaffold</em> (or partial-quotients) algorithm uses the measurement concept: subtract convenient multiples of the divisor and add up the multipliers.</p>
 </section>
 
+<section class="box alg" id="n4-2-8" aria-labelledby="hn4-2-8"><h4 id="hn4-2-8">Algorithm 4.2.8 (Chunking (partial quotients)). <span class="gd" title="Added for MATH 141 Guiding Document standard 7">GD&nbsp;7</span></h4>
+<p>To divide $a$ by <span class="nw">$b$,</span> subtract from $a$ any convenient multiples of $b$ (ten times, five times, twice, and so on), recording each multiplier. Stop when what is left is less than <span class="nw">$b$.</span> The quotient is the sum of the multipliers, and what is left is the remainder. For <span class="nw">$552\div24$:</span> subtract <span class="nw">$480=20\times24$,</span> leaving <span class="nw">$72$;</span> subtract <span class="nw">$72=3\times24$,</span> leaving <span class="nw">$0$.</span> So <span class="nw">$552\div24=20+3=23$.</span> For <span class="nw">$1000\div24$:</span> subtract <span class="nw">$960=40\times24$,</span> leaving <span class="nw">$40$;</span> subtract <span class="nw">$24$,</span> leaving <span class="nw">$16$.</span> So the quotient is $41$ with remainder <span class="nw">$16$.</span></p>
+</section>
+
+<section class="box thm" id="n4-2-9" aria-labelledby="hn4-2-9"><h4 id="hn4-2-9">Theorem 4.2.9.</h4>
+<p>Chunking gives the quotient and remainder of the Division Algorithm.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> If the multipliers are $q_1,\dots,q_j$ and $r$ is left, then $a=b(q_1+\cdots+q_j)+r$ with <span class="nw">$0\le r&lt;b$,</span> by the distributive property. By the uniqueness in Theorem <a href="#n4-2-11">4.2.11</a>, $q_1+\cdots+q_j$ is the quotient and $r$ is the remainder. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box rem" id="n4-2-10" aria-labelledby="hn4-2-10"><h4 id="hn4-2-10">Remark 4.2.10.</h4>
+<p>Chunking is the measurement (repeated subtraction) concept of division with bigger bites, and it is the &ldquo;scaffold&rdquo; algorithm mentioned above. Students may take any chunks they know, so it rewards number sense, and the standard long-division algorithm is the special case that always takes the largest chunk at each place value.</p>
+</section>
+
 <h3 id="s4-2-2"><span class="num">4.2.2</span> Division Algorithm Theorem <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box thm" id="n4-2-8" aria-labelledby="hn4-2-8"><h4 id="hn4-2-8">Theorem 4.2.8 (Division Algorithm).</h4>
+<section class="box thm" id="n4-2-11" aria-labelledby="hn4-2-11"><h4 id="hn4-2-11">Theorem 4.2.11 (Division Algorithm).</h4>
 <p>For any $a,b\in\W$ with <span class="nw">$b\neq0$,</span> there are <em>unique</em> $q,r\in\W$ (the <em>quotient</em> and <em>remainder</em>) such that
 \[a=bq+r\qquad\text{and}\qquad 0\le r&lt;b.\]</p>
 </section>
@@ -361,67 +419,71 @@ $b$ is the <em>base</em>, $n$ the <em>exponent</em>, $b^n$ is the <em>$n$th powe
 <div class="proof"><p><em>Proof.</em> <em>Existence.</em> The set $\{a-bk : k\in\W,\ bk\le a\}$ is a nonempty set of whole numbers (take <span class="nw">$k=0$).</span> By the well-ordering of <span class="nw">$\W$,</span> it has a least element <span class="nw">$r=a-bq$.</span> If <span class="nw">$r\ge b$,</span> then $a-b(q+1)=r-b\ge0$ would be a smaller element of the set. Hence <span class="nw">$0\le r&lt;b$.</span>
 <em>Uniqueness.</em> Suppose $bq+r=bq'+r'$ with $0\le r,r'&lt;b$ and <span class="nw">$q&lt;q'$.</span> Then <span class="nw">$r-r'=b(q'-q)\ge b$,</span> which contradicts <span class="nw">$r&lt;b$.</span> So <span class="nw">$q=q'$,</span> and then $r=r'$ by cancellation. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
-<section class="box rem" id="n4-2-9" aria-labelledby="hn4-2-9"><h4 id="hn4-2-9">Remark 4.2.9.</h4>
-<p>If <span class="nw">$r=0$,</span> then $a\div b=q$ exactly (Definition <a href="#n4-2-1">4.2.1</a>). The theorem also underlies base conversion (Theorem <a href="MATH141-Lecture-Notes.pdf#page=16" title="Opens the PDF notes">2.1.6</a>), the divisibility tests (later in this section), and the decimal expansion of fractions (Section 2.3).</p>
+<section class="box rem" id="n4-2-12" aria-labelledby="hn4-2-12"><h4 id="hn4-2-12">Remark 4.2.12.</h4>
+<p>If <span class="nw">$r=0$,</span> then $a\div b=q$ exactly (Definition <a href="#n4-2-1">4.2.1</a>). The theorem also underlies base conversion (Theorem <a href="chapter-2.html#n2-1-6">2.1.6</a>), the divisibility tests (later in this section), and the decimal expansion of fractions (Section 2.3).</p>
 </section>
 
 <h3 id="s4-2-3"><span class="num">4.2.3</span> Mental Calculations <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box thm" id="n4-2-10" aria-labelledby="hn4-2-10"><h4 id="hn4-2-10">Theorem 4.2.10 (Equal quotients).</h4>
+<section class="box thm" id="n4-2-13" aria-labelledby="hn4-2-13"><h4 id="hn4-2-13">Theorem 4.2.13 (Equal quotients).</h4>
 <p>If $k\ne0$ divides both $a$ and $b$ (<span class="nw">$b\neq0$)</span> and <span class="nw">$b\mid a$,</span> then <span class="nw">$a\div b=(a\div k)\div(b\div k)$.</span> Likewise <span class="nw">$a\div b=(ak)\div(bk)$.</span></p>
 </section>
 
 <div class="proof"><p><em>Proof.</em> If <span class="nw">$a=bq$,</span> then <span class="nw">$ak=(bk)q$,</span> so <span class="nw">$(ak)\div(bk)=q$.</span> The first form is the second applied to $a\div k$ and <span class="nw">$b\div k$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
-<section class="box ex" id="n4-2-11" aria-labelledby="hn4-2-11"><h4 id="hn4-2-11">Example 4.2.11.</h4>
+<section class="box ex" id="n4-2-14" aria-labelledby="hn4-2-14"><h4 id="hn4-2-14">Example 4.2.14.</h4>
 <p><span class="nw">$360\div 15=720\div 30=24$,</span> &emsp;&emsp; <span class="nw">$4200\div 600=42\div6=7$.</span></p>
 </section>
 
-<section class="box thm" id="n4-2-12" aria-labelledby="hn4-2-12"><h4 id="hn4-2-12">Theorem 4.2.12 (Breaking down division). <span class="gd" title="Added for MATH 141 Guiding Document standard 9">GD&nbsp;9</span></h4>
+<section class="box thm" id="n4-2-15" aria-labelledby="hn4-2-15"><h4 id="hn4-2-15">Theorem 4.2.15 (Breaking down division). <span class="gd" title="Added for MATH 141 Guiding Document standard 9">GD&nbsp;9</span></h4>
 <p>If $c\neq0$ divides both $a$ and <span class="nw">$b$,</span> then <span class="nw">$(a+b)\div c=a\div c+b\div c$.</span> Also, $a\div(cd)=(a\div c)\div d$ whenever the quotients are whole numbers.</p>
 </section>
 
 <div class="proof"><p><em>Proof.</em> If $a=cq$ and <span class="nw">$b=cr$,</span> then <span class="nw">$a+b=c(q+r)$.</span> If $a=c\,s$ and <span class="nw">$s=d\,t$,</span> then <span class="nw">$a=(cd)t$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
-<section class="box ex" id="n4-2-13" aria-labelledby="hn4-2-13"><h4 id="hn4-2-13">Example 4.2.13. <span class="gd" title="Added for MATH 141 Guiding Document standard 9">GD&nbsp;9</span></h4>
+<section class="box ex" id="n4-2-16" aria-labelledby="hn4-2-16"><h4 id="hn4-2-16">Example 4.2.16. <span class="gd" title="Added for MATH 141 Guiding Document standard 9">GD&nbsp;9</span></h4>
 <p><span class="nw">$96\div4$:</span> halve twice, $96\div2=48$ and <span class="nw">$48\div2=24$.</span> Or break down: <span class="nw">$96\div4=(80+16)\div4=20+4=24$.</span></p>
+</section>
+
+<section class="box alg" id="n4-2-17" aria-labelledby="hn4-2-17"><h4 id="hn4-2-17">Strategy 4.2.17 (Dividing by <span class="nw">$5$,</span> <span class="nw">$25$,</span> and $125$). <span class="gd" title="Added for MATH 141 Guiding Document standard 9">GD&nbsp;9</span></h4>
+<p>Turn the divisor into a power of ten with equal quotients (Theorem <a href="#n4-2-13">4.2.13</a>): <span class="nw">$n\div5=2n\div10$,</span> <span class="nw">$n\div25=4n\div100$,</span> and <span class="nw">$n\div125=8n\div1000$.</span> Examples: <span class="nw">$345\div5=690\div10=69$;</span> <span class="nw">$675\div25=2700\div100=27$;</span> <span class="nw">$850\div25=3400\div100=34$;</span> $3500\div125=28{,}000\div1000=28$. Equal quotients also allow halving both numbers until the divisor is easy: <span class="nw">$312\div8=156\div4=78\div2=39$.</span></p>
 </section>
 
 <h3 id="s4-2-4"><span class="num">4.2.4</span> Estimation of Quotients <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box rem" id="n4-2-14" aria-labelledby="hn4-2-14"><h4 id="hn4-2-14">Remark 4.2.14.</h4>
+<section class="box rem" id="n4-2-18" aria-labelledby="hn4-2-18"><h4 id="hn4-2-18">Remark 4.2.18.</h4>
 <p>Quotients are estimated with compatible numbers, for example $4325\div 7\approx 4200\div7=600$, and with rounding or front-end estimates of the dividend. Estimating the number of digits of the quotient first is a valuable check on long division.</p>
 </section>
 
 <h3 id="s4-2-5"><span class="num">4.2.5</span> Factors and Multiples <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box rem" id="n4-2-15" aria-labelledby="hn4-2-15"><h4 id="hn4-2-15">Remark 4.2.15 (Placement in these notes).</h4>
+<section class="box rem" id="n4-2-19" aria-labelledby="hn4-2-19"><h4 id="hn4-2-19">Remark 4.2.19 (Placement in these notes).</h4>
 <p>GCF and LCM are in Section&nbsp;2.2.</p>
 </section>
 
-<section class="box def" id="n4-2-16" aria-labelledby="hn4-2-16"><h4 id="hn4-2-16">Definition 4.2.16 (Number theory).</h4>
+<section class="box def" id="n4-2-20" aria-labelledby="hn4-2-20"><h4 id="hn4-2-20">Definition 4.2.20 (Number theory).</h4>
 <p><em>Number theory</em> is the study of the whole numbers (more generally, the integers) and the relationships among them, especially divisibility.</p>
 </section>
 
-<section class="box def" id="n4-2-17" aria-labelledby="hn4-2-17"><h4 id="hn4-2-17">Definition 4.2.17 (Factor, divisor, multiple).</h4>
+<section class="box def" id="n4-2-21" aria-labelledby="hn4-2-21"><h4 id="hn4-2-21">Definition 4.2.21 (Factor, divisor, multiple).</h4>
 <p>For <span class="nw">$a,b\in\W$,</span> $a$ is a <em>factor</em> (or <em>divisor</em>) of <span class="nw">$b$,</span> and $b$ is a <em>multiple</em> of <span class="nw">$a$,</span> if there is $c\in\W$ with <span class="nw">$ac=b$.</span> We then say $a$ <em>divides</em> $b$ and write <span class="nw">$a\mid b$.</span> Otherwise we write <span class="nw">$a\nmid b$.</span></p>
 </section>
 
-<section class="box rem" id="n4-2-18" aria-labelledby="hn4-2-18"><h4 id="hn4-2-18">Remark 4.2.18.</h4>
+<section class="box rem" id="n4-2-22" aria-labelledby="hn4-2-22"><h4 id="hn4-2-22">Remark 4.2.22.</h4>
 <p>$a\mid b$ is a <em>statement</em> (true or false), while $a\div b$ and $a/b$ are <em>numbers</em>. Every $a$ divides $0$ (because <span class="nw">$a\cdot0=0$),</span> $1\mid b$ for every <span class="nw">$b$,</span> and $0\mid b$ only when <span class="nw">$b=0$.</span> Each nonzero $b$ has finitely many factors, all at most <span class="nw">$b$,</span> but infinitely many multiples.</p>
 </section>
 
-<section class="box def" id="n4-2-19" aria-labelledby="hn4-2-19"><h4 id="hn4-2-19">Definition 4.2.19 (Common factor; common multiple).</h4>
+<section class="box def" id="n4-2-23" aria-labelledby="hn4-2-23"><h4 id="hn4-2-23">Definition 4.2.23 (Common factor; common multiple).</h4>
 <p>A <em>common factor</em> (common divisor) of $a$ and $b$ is a number that divides both. A <em>common multiple</em> of $a$ and $b$ is a number that both divide.</p>
 </section>
 
 <h3 id="s4-2-6"><span class="num">4.2.6</span> Models for Factors and Multiples <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box model" id="n4-2-20" aria-labelledby="hn4-2-20"><h4 id="hn4-2-20">Model & Pedagogy Remark 4.2.20.</h4>
+<section class="box model" id="n4-2-24" aria-labelledby="hn4-2-24"><h4 id="hn4-2-24">Model & Pedagogy Remark 4.2.24.</h4>
 <p><em>Linear model</em>: $a\mid b$ exactly when rods of length $a$ placed end to end exactly cover a rod of length <span class="nw">$b$,</span> or when hops of length $a$ along a number line from $0$ land on <span class="nw">$b$.</span> <em>Rectangular array model</em>: $a\mid b$ exactly when $b$ tiles can be arranged in a rectangle with one side <span class="nw">$a$.</span> The dimensions of every such rectangle are a factor pair of <span class="nw">$b$.</span> Primes are the numbers $&gt;1$ whose only rectangle is a single row.</p>
 </section>
 
-<section class="box thm" id="n4-2-21" aria-labelledby="hn4-2-21"><h4 id="hn4-2-21">Theorem 4.2.21 (Divisibility properties).</h4>
+<section class="box thm" id="n4-2-25" aria-labelledby="hn4-2-25"><h4 id="hn4-2-25">Theorem 4.2.25 (Divisibility properties).</h4>
 <p>For <span class="nw">$a,b,c,k\in\W$:</span></p>
 <ol class="alpha"><li>if $a\mid b$ and <span class="nw">$a\mid c$,</span> then <span class="nw">$a\mid(b+c)$,</span> and $a\mid(b-c)$ when <span class="nw">$b\ge c$;</span></li><li>if $a\mid b$ and <span class="nw">$a\nmid c$,</span> then <span class="nw">$a\nmid(b+c)$;</span></li><li>if <span class="nw">$a\mid b$,</span> then <span class="nw">$a\mid bk$;</span></li><li><span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span> (Transitivity) if $a\mid b$ and <span class="nw">$b\mid c$,</span> then <span class="nw">$a\mid c$.</span></li></ol>
 </section>
@@ -432,61 +494,116 @@ $b$ is the <em>base</em>, $n$ the <em>exponent</em>, $b^n$ is the <em>$n$th powe
 
 <p>For a base-ten numeral <span class="nw">$n=\sum_{k=0}^{m}d_k10^k$,</span> the key observations are <span class="nw">$10\equiv0 \pmod{2,5}$,</span> <span class="nw">$100\equiv0\pmod{4}$,</span> <span class="nw">$10\equiv1\pmod{3,9}$,</span> and <span class="nw">$10\equiv-1\pmod{11}$.</span> In elementary language: $10^k-1$ is divisible by <span class="nw">$9$,</span> and $10^k-(-1)^k$ is divisible by <span class="nw">$11$.</span></p>
 
-<section class="box thm" id="n4-2-22" aria-labelledby="hn4-2-22"><h4 id="hn4-2-22">Theorem 4.2.22 (Divisibility tests).</h4>
+<section class="box thm" id="n4-2-26" aria-labelledby="hn4-2-26"><h4 id="hn4-2-26">Theorem 4.2.26 (Divisibility tests).</h4>
 <p>Let <span class="nw">$n=\sum_{k=0}^{m}d_k10^k$.</span> Then:</p>
 <ol class="alpha"><li>$2\mid n \iff 2\mid d_0$ (the units digit is even);</li><li>$5\mid n\iff 5\mid d_0$ (the units digit is $0$ or <span class="nw">$5$);</span></li><li><span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span> <span class="nw">$10\mid n\iff d_0=0$;</span></li><li>$4\mid n\iff 4\mid (10d_1+d_0)$ (the number formed by the last two digits);</li><li><span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span> $8\mid n\iff 8\mid(100d_2+10d_1+d_0)$;</li><li>$3\mid n\iff 3\mid (d_0+d_1+\cdots+d_m)$;</li><li>$9\mid n\iff 9\mid (d_0+d_1+\cdots+d_m)$;</li><li>$6\mid n\iff 2\mid n$ and <span class="nw">$3\mid n$;</span></li><li>$11\mid n\iff 11\mid(d_0-d_1+d_2-d_3+\cdots)$ (alternately add and subtract the digits, starting from the right).</li></ol>
 </section>
 
-<div class="proof"><p><em>Proof.</em> Each test has the form &ldquo;<span class="nw">$n=M+R$,</span> where $M$ is always a multiple of <span class="nw">$t$&rdquo;.</span> Then $t\mid n\iff t\mid R$ by Theorem <a href="#n4-2-21">4.2.21</a>(a),(b).
+<div class="proof"><p><em>Proof.</em> Each test has the form &ldquo;<span class="nw">$n=M+R$,</span> where $M$ is always a multiple of <span class="nw">$t$&rdquo;.</span> Then $t\mid n\iff t\mid R$ by Theorem <a href="#n4-2-25">4.2.25</a>(a),(b).
 (a)&ndash;(c): $n=10\big(\sum_{k\ge1}d_k10^{k-1}\big)+d_0$, and $2,5,10$ all divide <span class="nw">$10$.</span>
 (d),(e): $100=4\cdot25$ and <span class="nw">$1000=8\cdot125$,</span> so every term with $k\ge2$ (respectively <span class="nw">$k\ge3$)</span> is a multiple of $4$ (respectively <span class="nw">$8$).</span>
 (f),(g): <span class="nw">$n=\sum d_k(10^k-1)+\sum d_k$,</span> and $10^k-1=99\cdots9$ is a multiple of <span class="nw">$9$,</span> hence of <span class="nw">$3$.</span>
-(h): (<span class="nw">$\Rightarrow$)</span> by Theorem <a href="#n4-2-21">4.2.21</a>(d). (<span class="nw">$\Leftarrow$)</span> if <span class="nw">$n=2x=3y$,</span> then $3n=6x$ and <span class="nw">$2n=6y$,</span> so <span class="nw">$n=3n-2n=6x-6y=6(x-y)$,</span> where $x&gt;y$ because <span class="nw">$2x=3y$.</span>
+(h): (<span class="nw">$\Rightarrow$)</span> by Theorem <a href="#n4-2-25">4.2.25</a>(d). (<span class="nw">$\Leftarrow$)</span> if <span class="nw">$n=2x=3y$,</span> then $3n=6x$ and <span class="nw">$2n=6y$,</span> so <span class="nw">$n=3n-2n=6x-6y=6(x-y)$,</span> where $x&gt;y$ because <span class="nw">$2x=3y$.</span>
 (i): $n=\sum d_k\big(10^k-(-1)^k\big)+\sum(-1)^kd_k$. Since <span class="nw">$10\equiv-1\pmod{11}$,</span> we have <span class="nw">$10^k\equiv(-1)^k$,</span> so <span class="nw">$11\mid 10^k-(-1)^k$.</span> (For an elementary proof, induct: $10^{k+1}-(-1)^{k+1}=10\big(10^k-(-1)^k\big)+11(-1)^k$.) The alternating sum may be negative. Divisibility of this integer by $11$ is meant (integers are introduced in Section 2.3, and integer multiplication in Section 4.4). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
-<section class="box rem" id="n4-2-23" aria-labelledby="hn4-2-23"><h4 id="hn4-2-23">Remark 4.2.23.</h4>
-<p>The proof of (h) generalizes: if $a\mid n$ and $b\mid n$ with $a,b$ relatively prime, then $ab\mid n$ (Corollary <a href="MATH141-Lecture-Notes.pdf" title="Opens the PDF notes">2.2.17</a>). For example, $2\mid n$ and $4\mid n$ does <em>not</em> imply $8\mid n$ (take <span class="nw">$n=4$),</span> because $2$ and $4$ are not relatively prime.</p>
+<section class="box rem" id="n4-2-27" aria-labelledby="hn4-2-27"><h4 id="hn4-2-27">Remark 4.2.27.</h4>
+<p>The proof of (h) generalizes: if $a\mid n$ and $b\mid n$ with $a,b$ relatively prime, then $ab\mid n$ (Corollary <a href="chapter-2.html#n2-2-17">2.2.17</a>). For example, $2\mid n$ and $4\mid n$ does <em>not</em> imply $8\mid n$ (take <span class="nw">$n=4$),</span> because $2$ and $4$ are not relatively prime.</p>
+</section>
+
+<section class="box thm" id="n4-2-28" aria-labelledby="hn4-2-28"><h4 id="hn4-2-28">Theorem 4.2.28 (A divisibility test for $7$). <span class="gd" title="Added for MATH 141 Guiding Document standard 10">GD&nbsp;10</span></h4>
+<p>Write <span class="nw">$n=10a+b$,</span> where $b$ is the ones digit. Then $7\mid n$ if and only if <span class="nw">$7\mid(a-2b)$.</span> Repeat until the number is small.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> <span class="nw">$10a+b=10(a-2b)+21b$,</span> and <span class="nw">$7\mid21b$.</span> So $7\mid n$ if and only if <span class="nw">$7\mid10(a-2b)$.</span> Since $7$ is prime and <span class="nw">$7\nmid10$,</span> this holds if and only if $7\mid(a-2b)$ (Lemma <a href="#n4-2-50">4.2.50</a>). The number $a-2b$ may be negative; divisibility of integers is meant. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box ex" id="n4-2-29" aria-labelledby="hn4-2-29"><h4 id="hn4-2-29">Example 4.2.29. <span class="gd" title="Added for MATH 141 Guiding Document standard 10">GD&nbsp;10</span></h4>
+<p><span class="nw">$343$:</span> <span class="nw">$34-6=28$,</span> which is divisible by <span class="nw">$7$,</span> so <span class="nw">$7\mid343$.</span> <span class="nw">$2849$:</span> <span class="nw">$284-18=266$,</span> then <span class="nw">$26-12=14$,</span> so $7\mid2849$ (indeed <span class="nw">$2849=7\times407$).</span> <span class="nw">$1234$:</span> <span class="nw">$123-8=115$,</span> then <span class="nw">$11-10=1$,</span> so <span class="nw">$7\nmid1234$.</span></p>
+</section>
+
+<section class="box def" id="n4-2-30" aria-labelledby="hn4-2-30"><h4 id="hn4-2-30">Definition 4.2.30 (Digit sum; digital root). <span class="gd" title="Added for MATH 141 Guiding Document standard 10">GD&nbsp;10</span></h4>
+<p>The <em>digit sum</em> $S(n)$ of a whole number is the sum of its base-ten digits. The <em>digital root</em> $\operatorname{dr}(n)$ of $n\ge1$ is the single digit obtained by taking digit sums repeatedly. For example, <span class="nw">$4789\to28\to10\to1$,</span> so <span class="nw">$\operatorname{dr}(4789)=1$.</span></p>
+</section>
+
+<section class="box thm" id="n4-2-31" aria-labelledby="hn4-2-31"><h4 id="hn4-2-31">Theorem 4.2.31 (Digital roots are remainders mod $9$). <span class="gd" title="Added for MATH 141 Guiding Document standard 10">GD&nbsp;10</span></h4>
+<p>For <span class="nw">$n\ge1$,</span> $\operatorname{dr}(n)$ is the remainder when $n$ is divided by <span class="nw">$9$,</span> except that $\operatorname{dr}(n)=9$ when <span class="nw">$9\mid n$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> The proof of Theorem <a href="#n4-2-26">4.2.26</a>(f),(g) shows that $n-S(n)=\sum d_k(10^k-1)$ is a multiple of <span class="nw">$9$.</span> So $n$ and $S(n)$ leave the same remainder on division by <span class="nw">$9$,</span> and so does every later digit sum. The last one is a single digit from $1$ to $9$ with that remainder, or $9$ if the remainder is <span class="nw">$0$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box thm" id="n4-2-32" aria-labelledby="hn4-2-32"><h4 id="hn4-2-32">Theorem 4.2.32 (Casting out nines). <span class="gd" title="Added for MATH 141 Guiding Document standard 10">GD&nbsp;10</span></h4>
+<p>Let $\rho(n)$ be the remainder of $n$ on division by <span class="nw">$9$.</span> Then $\rho(a+b)=\rho\big(\rho(a)+\rho(b)\big)$ and $\rho(ab)=\rho\big(\rho(a)\rho(b)\big)$. Consequently, if $\operatorname{dr}(c)\neq\operatorname{dr}\big(\operatorname{dr}(a)\operatorname{dr}(b)\big)$, then <span class="nw">$c\neq ab$.</span> The same holds for sums.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> Write $a=9q+r$ and $b=9s+t$ with $r=\rho(a)$ and <span class="nw">$t=\rho(b)$.</span> Then $a+b=9(q+s)+(r+t)$ and <span class="nw">$ab=9(9qs+qt+rs)+rt$.</span> So $a+b$ and $r+t$ leave the same remainder, and so do $ab$ and <span class="nw">$rt$.</span> Digital roots carry the same information as these remainders, by the previous theorem. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box ex" id="n4-2-33" aria-labelledby="hn4-2-33"><h4 id="hn4-2-33">Example 4.2.33. <span class="gd" title="Added for MATH 141 Guiding Document standard 10">GD&nbsp;10</span></h4>
+<p>Check <span class="nw">$47\times83=3901$:</span> $\operatorname{dr}(47)=2$ and <span class="nw">$\operatorname{dr}(83)=2$,</span> so the product should have digital root <span class="nw">$\operatorname{dr}(2\times2)=4$;</span> and <span class="nw">$3901\to13\to4$.</span> The check passes. Check <span class="nw">$56\times78=4368$:</span> <span class="nw">$2\times6=12\to3$,</span> and <span class="nw">$4368\to21\to3$,</span> so the check passes again. For the remainder of $123\times456$ on division by <span class="nw">$9$:</span> $\rho(123)=6$ and <span class="nw">$\rho(456)=6$,</span> so <span class="nw">$\rho(123\times456)=\rho(36)=0$,</span> and the product is a multiple of <span class="nw">$9$.</span></p>
+</section>
+
+<section class="box rem" id="n4-2-34" aria-labelledby="hn4-2-34"><h4 id="hn4-2-34">Remark 4.2.34 (What casting out nines can and cannot catch). <span class="gd" title="Added for MATH 141 Guiding Document standard 10">GD&nbsp;10</span></h4>
+<p>A failed check proves the answer wrong. A passed check only means the answer is <em>consistent</em>: any error that changes the answer by a multiple of $9$ goes unnoticed. In particular, swapping two digits changes $n$ by a multiple of $9$ but leaves the digit sum unchanged, so $3901$ and $3910$ both pass the check above.</p>
+</section>
+
+<section class="box thm" id="n4-2-35" aria-labelledby="hn4-2-35"><h4 id="hn4-2-35">Theorem 4.2.35 (Casting out elevens). <span class="gd" title="Added for MATH 141 Guiding Document standard 10">GD&nbsp;10</span></h4>
+<p>Let $A(n)=d_0-d_1+d_2-\cdots$ be the alternating digit sum. Then $n$ and $A(n)$ leave the same remainder on division by <span class="nw">$11$,</span> so the check of the previous theorem works with $11$ in place of <span class="nw">$9$.</span> Moreover, swapping two adjacent, unequal digits of an answer always changes its remainder mod <span class="nw">$11$,</span> so casting out elevens catches the transpositions that casting out nines misses.</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> The first statement is the proof of Theorem <a href="#n4-2-26">4.2.26</a>(i): $n-A(n)=\sum d_k\big(10^k-(-1)^k\big)$ is a multiple of <span class="nw">$11$.</span> The product and sum rules follow exactly as for <span class="nw">$9$.</span> Swapping adjacent digits $d_i\neq d_{i+1}$ changes $A(n)$ by <span class="nw">$\pm2(d_i-d_{i+1})$,</span> which is a nonzero number between $-18$ and $18$ and is not $\pm11$ (it is even). So it is not a multiple of <span class="nw">$11$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box ex" id="n4-2-36" aria-labelledby="hn4-2-36"><h4 id="hn4-2-36">Example 4.2.36. <span class="gd" title="Added for MATH 141 Guiding Document standard 10">GD&nbsp;10</span></h4>
+<p>For <span class="nw">$47\times83=3901$:</span> $A(47)=7-4=3$ and <span class="nw">$A(83)=3-8=-5$,</span> which is $6$ more than a multiple of <span class="nw">$11$.</span> Then <span class="nw">$3\times6=18$,</span> which leaves remainder <span class="nw">$7$;</span> and <span class="nw">$A(3901)=1-0+9-3=7$.</span> The check passes. The wrong answer $3910$ gives <span class="nw">$A(3910)=0-1+9-3=5$,</span> which fails.</p>
+</section>
+
+<section class="box thm" id="n4-2-37" aria-labelledby="hn4-2-37"><h4 id="hn4-2-37">Theorem 4.2.37 (Last digits of powers repeat). <span class="gd" title="Added for MATH 141 Guiding Document standard 10">GD&nbsp;10</span></h4>
+<p>For any whole number <span class="nw">$a$,</span> the last digits of $a^1,a^2,a^3,\dots$ repeat with period <span class="nw">$1$,</span> <span class="nw">$2$,</span> or <span class="nw">$4$.</span> Specifically, by the last digit of <span class="nw">$a$:</span></p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Last digit of $a$</th><th scope="col">Last digits of $a,a^2,a^3,\dots$</th></tr></thead><tbody><tr><td>$0,1,5,6$</td><td>constant</td></tr><tr><td>$4$</td><td>$4,6,4,6,\dots$ &emsp; (period <span class="nw">$2$)</span></td></tr><tr><td>$9$</td><td>$9,1,9,1,\dots$ &emsp; (period <span class="nw">$2$)</span></td></tr><tr><td>$2$</td><td>$2,4,8,6,\dots$ &emsp; (period <span class="nw">$4$)</span></td></tr><tr><td>$3$</td><td>$3,9,7,1,\dots$ &emsp; (period <span class="nw">$4$)</span></td></tr><tr><td>$7$</td><td>$7,9,3,1,\dots$ &emsp; (period <span class="nw">$4$)</span></td></tr><tr><td>$8$</td><td>$8,4,2,6,\dots$ &emsp; (period <span class="nw">$4$)</span></td></tr></tbody></table></div>
+</section>
+
+<div class="proof"><p><em>Proof.</em> The last digit of a product depends only on the last digits of the factors, since $(10x+u)(10y+v)=10(10xy+xv+yu)+uv$. So the last digit of $a^{n+1}=a^n\cdot a$ is determined by the last digit of $a^n$ and the last digit of <span class="nw">$a$.</span> The table follows by computing each case until a last digit repeats, after which the pattern cycles. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box ex" id="n4-2-38" aria-labelledby="hn4-2-38"><h4 id="hn4-2-38">Example 4.2.38. <span class="gd" title="Added for MATH 141 Guiding Document standard 10">GD&nbsp;10</span></h4>
+<p>$7^{100}$ ends in <span class="nw">$1$,</span> because $100$ is a multiple of $4$ and the fourth entry of the cycle $7,9,3,1$ is <span class="nw">$1$.</span> $3^{50}$ ends in <span class="nw">$9$,</span> because $50=4\times12+2$ and the second entry of the cycle $3,9,7,1$ is <span class="nw">$9$.</span></p>
 </section>
 
 <h3 id="s4-2-8"><span class="num">4.2.8</span> Prime and Composite Numbers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box def" id="n4-2-24" aria-labelledby="hn4-2-24"><h4 id="hn4-2-24">Definition 4.2.24 (Prime; composite).</h4>
+<section class="box def" id="n4-2-39" aria-labelledby="hn4-2-39"><h4 id="hn4-2-39">Definition 4.2.39 (Prime; composite).</h4>
 <p>A whole number $p$ is <em>prime</em> if it has exactly two distinct factors, namely $1$ and <span class="nw">$p$.</span> A nonzero whole number with more than two factors is <em>composite</em>. The number $1$ (exactly one factor) is neither prime nor composite, and neither is <span class="nw">$0$.</span></p>
 </section>
 
-<section class="box rem" id="n4-2-25" aria-labelledby="hn4-2-25"><h4 id="hn4-2-25">Remark 4.2.25.</h4>
-<p>$1$ is excluded from the primes so that prime factorization is unique (Theorem <a href="#n4-2-36">4.2.36</a>). Otherwise $6=2\cdot3=1\cdot2\cdot3=1^2\cdot 2\cdot 3=\cdots$.</p>
+<section class="box rem" id="n4-2-40" aria-labelledby="hn4-2-40"><h4 id="hn4-2-40">Remark 4.2.40.</h4>
+<p>$1$ is excluded from the primes so that prime factorization is unique (Theorem <a href="#n4-2-51">4.2.51</a>). Otherwise $6=2\cdot3=1\cdot2\cdot3=1^2\cdot 2\cdot 3=\cdots$.</p>
 </section>
 
-<section class="box thm" id="n4-2-26" aria-labelledby="hn4-2-26"><h4 id="hn4-2-26">Lemma 4.2.26.</h4>
+<section class="box thm" id="n4-2-41" aria-labelledby="hn4-2-41"><h4 id="hn4-2-41">Lemma 4.2.41.</h4>
 <p>Every whole number $n\ge2$ has a prime factor. In fact, its least factor greater than $1$ is prime.</p>
 </section>
 
 <div class="proof"><p><em>Proof.</em> Let $k$ be the least factor of $n$ greater than $1$ (it exists by well-ordering, since <span class="nw">$n\mid n$).</span> If $k$ were composite, it would have a factor $j$ with <span class="nw">$1&lt;j&lt;k$,</span> and $j\mid n$ by transitivity. This contradicts the minimality of <span class="nw">$k$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
-<section class="box thm" id="n4-2-27" aria-labelledby="hn4-2-27"><h4 id="hn4-2-27">Theorem 4.2.27 (Infinitude of primes (Euclid)).</h4>
+<section class="box thm" id="n4-2-42" aria-labelledby="hn4-2-42"><h4 id="hn4-2-42">Theorem 4.2.42 (Infinitude of primes (Euclid)).</h4>
 <p>There are infinitely many prime numbers.</p>
 </section>
 
-<div class="proof"><p><em>Proof.</em> Suppose $p_1,\dots,p_k$ were all the primes. Let <span class="nw">$N=p_1p_2\cdots p_k+1\ge2$.</span> By Lemma <a href="#n4-2-26">4.2.26</a>, some prime $p_i$ divides <span class="nw">$N$.</span> Since $p_i$ also divides <span class="nw">$p_1\cdots p_k$,</span> it divides the difference, which is <span class="nw">$1$.</span> That is impossible. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> Suppose $p_1,\dots,p_k$ were all the primes. Let <span class="nw">$N=p_1p_2\cdots p_k+1\ge2$.</span> By Lemma <a href="#n4-2-41">4.2.41</a>, some prime $p_i$ divides <span class="nw">$N$.</span> Since $p_i$ also divides <span class="nw">$p_1\cdots p_k$,</span> it divides the difference, which is <span class="nw">$1$.</span> That is impossible. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
-<section class="box def" id="n4-2-28" aria-labelledby="hn4-2-28"><h4 id="hn4-2-28">Definition 4.2.28 (Twin primes).</h4>
+<section class="box def" id="n4-2-43" aria-labelledby="hn4-2-43"><h4 id="hn4-2-43">Definition 4.2.43 (Twin primes).</h4>
 <p><em>Twin primes</em> are pairs of primes that differ by <span class="nw">$2$,</span> such as <span class="nw">$(3,5)$,</span> <span class="nw">$(11,13)$,</span> <span class="nw">$(41,43)$.</span> Whether there are infinitely many is an open problem (the twin prime conjecture).</p>
 </section>
 
 <h3 id="s4-2-9"><span class="num">4.2.9</span> Prime Number Test <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box thm" id="n4-2-29" aria-labelledby="hn4-2-29"><h4 id="hn4-2-29">Theorem 4.2.29 (Prime Number Test).</h4>
+<section class="box thm" id="n4-2-44" aria-labelledby="hn4-2-44"><h4 id="hn4-2-44">Theorem 4.2.44 (Prime Number Test).</h4>
 <p>Let <span class="nw">$n\ge2$.</span> If no prime $p$ with $p^2\le n$ divides <span class="nw">$n$,</span> then $n$ is prime. Equivalently, if $n$ is composite, it has a prime factor <span class="nw">$p\le\sqrt{n}$.</span></p>
 </section>
 
-<div class="proof"><p><em>Proof.</em> Let $n$ be composite and let $p$ be its least factor greater than <span class="nw">$1$,</span> which is prime by Lemma <a href="#n4-2-26">4.2.26</a>. Write <span class="nw">$n=pq$.</span> Since $n$ is composite, <span class="nw">$q&gt;1$,</span> so $q$ is also a factor greater than <span class="nw">$1$,</span> and therefore <span class="nw">$q\ge p$.</span> Then <span class="nw">$n=pq\ge p^2$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> Let $n$ be composite and let $p$ be its least factor greater than <span class="nw">$1$,</span> which is prime by Lemma <a href="#n4-2-41">4.2.41</a>. Write <span class="nw">$n=pq$.</span> Since $n$ is composite, <span class="nw">$q&gt;1$,</span> so $q$ is also a factor greater than <span class="nw">$1$,</span> and therefore <span class="nw">$q\ge p$.</span> Then <span class="nw">$n=pq\ge p^2$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
-<section class="box rem" id="n4-2-30" aria-labelledby="hn4-2-30"><h4 id="hn4-2-30">Remark 4.2.30.</h4>
+<section class="box rem" id="n4-2-45" aria-labelledby="hn4-2-45"><h4 id="hn4-2-45">Remark 4.2.45.</h4>
 <p>The text phrases the test as follows: if $k$ is the least whole number with <span class="nw">$k^2&gt;n$,</span> it is enough to test the primes less than <span class="nw">$k$.</span></p>
 </section>
 
-<section class="box thm" id="n4-2-31" aria-labelledby="hn4-2-31"><h4 id="hn4-2-31">Theorem 4.2.31 (Square numbers).</h4>
+<section class="box thm" id="n4-2-46" aria-labelledby="hn4-2-46"><h4 id="hn4-2-46">Theorem 4.2.46 (Square numbers).</h4>
 <p>A nonzero whole number has an odd number of factors if and only if it is a perfect square.</p>
 </section>
 
@@ -494,82 +611,82 @@ $b$ is the <em>base</em>, $n$ the <em>exponent</em>, $b^n$ is the <em>$n$th powe
 
 <h3 id="s4-2-10"><span class="num">4.2.10</span> Sieve of Eratosthenes <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box alg" id="n4-2-32" aria-labelledby="hn4-2-32"><h4 id="hn4-2-32">Algorithm 4.2.32 (Sieve of Eratosthenes).</h4>
+<section class="box alg" id="n4-2-47" aria-labelledby="hn4-2-47"><h4 id="hn4-2-47">Algorithm 4.2.47 (Sieve of Eratosthenes).</h4>
 <p>To list the primes up to <span class="nw">$N$:</span> write the numbers <span class="nw">$2,3,\dots,N$.</span> Circle the least number that is not yet circled or crossed out (it is prime) and cross out all its larger multiples. Repeat until the circled number $p$ satisfies <span class="nw">$p^2&gt;N$.</span> All remaining unmarked numbers are prime.</p>
 </section>
 
-<section class="box thm" id="n4-2-33" aria-labelledby="hn4-2-33"><h4 id="hn4-2-33">Theorem 4.2.33.</h4>
+<section class="box thm" id="n4-2-48" aria-labelledby="hn4-2-48"><h4 id="hn4-2-48">Theorem 4.2.48.</h4>
 <p>The Sieve produces exactly the primes up to <span class="nw">$N$.</span></p>
 </section>
 
-<div class="proof"><p><em>Proof.</em> A composite number $m\le N$ has a prime factor $p\le\sqrt{m}\le\sqrt N$ (Theorem <a href="#n4-2-29">4.2.29</a>), and it is crossed out as a multiple of <span class="nw">$p$.</span> A prime is never a proper multiple of a smaller number greater than <span class="nw">$1$,</span> so it is never crossed out. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> A composite number $m\le N$ has a prime factor $p\le\sqrt{m}\le\sqrt N$ (Theorem <a href="#n4-2-44">4.2.44</a>), and it is crossed out as a multiple of <span class="nw">$p$.</span> A prime is never a proper multiple of a smaller number greater than <span class="nw">$1$,</span> so it is never crossed out. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
 <h3 id="s4-2-11"><span class="num">4.2.11</span> Prime Factorizations <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box def" id="n4-2-34" aria-labelledby="hn4-2-34"><h4 id="hn4-2-34">Definition 4.2.34 (Prime factorization).</h4>
+<section class="box def" id="n4-2-49" aria-labelledby="hn4-2-49"><h4 id="hn4-2-49">Definition 4.2.49 (Prime factorization).</h4>
 <p>A <em>prime factorization</em> of $n\ge2$ is an expression of $n$ as a product of primes. It is usually written in exponential form $n=p_1^{e_1}p_2^{e_2}\cdots p_k^{e_k}$ with $p_1&lt;\dots&lt;p_k$ and every <span class="nw">$e_i\ge1$.</span></p>
 </section>
 
-<section class="box thm" id="n4-2-35" aria-labelledby="hn4-2-35"><h4 id="hn4-2-35">Lemma 4.2.35 (Euclid&rsquo;s lemma). <span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span></h4>
+<section class="box thm" id="n4-2-50" aria-labelledby="hn4-2-50"><h4 id="hn4-2-50">Lemma 4.2.50 (Euclid&rsquo;s lemma). <span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span></h4>
 <p>If $p$ is prime and <span class="nw">$p\mid ab$,</span> then $p\mid a$ or <span class="nw">$p\mid b$.</span></p>
 </section>
 
 <div class="proof"><p><em>Proof.</em> Suppose <span class="nw">$p\nmid a$,</span> and let <span class="nw">$S=\{m\in\N : p\mid mb\}$.</span> Then $p\in S$ and <span class="nw">$a\in S$.</span> Let $d$ be the least element of <span class="nw">$S$.</span> By the Division Algorithm, every $m\in S$ satisfies $m=dq+r$ with <span class="nw">$0\le r&lt;d$.</span> Since <span class="nw">$rb=mb-q(db)$,</span> <span class="nw">$p\mid rb$,</span> so $r=0$ by minimality, and <span class="nw">$d\mid m$.</span> Hence $d\mid p$ and <span class="nw">$d\mid a$.</span> Since $p$ is prime, <span class="nw">$d\in\{1,p\}$,</span> and $d=p$ would give <span class="nw">$p\mid a$,</span> contradicting our assumption. So <span class="nw">$d=1$,</span> which means <span class="nw">$p\mid b$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
-<section class="box thm" id="n4-2-36" aria-labelledby="hn4-2-36"><h4 id="hn4-2-36">Theorem 4.2.36 (Fundamental Theorem of Arithmetic).</h4>
+<section class="box thm" id="n4-2-51" aria-labelledby="hn4-2-51"><h4 id="hn4-2-51">Theorem 4.2.51 (Fundamental Theorem of Arithmetic).</h4>
 <p>Every whole number $n\ge2$ can be written as a product of primes, and this factorization is unique apart from the order of the factors.</p>
 </section>
 
 <div class="proof"><p><em>Proof.</em> <em>Existence</em> (strong induction). If $n$ is prime, we are done. Otherwise $n=ab$ with <span class="nw">$1&lt;a,b&lt;n$,</span> and both $a$ and $b$ have prime factorizations by the induction hypothesis.
-<em>Uniqueness</em>. Suppose $p_1\cdots p_r=q_1\cdots q_s$ is a least $n$ with two factorizations. By Lemma <a href="#n4-2-35">4.2.35</a> (extended to many factors by induction), $p_1$ divides some <span class="nw">$q_j$,</span> so <span class="nw">$p_1=q_j$.</span> Cancelling it gives a smaller number with two distinct factorizations, which is a contradiction. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<em>Uniqueness</em>. Suppose $p_1\cdots p_r=q_1\cdots q_s$ is a least $n$ with two factorizations. By Lemma <a href="#n4-2-50">4.2.50</a> (extended to many factors by induction), $p_1$ divides some <span class="nw">$q_j$,</span> so <span class="nw">$p_1=q_j$.</span> Cancelling it gives a smaller number with two distinct factorizations, which is a contradiction. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
 <h3 id="s4-2-12"><span class="num">4.2.12</span> Factor Trees <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box alg" id="n4-2-37" aria-labelledby="hn4-2-37"><h4 id="hn4-2-37">Algorithm 4.2.37 (Factor tree).</h4>
-<p>Write $n$ at the root. Split any composite node $m$ into two children $a,b$ with $m=ab$ and <span class="nw">$1&lt;a,b&lt;m$.</span> Stop when every leaf is prime. The leaves form the prime factorization. By Theorem <a href="#n4-2-36">4.2.36</a>, every factor tree for $n$ has the same leaves, counted with multiplicity.</p>
+<section class="box alg" id="n4-2-52" aria-labelledby="hn4-2-52"><h4 id="hn4-2-52">Algorithm 4.2.52 (Factor tree).</h4>
+<p>Write $n$ at the root. Split any composite node $m$ into two children $a,b$ with $m=ab$ and <span class="nw">$1&lt;a,b&lt;m$.</span> Stop when every leaf is prime. The leaves form the prime factorization. By Theorem <a href="#n4-2-51">4.2.51</a>, every factor tree for $n$ has the same leaves, counted with multiplicity.</p>
 </section>
 
-<section class="box alg" id="n4-2-38" aria-labelledby="hn4-2-38"><h4 id="hn4-2-38">Algorithm 4.2.38 (Repeated division).</h4>
+<section class="box alg" id="n4-2-53" aria-labelledby="hn4-2-53"><h4 id="hn4-2-53">Algorithm 4.2.53 (Repeated division).</h4>
 <p>Divide $n$ by the least prime that divides it, then divide the quotient by the least prime that divides <em>it</em>, and so on until the quotient is <span class="nw">$1$.</span> The divisors used are the prime factors, in increasing order.</p>
 </section>
 
 <h3 id="s4-2-13"><span class="num">4.2.13</span> Factors of Numbers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box thm" id="n4-2-39" aria-labelledby="hn4-2-39"><h4 id="hn4-2-39">Theorem 4.2.39 (Factors from the prime factorization).</h4>
+<section class="box thm" id="n4-2-54" aria-labelledby="hn4-2-54"><h4 id="hn4-2-54">Theorem 4.2.54 (Factors from the prime factorization).</h4>
 <p>Let <span class="nw">$n=p_1^{e_1}\cdots p_k^{e_k}$.</span> Then $d\mid n$ if and only if $d=p_1^{f_1}\cdots p_k^{f_k}$ with $0\le f_i\le e_i$ for each <span class="nw">$i$.</span> Consequently, $n$ has exactly $(e_1+1)(e_2+1)\cdots(e_k+1)$ factors.</p>
 </section>
 
-<div class="proof"><p><em>Proof.</em> If <span class="nw">$dm=n$,</span> then by uniqueness of factorization (Theorem <a href="#n4-2-36">4.2.36</a>), the factorizations of $d$ and $m$ together make up that of <span class="nw">$n$.</span> So $d$ uses only the primes <span class="nw">$p_i$,</span> each to an exponent at most <span class="nw">$e_i$.</span> The converse is clear. Each $f_i$ can be chosen independently in $e_i+1$ ways. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> If <span class="nw">$dm=n$,</span> then by uniqueness of factorization (Theorem <a href="#n4-2-51">4.2.51</a>), the factorizations of $d$ and $m$ together make up that of <span class="nw">$n$.</span> So $d$ uses only the primes <span class="nw">$p_i$,</span> each to an exponent at most <span class="nw">$e_i$.</span> The converse is clear. Each $f_i$ can be chosen independently in $e_i+1$ ways. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
-<section class="box rem" id="n4-2-40" aria-labelledby="hn4-2-40"><h4 id="hn4-2-40">Remark 4.2.40.</h4>
-<p>The text lists all factors by starting with <span class="nw">$1$,</span> then the primes, then all products of combinations of the prime factors. Theorem <a href="#n4-2-39">4.2.39</a> organizes that list. Combined with it, Theorem <a href="#n4-2-31">4.2.31</a> says: $n$ is a square if and only if every $e_i$ is even.</p>
+<section class="box rem" id="n4-2-55" aria-labelledby="hn4-2-55"><h4 id="hn4-2-55">Remark 4.2.55.</h4>
+<p>The text lists all factors by starting with <span class="nw">$1$,</span> then the primes, then all products of combinations of the prime factors. Theorem <a href="#n4-2-54">4.2.54</a> organizes that list. Combined with it, Theorem <a href="#n4-2-46">4.2.46</a> says: $n$ is a square if and only if every $e_i$ is even.</p>
 </section>
 
 <h3 id="s4-2-14"><span class="num">4.2.14</span> Order of Operations <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box def" id="n4-2-41" aria-labelledby="hn4-2-41"><h4 id="hn4-2-41">Definition 4.2.41 (Order of operations).</h4>
+<section class="box def" id="n4-2-56" aria-labelledby="hn4-2-56"><h4 id="hn4-2-56">Definition 4.2.56 (Order of operations).</h4>
 <p>To evaluate an expression: (1) evaluate inside grouping symbols (parentheses, brackets, fraction bars), innermost first; (2) evaluate powers; (3) perform multiplications and divisions from left to right; (4) perform additions and subtractions from left to right.</p>
 </section>
 
-<section class="box rem" id="n4-2-42" aria-labelledby="hn4-2-42"><h4 id="hn4-2-42">Remark 4.2.42.</h4>
+<section class="box rem" id="n4-2-57" aria-labelledby="hn4-2-57"><h4 id="hn4-2-57">Remark 4.2.57.</h4>
 <p>These rules are a <em>convention</em>, not a theorem. They are needed because subtraction and division are not associative (<span class="nw">$8-(4-2)\neq(8-4)-2$),</span> so an expression without parentheses would be ambiguous without them.</p>
 </section>
 
 <h3 id="s4-2-15"><span class="num">4.2.15</span> Numerical Expressions <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box def" id="n4-2-43" aria-labelledby="hn4-2-43"><h4 id="hn4-2-43">Definition 4.2.43 (Numerical expression). <span class="gd" title="Added for MATH 141 Guiding Document standard 8">GD&nbsp;8</span></h4>
+<section class="box def" id="n4-2-58" aria-labelledby="hn4-2-58"><h4 id="hn4-2-58">Definition 4.2.58 (Numerical expression). <span class="gd" title="Added for MATH 141 Guiding Document standard 8">GD&nbsp;8</span></h4>
 <p>A <em>numerical expression</em> is a meaningful combination of numerals, operation symbols, and grouping symbols, such as <span class="nw">$(12-5)\times4+3$.</span> To <em>evaluate</em> it is to compute its value using the order of operations. To <em>interpret</em> it is to describe what it means without evaluating it: for example, $3\times(18+25)$ is three times as large as <span class="nw">$18+25$.</span></p>
 </section>
 
-<section class="box rem" id="n4-2-44" aria-labelledby="hn4-2-44"><h4 id="hn4-2-44">Remark 4.2.44 (Translating words into operations). <span class="gd" title="Added for MATH 141 Guiding Document standard 8">GD&nbsp;8</span></h4>
+<section class="box rem" id="n4-2-59" aria-labelledby="hn4-2-59"><h4 id="hn4-2-59">Remark 4.2.59 (Translating words into operations). <span class="gd" title="Added for MATH 141 Guiding Document standard 8">GD&nbsp;8</span></h4>
 <p>Common cue words include the following. <em>Addition</em>: sum, total, in all, increased by, more than, combined, gain. <em>Subtraction</em>: difference, less than, fewer, decreased by, left, how many more, deduct. <em>Multiplication</em>: product, times, of, doubled, tripled, equal groups. <em>Division</em>: quotient, split equally, share, per, into equal groups, half of. Cue words are a guide, not a rule: &ldquo;$5$ less than <span class="nw">$x$&rdquo;</span> is <span class="nw">$x-5$,</span> not <span class="nw">$5-x$.</span> The structure of the situation, not a single word, determines the operation.</p>
 </section>
 
-<section class="box ex" id="n4-2-45" aria-labelledby="hn4-2-45"><h4 id="hn4-2-45">Example 4.2.45 (The high-five (handshake) problem). <span class="gd" title="Added for MATH 141 Guiding Document standard 8">GD&nbsp;8</span></h4>
-<p>Each of $20$ students high-fives every other student once. <em>An addition expression</em>: the first student gives $19$ high-fives, the second gives $18$ new ones, and so on, for a total of <span class="nw">$19+18+\dots+1$.</span> <em>A multiplication expression</em>: each of the $20$ students takes part in $19$ high-fives, but this counts every high-five twice, so the total is <span class="nw">$\frac{20\times19}2$.</span> Both equal <span class="nw">$190$,</span> as Corollary <a href="MATH141-Lecture-Notes.pdf" title="Opens the PDF notes">6.1.13</a> predicts.</p>
+<section class="box ex" id="n4-2-60" aria-labelledby="hn4-2-60"><h4 id="hn4-2-60">Example 4.2.60 (The high-five (handshake) problem). <span class="gd" title="Added for MATH 141 Guiding Document standard 8">GD&nbsp;8</span></h4>
+<p>Each of $20$ students high-fives every other student once. <em>An addition expression</em>: the first student gives $19$ high-fives, the second gives $18$ new ones, and so on, for a total of <span class="nw">$19+18+\dots+1$.</span> <em>A multiplication expression</em>: each of the $20$ students takes part in $19$ high-fives, but this counts every high-five twice, so the total is <span class="nw">$\frac{20\times19}2$.</span> Both equal <span class="nw">$190$,</span> as Corollary <a href="chapter-6.html#n6-1-13">6.1.13</a> predicts.</p>
 </section>
 
-<section class="box ex" id="n4-2-46" aria-labelledby="hn4-2-46"><h4 id="hn4-2-46">Example 4.2.46 (Evaluating with the order of operations). <span class="gd" title="Added for MATH 141 Guiding Document standard 8">GD&nbsp;8</span></h4>
+<section class="box ex" id="n4-2-61" aria-labelledby="hn4-2-61"><h4 id="hn4-2-61">Example 4.2.61 (Evaluating with the order of operations). <span class="gd" title="Added for MATH 141 Guiding Document standard 8">GD&nbsp;8</span></h4>
 <p>$6+3^2\times2=6+9\times2=6+18=24$. &emsp; <span class="nw">$(12-5)\times4+3=7\times4+3=31$.</span> &emsp; $48\div(2+6)\times3=48\div8\times3=6\times3=18$. &emsp; $2^3+4\times(9-6)=8+4\times3=8+12=20$.</p>
 </section>
 
@@ -595,7 +712,7 @@ $b$ is the <em>base</em>, $n$ the <em>exponent</em>, $b^n$ is the <em>$n$th powe
 <p>Let $x&gt;0$ and $y\ge0$ be fractions. Then $xy&lt;x$ if <span class="nw">$y&lt;1$,</span> $xy=x$ if <span class="nw">$y=1$,</span> and $xy&gt;x$ if <span class="nw">$y&gt;1$.</span></p>
 </section>
 
-<div class="proof"><p><em>Proof.</em> $x-xy=x(1-y)$ has the same sign as <span class="nw">$1-y$,</span> because $x&gt;0$ (order properties of <span class="nw">$\Q$,</span> Theorem <a href="#n4-4-19">4.4.19</a>). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> $x-xy=x(1-y)$ has the same sign as <span class="nw">$1-y$,</span> because $x&gt;0$ (order properties of <span class="nw">$\Q$,</span> Theorem <a href="#n4-4-20">4.4.20</a>). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
 <section class="box rem" id="n4-3-5" aria-labelledby="hn4-3-5"><h4 id="hn4-3-5">Remark 4.3.5. <span class="gd" title="Added for MATH 141 Guiding Document standard 13">GD&nbsp;13</span></h4>
 <p>So multiplying by a number less than $1$ <em>shrinks</em>: $\frac12\times\frac35=\frac3{10}&lt;\frac35$, because it takes half of <span class="nw">$\frac35$.</span> In particular, the product of two proper fractions is less than either factor. A whole number times a fraction is repeated addition: $2\times\frac34=\frac34+\frac34=\frac64=1\frac12$.</p>
@@ -605,7 +722,7 @@ $b$ is the <em>base</em>, $n$ the <em>exponent</em>, $b^n$ is the <em>$n$th powe
 <p>If $g\neq0$ divides both $a$ and <span class="nw">$d$,</span> then $\dfrac ab\times\dfrac cd=\dfrac{a/g}{b}\times\dfrac{c}{d/g}$. The same holds for a common factor of $c$ and <span class="nw">$b$.</span></p>
 </section>
 
-<div class="proof"><p><em>Proof.</em> The right side is <span class="nw">$\frac{(a/g)c}{b(d/g)}$.</span> Multiplying its numerator and denominator by $g$ gives $\frac{ac}{bd}$ (Theorem <a href="MATH141-Lecture-Notes.pdf#page=18" title="Opens the PDF notes">2.2.10</a>). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> The right side is <span class="nw">$\frac{(a/g)c}{b(d/g)}$.</span> Multiplying its numerator and denominator by $g$ gives $\frac{ac}{bd}$ (Theorem <a href="chapter-2.html#n2-2-10">2.2.10</a>). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
 <section class="box rem" id="n4-3-7" aria-labelledby="hn4-3-7"><h4 id="hn4-3-7">Remark 4.3.7. <span class="gd" title="Added for MATH 141 Guiding Document standard 8">GD&nbsp;8</span></h4>
 <p>Example: $\frac49\times\frac{15}8=\frac13\times\frac52=\frac56$. Cancelling is valid only for a factor of the <em>whole</em> numerator and the <em>whole</em> denominator. In $\frac{4+3}{4}$ the $4$ is a term, not a factor, so cancelling it gives the false result <span class="nw">$1+3=4\neq\frac74$.</span></p>
@@ -645,7 +762,7 @@ $b$ is the <em>base</em>, $n$ the <em>exponent</em>, $b^n$ is the <em>$n$th powe
 <div class="proof"><p><em>Proof.</em> Each property reduces to the corresponding property of $\Z$ applied to numerators and denominators. For example, commutativity of <span class="nw">$+$:</span> $\frac{ad+bc}{bd}=\frac{cb+da}{db}$. For distributivity, write $y$ and $z$ over a common denominator, $y=\frac{c}{d}$ and <span class="nw">$z=\frac{e}{d}$.</span> Then $\frac ab\cdot\frac{c+e}{d}=\frac{ac+ae}{bd}=\frac{ac}{bd}+\frac{ae}{bd}$. (d): $\frac{ab}{ba}=\frac11$ because <span class="nw">$ab\cdot1=ba\cdot1$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
 <section class="box rem" id="n4-3-14" aria-labelledby="hn4-3-14"><h4 id="hn4-3-14">Remark 4.3.14.</h4>
-<p>Property (d) is the new feature. Fractions are closed under division by nonzero numbers, which the integers are not. In algebraic terms, the fractions (rational numbers) form a <em>field</em>. See Theorem <a href="#n4-4-19">4.4.19</a>.</p>
+<p>Property (d) is the new feature. Fractions are closed under division by nonzero numbers, which the integers are not. In algebraic terms, the fractions (rational numbers) form a <em>field</em>. See Theorem <a href="#n4-4-20">4.4.20</a>.</p>
 </section>
 
 <h3 id="s4-3-4"><span class="num">4.3.4</span> Mental Calculations <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
@@ -700,120 +817,124 @@ $b$ is the <em>base</em>, $n$ the <em>exponent</em>, $b^n$ is the <em>$n$th powe
 <p>The algorithm is correct.</p>
 </section>
 
-<div class="proof"><p><em>Proof.</em> By equal quotients (Theorem <a href="#n4-2-10">4.2.10</a>, or Theorem <a href="MATH141-Lecture-Notes.pdf#page=18" title="Opens the PDF notes">2.2.10</a> with <span class="nw">$k=10^m$),</span> <span class="nw">$x\div y=(10^mx)\div(10^my)$.</span> Long division of a decimal by a whole number is the whole-number algorithm applied place by place, with remainders regrouped into the next lower place value. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> By equal quotients (Theorem <a href="#n4-2-13">4.2.13</a>, or Theorem <a href="chapter-2.html#n2-2-10">2.2.10</a> with <span class="nw">$k=10^m$),</span> <span class="nw">$x\div y=(10^mx)\div(10^my)$.</span> Long division of a decimal by a whole number is the whole-number algorithm applied place by place, with remainders regrouped into the next lower place value. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box alg" id="n4-4-7" aria-labelledby="hn4-4-7"><h4 id="hn4-4-7">Strategy 4.4.7 (Dividing by multiplying by a reciprocal). <span class="gd" title="Added for MATH 141 Guiding Document standard 9">GD&nbsp;9</span></h4>
+<p>Since $a\div b=a\times\frac1b$ (Theorem <a href="#n4-3-10">4.3.10</a>), a division by a number whose reciprocal is a familiar decimal becomes a multiplication. Useful reciprocals are <span class="nw">$\frac12=0.5$,</span> <span class="nw">$\frac14=0.25$,</span> <span class="nw">$\frac15=0.2$,</span> <span class="nw">$\frac18=0.125$,</span> <span class="nw">$\frac1{20}=0.05$,</span> and <span class="nw">$\frac1{25}=0.04$.</span> Examples: <span class="nw">$36\div8=36\times0.125=4.5$;</span> <span class="nw">$63\div8=7.875$;</span> <span class="nw">$6\div0.25=6\times4=24$;</span> <span class="nw">$45\div20=45\times0.05=2.25$.</span></p>
+</section>
 
 <h3 id="s4-4-3"><span class="num">4.4.3</span> Order of Operations <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box rem" id="n4-4-7" aria-labelledby="hn4-4-7"><h4 id="hn4-4-7">Remark 4.4.7.</h4>
+<section class="box rem" id="n4-4-8" aria-labelledby="hn4-4-8"><h4 id="hn4-4-8">Remark 4.4.8.</h4>
 <p>The order of operations of Section 4.2 applies unchanged to decimal (and all real-number) expressions.</p>
 </section>
 
-<section class="box ex" id="n4-4-8" aria-labelledby="hn4-4-8"><h4 id="hn4-4-8">Example 4.4.8 (Order of operations with decimals, fractions, and integers). <span class="gd" title="Added for MATH 141 Guiding Document standard 8">GD&nbsp;8</span></h4>
+<section class="box ex" id="n4-4-9" aria-labelledby="hn4-4-9"><h4 id="hn4-4-9">Example 4.4.9 (Order of operations with decimals, fractions, and integers). <span class="gd" title="Added for MATH 141 Guiding Document standard 8">GD&nbsp;8</span></h4>
 <p><span class="nw">$(7.2-1.8)\div3=5.4\div3=1.8$.</span> &emsp; $(\frac56-\frac13)\times3=\frac12\times3=\frac32$. &emsp; <span class="nw">$8+(-3\times4)=8+(-12)=-4$.</span></p>
 </section>
 
 <h3 id="s4-4-4"><span class="num">4.4.4</span> Mental Computation <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box alg" id="n4-4-9" aria-labelledby="hn4-4-9"><h4 id="hn4-4-9">Strategy 4.4.9.</h4>
+<section class="box alg" id="n4-4-10" aria-labelledby="hn4-4-10"><h4 id="hn4-4-10">Strategy 4.4.10.</h4>
 <p>Compute products and quotients of decimals as whole numbers and then place the decimal point (<span class="nw">$0.6\times0.04$:</span> <span class="nw">$6\times4=24$,</span> three places, <span class="nw">$0.024$).</span> Substitute equivalent fractions for compatible decimals ($0.25\times 36=\frac14\times36=9$, <span class="nw">$48\div0.5=96$).</span> Use substitution (<span class="nw">$4.98\times 3=15-0.06$),</span> add-up for differences (<span class="nw">$7.3-4.8$:</span> <span class="nw">$0.2+2.3=2.5$),</span> and equal differences.</p>
 </section>
 
 <h3 id="s4-4-5"><span class="num">4.4.5</span> Estimation with Decimals <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box rem" id="n4-4-10" aria-labelledby="hn4-4-10"><h4 id="hn4-4-10">Remark 4.4.10.</h4>
+<section class="box rem" id="n4-4-11" aria-labelledby="hn4-4-11"><h4 id="hn4-4-11">Remark 4.4.11.</h4>
 <p>Use compatible numbers, rounding, and <em>front-end estimation</em> (the leading nonzero digit gives a rough estimate). Locating the decimal point by estimation (&ldquo;$3.9\times 21.4$ is about <span class="nw">$80$&rdquo;)</span> is the main check on the multiplication and division algorithms.</p>
 </section>
 
-<section class="box ex" id="n4-4-11" aria-labelledby="hn4-4-11"><h4 id="hn4-4-11">Example 4.4.11 (Decimal applications). <span class="gd" title="Added for MATH 141 Guiding Document standard 18">GD&nbsp;18</span></h4>
+<section class="box ex" id="n4-4-12" aria-labelledby="hn4-4-12"><h4 id="hn4-4-12">Example 4.4.12 (Decimal applications). <span class="gd" title="Added for MATH 141 Guiding Document standard 18">GD&nbsp;18</span></h4>
 <p>Gas costs $\dollar{}3.49$ a gallon, so $12.5$ gallons cost $12.5\times3.49=43.625\approx\dollar{}43.63$. A $2.4$-meter board cut into $0.15$-meter pieces gives $2.4\div0.15=240\div15=16$ pieces.</p>
 </section>
 
 <h3 id="s4-4-6"><span class="num">4.4.6</span> Multiplication of Integers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box thm" id="n4-4-12" aria-labelledby="hn4-4-12"><h4 id="hn4-4-12">Theorem 4.4.12 (Sign rules for multiplication).</h4>
+<section class="box thm" id="n4-4-13" aria-labelledby="hn4-4-13"><h4 id="hn4-4-13">Theorem 4.4.13 (Sign rules for multiplication).</h4>
 <p>For all <span class="nw">$a,b\in\Z$:</span></p>
 <ol class="alpha"><li><span class="nw">$a\cdot0=0$;</span></li><li><span class="nw">$(-1)a=-a$;</span></li><li>$(-a)b=a(-b)=-(ab)$ (positive $\times$ negative $=$ negative);</li><li>$(-a)(-b)=ab$ (negative $\times$ negative $=$ positive);</li><li>(Zero-product property) $ab=0\Rightarrow a=0$ or <span class="nw">$b=0$.</span></li></ol>
 </section>
 
 <div class="proof"><p><em>Proof.</em> (a) <span class="nw">$a\cdot0=a(0+0)=a\cdot0+a\cdot0$.</span> Cancel to get <span class="nw">$a\cdot0=0$.</span>
-(c) <span class="nw">$ab+(-a)b=(a+(-a))b=0\cdot b=0$,</span> so $(-a)b=-(ab)$ by Theorem <a href="MATH141-Lecture-Notes.pdf#page=38" title="Opens the PDF notes">3.4.10</a>(a). The same argument works for <span class="nw">$a(-b)$.</span>
+(c) <span class="nw">$ab+(-a)b=(a+(-a))b=0\cdot b=0$,</span> so $(-a)b=-(ab)$ by Theorem <a href="chapter-3.html#n3-4-10">3.4.10</a>(a). The same argument works for <span class="nw">$a(-b)$.</span>
 (b) is (c) with <span class="nw">$a=1$.</span>
-(d) $(-a)(-b)=-\big(a(-b)\big)=-(-(ab))=ab$, by (c) twice and Theorem <a href="MATH141-Lecture-Notes.pdf#page=38" title="Opens the PDF notes">3.4.10</a>(c).
+(d) $(-a)(-b)=-\big(a(-b)\big)=-(-(ab))=ab$, by (c) twice and Theorem <a href="chapter-3.html#n3-4-10">3.4.10</a>(c).
 (e) By (c) and (d), <span class="nw">$|ab|=|a||b|$.</span> In <span class="nw">$\W$,</span> a product of nonzero numbers is nonzero, since $m\times n\ge n$ when <span class="nw">$m\ge1$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
-<section class="box rem" id="n4-4-13" aria-labelledby="hn4-4-13"><h4 id="hn4-4-13">Remark 4.4.13.</h4>
-<p>Theorem <a href="#n4-4-12">4.4.12</a>(d) is often presented as a rule to memorize. The proof shows that it is the only choice consistent with the distributive property. The text&rsquo;s pattern argument says the same thing: <span class="nw">$3(-2)=-6$,</span> <span class="nw">$2(-2)=-4$,</span> <span class="nw">$1(-2)=-2$,</span> <span class="nw">$0(-2)=0$,</span> so continuing, <span class="nw">$(-1)(-2)=2$.</span> Each step down adds <span class="nw">$2$.</span></p>
+<section class="box rem" id="n4-4-14" aria-labelledby="hn4-4-14"><h4 id="hn4-4-14">Remark 4.4.14.</h4>
+<p>Theorem <a href="#n4-4-13">4.4.13</a>(d) is often presented as a rule to memorize. The proof shows that it is the only choice consistent with the distributive property. The text&rsquo;s pattern argument says the same thing: <span class="nw">$3(-2)=-6$,</span> <span class="nw">$2(-2)=-4$,</span> <span class="nw">$1(-2)=-2$,</span> <span class="nw">$0(-2)=0$,</span> so continuing, <span class="nw">$(-1)(-2)=2$.</span> Each step down adds <span class="nw">$2$.</span></p>
 </section>
 
-<section class="box model" id="n4-4-14" aria-labelledby="hn4-4-14"><h4 id="hn4-4-14">Model & Pedagogy Remark 4.4.14.</h4>
+<section class="box model" id="n4-4-15" aria-labelledby="hn4-4-15"><h4 id="hn4-4-15">Model & Pedagogy Remark 4.4.15.</h4>
 <p>With chips, $3\times(-2)$ means <em>put in</em> $3$ groups of $2$ red chips, and $(-3)\times(-2)$ means <em>take out</em> $3$ groups of $2$ red chips, starting from a representation of $0$ with enough zero pairs. What remains is $6$ black chips.</p>
 </section>
 
 <h3 id="s4-4-7"><span class="num">4.4.7</span> Division of Integers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box def" id="n4-4-15" aria-labelledby="hn4-4-15"><h4 id="hn4-4-15">Definition 4.4.15 (Division of integers).</h4>
+<section class="box def" id="n4-4-16" aria-labelledby="hn4-4-16"><h4 id="hn4-4-16">Definition 4.4.16 (Division of integers).</h4>
 <p>For $a,b\in\Z$ with <span class="nw">$b\neq0$,</span> $a\div b$ is the integer <span class="nw">$k$,</span> if one exists, such that <span class="nw">$a=b\times k$.</span></p>
 </section>
 
-<section class="box thm" id="n4-4-16" aria-labelledby="hn4-4-16"><h4 id="hn4-4-16">Theorem 4.4.16 (Sign rules for division).</h4>
+<section class="box thm" id="n4-4-17" aria-labelledby="hn4-4-17"><h4 id="hn4-4-17">Theorem 4.4.17 (Sign rules for division).</h4>
 <p>If $a\div b$ exists, then $(-a)\div b=a\div(-b)=-(a\div b)$ and <span class="nw">$(-a)\div(-b)=a\div b$.</span> So the quotient is positive when the signs agree and negative when they differ. Division by $0$ is undefined (as in Theorem <a href="#n4-2-2">4.2.2</a>), and $\Z$ is not closed under division.</p>
 </section>
 
-<div class="proof"><p><em>Proof.</em> If <span class="nw">$a=bk$,</span> then $-a=b(-k)=(-b)k$ and <span class="nw">$a=(-b)(-k)$,</span> by Theorem <a href="#n4-4-12">4.4.12</a>. The quotient is unique when <span class="nw">$b\neq0$:</span> if <span class="nw">$bk=bk'$,</span> then <span class="nw">$b(k-k')=0$,</span> so $k=k'$ by the zero-product property. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> If <span class="nw">$a=bk$,</span> then $-a=b(-k)=(-b)k$ and <span class="nw">$a=(-b)(-k)$,</span> by Theorem <a href="#n4-4-13">4.4.13</a>. The quotient is unique when <span class="nw">$b\neq0$:</span> if <span class="nw">$bk=bk'$,</span> then <span class="nw">$b(k-k')=0$,</span> so $k=k'$ by the zero-product property. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
-<section class="box model" id="n4-4-17" aria-labelledby="hn4-4-17"><h4 id="hn4-4-17">Model & Pedagogy Remark 4.4.17 (Modelling integer division with counters). <span class="gd" title="Added for MATH 141 Guiding Document standard 17">GD&nbsp;17</span></h4>
+<section class="box model" id="n4-4-18" aria-labelledby="hn4-4-18"><h4 id="hn4-4-18">Model & Pedagogy Remark 4.4.18 (Modelling integer division with counters). <span class="gd" title="Added for MATH 141 Guiding Document standard 17">GD&nbsp;17</span></h4>
 <p><em>Sharing</em>: $-12\div3$ means sharing $12$ red counters equally among $3$ groups. Each group gets $4$ red counters, so <span class="nw">$-12\div3=-4$.</span> <em>Measurement</em>: $-12\div(-3)$ asks how many groups of $3$ red counters can be removed from $12$ red counters. There are $4$ such groups, so <span class="nw">$-12\div(-3)=4$.</span> An array of counters shows the same relation: $3$ rows of $4$ red counters is <span class="nw">$3\times(-4)=-12$,</span> which read in reverse is <span class="nw">$-12\div3=-4$.</span> The case $12\div(-3)$ has no natural sharing or measurement model. It follows from the missing-factor definition: <span class="nw">$(-3)(-4)=12$,</span> so <span class="nw">$12\div(-3)=-4$.</span></p>
 </section>
 
 <h3 id="s4-4-8"><span class="num">4.4.8</span> Properties of Integers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box thm" id="n4-4-18" aria-labelledby="hn4-4-18"><h4 id="hn4-4-18">Theorem 4.4.18.</h4>
+<section class="box thm" id="n4-4-19" aria-labelledby="hn4-4-19"><h4 id="hn4-4-19">Theorem 4.4.19.</h4>
 <p>The integers satisfy closure, commutativity, associativity, and identity for both $+$ and <span class="nw">$\times$,</span> the distributive property of $\times$ over both $+$ and <span class="nw">$-$,</span> and the inverse property for addition (every integer has a unique opposite). They do <em>not</em> have multiplicative inverses in general (for example, no integer $x$ has <span class="nw">$2x=1$).</span></p>
 </section>
 
-<div class="proof"><p><em>Proof.</em> Most of these are Axiom <a href="MATH141-Lecture-Notes.pdf" title="Opens the PDF notes">2.3.25</a>. Uniqueness of opposites is Theorem <a href="MATH141-Lecture-Notes.pdf#page=38" title="Opens the PDF notes">3.4.10</a>(a). Distributivity over subtraction: $a(b-c)=a(b+(-c))=ab+a(-c)=ab-ac$. Finally, $2x$ is even for every integer <span class="nw">$x$,</span> while $1$ is odd. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> Most of these are Axiom <a href="chapter-2.html#n2-3-25">2.3.25</a>. Uniqueness of opposites is Theorem <a href="chapter-3.html#n3-4-10">3.4.10</a>(a). Distributivity over subtraction: $a(b-c)=a(b+(-c))=ab+a(-c)=ab-ac$. Finally, $2x$ is even for every integer <span class="nw">$x$,</span> while $1$ is odd. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
 <h3 id="s4-4-9"><span class="num">4.4.9</span> Properties of Rational Numbers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box thm" id="n4-4-19" aria-labelledby="hn4-4-19"><h4 id="hn4-4-19">Theorem 4.4.19 ($\Q$ is an ordered field).</h4>
+<section class="box thm" id="n4-4-20" aria-labelledby="hn4-4-20"><h4 id="hn4-4-20">Theorem 4.4.20 ($\Q$ is an ordered field).</h4>
 <p>For all <span class="nw">$a,b,c\in\Q$,</span> the following eleven properties hold.</p>
 <div class="tablewrap"><table><thead><tr><td></td><th scope="col">Addition</th><th scope="col">Multiplication</th></tr></thead><tbody><tr><th scope="row">Closure</th><td>(1) $a+b\in\Q$</td><td>(2) $ab\in\Q$</td></tr><tr><th scope="row">Commutative</th><td>(3) $a+b=b+a$</td><td>(4) $ab=ba$</td></tr><tr><th scope="row">Associative</th><td>(5) $(a+b)+c=a+(b+c)$</td><td>(6) $(ab)c=a(bc)$</td></tr><tr><th scope="row">Identity</th><td>(7) unique <span class="nw">$0$:</span> $0+b=b$</td><td>(8) unique <span class="nw">$1$:</span> $1\cdot b=b$</td></tr><tr><th scope="row">Inverse</th><td>(9) unique <span class="nw">$-b$:</span> $b+(-b)=0$</td><td>(10) unique $\tfrac1c$ for <span class="nw">$c\ne0$:</span> $c\cdot\tfrac1c=1$</td></tr><tr><th scope="row">Distributive</th><td colspan="2">(11) $a(b+c)=ab+ac$</td></tr></tbody></table></div>
 <p>In addition, $\Q$ is ordered (trichotomy, and compatibility of $&lt;$ with $+$ and with multiplication by positives) and dense.</p>
 </section>
 
-<div class="proof"><p><em>Proof.</em> These are Theorems <a href="MATH141-Lecture-Notes.pdf#page=20" title="Opens the PDF notes">2.2.24</a>, <a href="MATH141-Lecture-Notes.pdf#page=21" title="Opens the PDF notes">2.2.27</a> and <a href="#n4-3-13">4.3.13</a>. Uniqueness of identities and inverses follows as in Theorem <a href="MATH141-Lecture-Notes.pdf#page=38" title="Opens the PDF notes">3.4.10</a>. For example, if $e$ and $e'$ are both identities, then <span class="nw">$e=ee'=e'$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> These are Theorems <a href="chapter-2.html#n2-2-24">2.2.24</a>, <a href="chapter-2.html#n2-2-27">2.2.27</a> and <a href="#n4-3-13">4.3.13</a>. Uniqueness of identities and inverses follows as in Theorem <a href="chapter-3.html#n3-4-10">3.4.10</a>. For example, if $e$ and $e'$ are both identities, then <span class="nw">$e=ee'=e'$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
 <h3 id="s4-4-10"><span class="num">4.4.10</span> Integer Exponents <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box def" id="n4-4-20" aria-labelledby="hn4-4-20"><h4 id="hn4-4-20">Definition 4.4.20 (Negative exponents). <span class="gd" title="Added for MATH 141 Guiding Document standard 8">GD&nbsp;8</span></h4>
-<p>For a nonzero number $a$ and <span class="nw">$n\in\N$,</span> <span class="nw">$a^{-n}=\dfrac1{a^n}$.</span> Together with $a^0=1$ (Definition <a href="#n4-1-29">4.1.29</a>), this defines $a^m$ for every integer <span class="nw">$m$.</span></p>
+<section class="box def" id="n4-4-21" aria-labelledby="hn4-4-21"><h4 id="hn4-4-21">Definition 4.4.21 (Negative exponents). <span class="gd" title="Added for MATH 141 Guiding Document standard 8">GD&nbsp;8</span></h4>
+<p>For a nonzero number $a$ and <span class="nw">$n\in\N$,</span> <span class="nw">$a^{-n}=\dfrac1{a^n}$.</span> Together with $a^0=1$ (Definition <a href="#n4-1-37">4.1.37</a>), this defines $a^m$ for every integer <span class="nw">$m$.</span></p>
 </section>
 
-<section class="box thm" id="n4-4-21" aria-labelledby="hn4-4-21"><h4 id="hn4-4-21">Theorem 4.4.21 (Laws of exponents for integer exponents). <span class="gd" title="Added for MATH 141 Guiding Document standard 8">GD&nbsp;8</span></h4>
+<section class="box thm" id="n4-4-22" aria-labelledby="hn4-4-22"><h4 id="hn4-4-22">Theorem 4.4.22 (Laws of exponents for integer exponents). <span class="gd" title="Added for MATH 141 Guiding Document standard 8">GD&nbsp;8</span></h4>
 <p>For nonzero $a,b$ and all integers <span class="nw">$m,n$:</span>
 \[a^ma^n=a^{m+n},\qquad \frac{a^m}{a^n}=a^{m-n},\qquad (a^m)^n=a^{mn},\qquad (ab)^n=a^nb^n,\qquad \Big(\frac ab\Big)^n=\frac{a^n}{b^n}.\]</p>
 </section>
 
-<div class="proof"><p><em>Proof.</em> For $m,n\ge0$ these are Theorem <a href="#n4-1-30">4.1.30</a>, now with division always possible in <span class="nw">$\Q$.</span> When an exponent is negative, rewrite it with the definition and apply the whole-number case. For example, if $m\ge0$ and <span class="nw">$n=-k&lt;0$,</span> then <span class="nw">$a^ma^{-k}=\frac{a^m}{a^k}$.</span> This equals $a^{m-k}$ when <span class="nw">$m\ge k$,</span> and equals $\frac1{a^{k-m}}=a^{m-k}$ when <span class="nw">$m&lt;k$.</span> The other cases are similar. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> For $m,n\ge0$ these are Theorem <a href="#n4-1-38">4.1.38</a>, now with division always possible in <span class="nw">$\Q$.</span> When an exponent is negative, rewrite it with the definition and apply the whole-number case. For example, if $m\ge0$ and <span class="nw">$n=-k&lt;0$,</span> then <span class="nw">$a^ma^{-k}=\frac{a^m}{a^k}$.</span> This equals $a^{m-k}$ when <span class="nw">$m\ge k$,</span> and equals $\frac1{a^{k-m}}=a^{m-k}$ when <span class="nw">$m&lt;k$.</span> The other cases are similar. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
-<section class="box rem" id="n4-4-22" aria-labelledby="hn4-4-22"><h4 id="hn4-4-22">Remark 4.4.22. <span class="gd" title="Added for MATH 141 Guiding Document standard 8">GD&nbsp;8</span></h4>
+<section class="box rem" id="n4-4-23" aria-labelledby="hn4-4-23"><h4 id="hn4-4-23">Remark 4.4.23. <span class="gd" title="Added for MATH 141 Guiding Document standard 8">GD&nbsp;8</span></h4>
 <p>The definition is forced, just as $a^0=1$ was. If $a^ma^n=a^{m+n}$ is to hold for all integers, then <span class="nw">$a^{-n}a^n=a^0=1$,</span> so $a^{-n}$ must equal <span class="nw">$\frac1{a^n}$.</span> Examples: <span class="nw">$2^{-3}=\frac18$,</span> <span class="nw">$10^{-2}=0.01$,</span> and <span class="nw">$(\frac23)^{-2}=\frac94$.</span></p>
 </section>
 
 <h3 id="s4-4-11"><span class="num">4.4.11</span> Scientific Notation <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box def" id="n4-4-23" aria-labelledby="hn4-4-23"><h4 id="hn4-4-23">Definition 4.4.23 (Scientific notation; mantissa; characteristic).</h4>
+<section class="box def" id="n4-4-24" aria-labelledby="hn4-4-24"><h4 id="hn4-4-24">Definition 4.4.24 (Scientific notation; mantissa; characteristic).</h4>
 <p>A positive number is written in <em>scientific notation</em> as $x=a\times10^k$ with $1\le a&lt;10$ and <span class="nw">$k\in\Z$.</span> The text calls $a$ the <em>mantissa</em> and $k$ the <em>characteristic</em>.</p>
 </section>
 
-<section class="box thm" id="n4-4-24" aria-labelledby="hn4-4-24"><h4 id="hn4-4-24">Theorem 4.4.24 (Existence and uniqueness).</h4>
+<section class="box thm" id="n4-4-25" aria-labelledby="hn4-4-25"><h4 id="hn4-4-25">Theorem 4.4.25 (Existence and uniqueness).</h4>
 <p>Every positive real number has exactly one representation in scientific notation.</p>
 </section>
 
 <div class="proof"><p><em>Proof.</em> The intervals $[10^k,10^{k+1})$ for $k\in\Z$ are disjoint and cover <span class="nw">$(0,\infty)$,</span> so $x$ lies in exactly one of them. Then <span class="nw">$a=x/10^k\in[1,10)$,</span> and this choice of $k$ is forced. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
-<section class="box alg" id="n4-4-25" aria-labelledby="hn4-4-25"><h4 id="hn4-4-25">Algorithm 4.4.25 (Computing in scientific notation).</h4>
-<p>To multiply, multiply the mantissas and add the characteristics: $(a\times10^k)(b\times10^j)=ab\times10^{k+j}$. To divide, divide the mantissas and subtract the characteristics. Then renormalize, so that if <span class="nw">$ab\ge10$,</span> the mantissa is divided by $10$ and the characteristic is increased by <span class="nw">$1$.</span> These steps follow from commutativity, associativity, and the laws of exponents (Theorem <a href="#n4-1-30">4.1.30</a>), extended to integer exponents.</p>
+<section class="box alg" id="n4-4-26" aria-labelledby="hn4-4-26"><h4 id="hn4-4-26">Algorithm 4.4.26 (Computing in scientific notation).</h4>
+<p>To multiply, multiply the mantissas and add the characteristics: $(a\times10^k)(b\times10^j)=ab\times10^{k+j}$. To divide, divide the mantissas and subtract the characteristics. Then renormalize, so that if <span class="nw">$ab\ge10$,</span> the mantissa is divided by $10$ and the characteristic is increased by <span class="nw">$1$.</span> These steps follow from commutativity, associativity, and the laws of exponents (Theorem <a href="#n4-1-38">4.1.38</a>), extended to integer exponents.</p>
 </section>
 
 <nav class="pager" aria-label="Chapters"><a href="chapter-3.html">&larr; Chapter 3</a><a href="#contents">Back to contents &uarr;</a><a href="chapter-5.html">Chapter 5 &rarr;</a></nav>

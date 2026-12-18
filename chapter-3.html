@@ -84,7 +84,7 @@ MathJax = {
     <h1>Understanding Addition and Subtraction</h1>
     <p>Ryan Pennell · Ivy Tech Community College, Bloomington</p>
     <div class="btns">
-      <a class="btn primary" href="MATH141-Lecture-Notes.pdf#page=30">This chapter in the PDF</a>
+      <a class="btn primary" href="MATH141-Lecture-Notes.pdf#page=31">This chapter in the PDF</a>
       <a class="btn ghost" href="./">All chapters</a>
     </div>
   </div>
@@ -112,7 +112,7 @@ MathJax = {
 </section>
 
 <section class="box rem" id="n3-1-2" aria-labelledby="hn3-1-2"><h4 id="hn3-1-2">Remark 3.1.2.</h4>
-<p>The sum does not depend on the choice of $R$ and <span class="nw">$S$.</span> If $R\sim R_1$ and $S\sim S_1$ with <span class="nw">$R_1\cap S_1=\varnothing$,</span> the two correspondences combine into a correspondence <span class="nw">$R\cup S\sim R_1\cup S_1$.</span> Disjointness is essential (Theorem <a href="MATH141-Lecture-Notes.pdf#page=13" title="Opens the PDF notes">1.2.18</a>).</p>
+<p>The sum does not depend on the choice of $R$ and <span class="nw">$S$.</span> If $R\sim R_1$ and $S\sim S_1$ with <span class="nw">$R_1\cap S_1=\varnothing$,</span> the two correspondences combine into a correspondence <span class="nw">$R\cup S\sim R_1\cup S_1$.</span> Disjointness is essential (Theorem <a href="chapter-1.html#n1-2-18">1.2.18</a>).</p>
 </section>
 
 <section class="box def" id="n3-1-3" aria-labelledby="hn3-1-3"><h4 id="hn3-1-3">Definition 3.1.3 (Problem structures for addition and subtraction). <span class="gd" title="Added for MATH 141 Guiding Document standard 6">GD&nbsp;6</span></h4>
@@ -139,7 +139,7 @@ MathJax = {
 <p>Algorithm <a href="#n3-1-6">3.1.6</a> produces the base-ten numeral of <span class="nw">$a+b$.</span></p>
 </section>
 
-<div class="proof"><p><em>Proof.</em> Write $a=\sum a_k10^k$ and <span class="nw">$b=\sum b_k10^k$.</span> By the commutative, associative, and distributive properties (Theorems <a href="#n3-1-14">3.1.14</a> and <a href="MATH141-Lecture-Notes.pdf#page=41" title="Opens the PDF notes">4.1.9</a>), <span class="nw">$a+b=\sum (a_k+b_k)10^k$.</span> If a coefficient $c_k=a_k+b_k+(\text{carry})$ is at least <span class="nw">$10$,</span> then $c_k10^k=(c_k-10)10^k+1\cdot10^{k+1}$. This moves a $1$ into the next coefficient. Each column sum is at most <span class="nw">$9+9+1=19$,</span> so every carry is $0$ or <span class="nw">$1$.</span> The final coefficients lie in <span class="nw">$\{0,\dots,9\}$,</span> and by uniqueness (Theorem <a href="MATH141-Lecture-Notes.pdf#page=16" title="Opens the PDF notes">2.1.6</a>) they are the digits of <span class="nw">$a+b$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> Write $a=\sum a_k10^k$ and <span class="nw">$b=\sum b_k10^k$.</span> By the commutative, associative, and distributive properties (Theorems <a href="#n3-1-14">3.1.14</a> and <a href="chapter-4.html#n4-1-13">4.1.13</a>), <span class="nw">$a+b=\sum (a_k+b_k)10^k$.</span> If a coefficient $c_k=a_k+b_k+(\text{carry})$ is at least <span class="nw">$10$,</span> then $c_k10^k=(c_k-10)10^k+1\cdot10^{k+1}$. This moves a $1$ into the next coefficient. Each column sum is at most <span class="nw">$9+9+1=19$,</span> so every carry is $0$ or <span class="nw">$1$.</span> The final coefficients lie in <span class="nw">$\{0,\dots,9\}$,</span> and by uniqueness (Theorem <a href="chapter-2.html#n2-1-6">2.1.6</a>) they are the digits of <span class="nw">$a+b$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
 <section class="box alg" id="n3-1-8" aria-labelledby="hn3-1-8"><h4 id="hn3-1-8">Algorithm 3.1.8 (Partial sums; left-to-right addition).</h4>
 <p><em>Partial sums</em>: add each column separately, recording each column total in full with its place value (e.g. <span class="nw">$300+110+12$),</span> and then add these partial sums. <em>Left-to-right addition</em> computes the partial sums starting with the greatest place value, so it gives early approximations. The <em>scratch method</em> records a carry by crossing out a digit and writing only the units of the running total.</p>
@@ -157,7 +157,7 @@ MathJax = {
 <p>Addition in base $b$ produces the base-$b$ numeral of the sum.</p>
 </section>
 
-<div class="proof"><p><em>Proof.</em> This is the correctness proof for Algorithm <a href="#n3-1-6">3.1.6</a> with $10$ replaced by <span class="nw">$b$.</span> We have <span class="nw">$c\,b^k=(c-b)b^k+1\cdot b^{k+1}$,</span> every column sum is at most <span class="nw">$(b-1)+(b-1)+1=2b-1$,</span> and the final digits lie in <span class="nw">$\{0,\dots,b-1\}$.</span> So the result is the unique base-$b$ representation (Theorem <a href="MATH141-Lecture-Notes.pdf#page=16" title="Opens the PDF notes">2.1.6</a>). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> This is the correctness proof for Algorithm <a href="#n3-1-6">3.1.6</a> with $10$ replaced by <span class="nw">$b$.</span> We have <span class="nw">$c\,b^k=(c-b)b^k+1\cdot b^{k+1}$,</span> every column sum is at most <span class="nw">$(b-1)+(b-1)+1=2b-1$,</span> and the final digits lie in <span class="nw">$\{0,\dots,b-1\}$.</span> So the result is the unique base-$b$ representation (Theorem <a href="chapter-2.html#n2-1-6">2.1.6</a>). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
 <section class="box ex" id="n3-1-12" aria-labelledby="hn3-1-12"><h4 id="hn3-1-12">Example 3.1.12 (Adding in base five). <span class="gd" title="Added for MATH 141 Guiding Document standard 2">GD&nbsp;2</span></h4>
 <p>Compute $342_{\text{five}}+143_{\text{five}}$. Units: <span class="nw">$2+3=5=10_{\text{five}}$,</span> so write $0$ and carry <span class="nw">$1$.</span> Fives: <span class="nw">$1+4+4=9=14_{\text{five}}$,</span> so write $4$ and carry <span class="nw">$1$.</span> Twenty-fives: <span class="nw">$1+3+1=5=10_{\text{five}}$,</span> so write $0$ and carry <span class="nw">$1$.</span> The sum is <span class="nw">$1040_{\text{five}}$.</span> Check in base ten: $97+48=145=1\cdot125+0\cdot25+4\cdot5+0$. With base-five pieces (a long is five units, a flat is five longs), each carry is a trade of five pieces for one larger piece.</p>
@@ -174,7 +174,7 @@ MathJax = {
 <ol class="alpha"><li>(Closure) $a+b$ is a unique whole number;</li><li>(Identity) <span class="nw">$0+a=a+0=a$,</span> and $0$ is the only additive identity;</li><li>(Commutative) <span class="nw">$a+b=b+a$;</span></li><li>(Associative) <span class="nw">$(a+b)+c=a+(b+c)$.</span></li></ol>
 </section>
 
-<div class="proof"><p><em>Proof.</em> Choose pairwise disjoint finite sets $A,B,C$ with these cardinalities. (a) $A\cup B$ is finite, and its number of elements is well-defined. (b) <span class="nw">$A\cup\varnothing=A$.</span> If $e$ is any identity, then <span class="nw">$e=e+0=0$.</span> (c) <span class="nw">$A\cup B=B\cup A$.</span> (d) $(A\cup B)\cup C=A\cup(B\cup C)$ (Theorem <a href="MATH141-Lecture-Notes.pdf#page=13" title="Opens the PDF notes">1.2.17</a>). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> Choose pairwise disjoint finite sets $A,B,C$ with these cardinalities. (a) $A\cup B$ is finite, and its number of elements is well-defined. (b) <span class="nw">$A\cup\varnothing=A$.</span> If $e$ is any identity, then <span class="nw">$e=e+0=0$.</span> (c) <span class="nw">$A\cup B=B\cup A$.</span> (d) $(A\cup B)\cup C=A\cup(B\cup C)$ (Theorem <a href="chapter-1.html#n1-2-17">1.2.17</a>). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
 <section class="box def" id="n3-1-15" aria-labelledby="hn3-1-15"><h4 id="hn3-1-15">Definition 3.1.15 (Closure, in general).</h4>
 <p>A set $S$ is <em>closed</em> under a binary operation $*$ if $a*b\in S$ for all <span class="nw">$a,b\in S$.</span></p>
@@ -197,7 +197,7 @@ MathJax = {
 <ol class="alpha"><li>(Turn-around facts) <span class="nw">$a+b=b+a$,</span> so only $55$ of the $100$ addition facts are different;</li><li>(Doubles) <span class="nw">$n+n=2n$,</span> so the doubles are the even numbers;</li><li>(Near doubles) <span class="nw">$n+(n+1)=(n+n)+1$;</span></li><li>(Making ten) if $a+c=10$ and <span class="nw">$b=c+d$,</span> then <span class="nw">$a+b=10+d$;</span></li><li>(Counting on) <span class="nw">$a+1$,</span> <span class="nw">$a+2$,</span> $a+3$ are the first, second, and third numbers after <span class="nw">$a$.</span></li></ol>
 </section>
 
-<div class="proof"><p><em>Proof.</em> (a) Commutativity (Theorem <a href="#n3-1-14">3.1.14</a>). The facts with $a\le b$ number $10+9+\dots+1=55$ (Corollary <a href="MATH141-Lecture-Notes.pdf" title="Opens the PDF notes">6.1.13</a>). (b) $n+n=2\times n$ by Definition <a href="MATH141-Lecture-Notes.pdf" title="Opens the PDF notes">4.1.1</a>. (c) and (d) are associativity: <span class="nw">$a+b=a+(c+d)=(a+c)+d=10+d$.</span> (e) $a+1$ is the number after $a$ in counting, and <span class="nw">$a+2=(a+1)+1$,</span> and so on. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> (a) Commutativity (Theorem <a href="#n3-1-14">3.1.14</a>). The facts with $a\le b$ number $10+9+\dots+1=55$ (Corollary <a href="chapter-6.html#n6-1-13">6.1.13</a>). (b) $n+n=2\times n$ by Definition <a href="chapter-4.html#n4-1-1">4.1.1</a>. (c) and (d) are associativity: <span class="nw">$a+b=a+(c+d)=(a+c)+d=10+d$.</span> (e) $a+1$ is the number after $a$ in counting, and <span class="nw">$a+2=(a+1)+1$,</span> and so on. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
 <section class="box ex" id="n3-1-19" aria-labelledby="hn3-1-19"><h4 id="hn3-1-19">Example 3.1.19 (Using and explaining fact strategies). <span class="gd" title="Added for MATH 141 Guiding Document standard 5">GD&nbsp;5</span></h4>
 <p><em>Doubles</em>: <span class="nw">$2+2=4$,</span> <span class="nw">$3+3=6$,</span> <span class="nw">$4+4=8$,</span> <span class="nw">$5+5=10$.</span> Each sum is twice an addend, so the sums are the even numbers and go up by <span class="nw">$2$.</span> <em>Near doubles</em>: <span class="nw">$6+7=(6+6)+1=13$.</span> <em>Making ten</em>: <span class="nw">$8+5=8+(2+3)=(8+2)+3=13$;</span> on a ten frame, two of the five counters complete the frame of eight. <em>Explaining a strategy</em>: $7+8=7+7+1=15$ (near doubles), or $7+8=(7+3)+5=15$ (making ten). <em>Number line</em>: $9+6$ is a jump of $9$ followed by a jump of <span class="nw">$6$,</span> landing on <span class="nw">$15$.</span></p>
@@ -230,9 +230,19 @@ MathJax = {
 <p>Use the pairs that make ten (<span class="nw">$1{+}9$,</span> <span class="nw">$2{+}8$,</span> &hellip;) to build tens: <span class="nw">$43+38=43+(7+31)=50+31=81$.</span> Or break numbers into place values and recombine: <span class="nw">$43+38=(40+30)+(3+8)=70+11=81$.</span> <em>Compensation</em> is the substitution strategy: change a number to a friendly one, then compensate, as in <span class="nw">$47+29=47+30-1$.</span></p>
 </section>
 
+<section class="box thm" id="n3-1-25" aria-labelledby="hn3-1-25"><h4 id="hn3-1-25">Theorem 3.1.25 (Complements to a power of ten). <span class="gd" title="Added for MATH 141 Guiding Document standard 9">GD&nbsp;9</span></h4>
+<p>Let $n=d_{k-1}\cdots d_1d_0$ and $m=e_{k-1}\cdots e_1e_0$ be $k$-digit numerals (leading zeros allowed). If $d_0+e_0=10$ and $d_i+e_i=9$ for <span class="nw">$1\le i\le k-1$,</span> then <span class="nw">$n+m=10^k$.</span></p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> By expanded form, $n+m=(d_0+e_0)+\sum_{i=1}^{k-1}(d_i+e_i)10^i=10+\sum_{i=1}^{k-1}9\cdot10^i=10+(10^k-10)=10^k$. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box ex" id="n3-1-26" aria-labelledby="hn3-1-26"><h4 id="hn3-1-26">Example 3.1.26 (Using complements). <span class="gd" title="Added for MATH 141 Guiding Document standard 9">GD&nbsp;9</span></h4>
+<p>$46+54=100$ and <span class="nw">$273+727=1000$,</span> because the ones digits make $10$ and the other digits make <span class="nw">$9$.</span> Spotting complements speeds up long sums: $37+48+63+52=(37+63)+(48+52)=100+100=200$. The same idea, &ldquo;what makes the next ten, hundred, or thousand?&rdquo;, is the first step of the add-up strategy for subtraction (Section 3.2) and of making change.</p>
+</section>
+
 <h3 id="s3-1-6"><span class="num">3.1.6</span> Estimation of Sums <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box def" id="n3-1-25" aria-labelledby="hn3-1-25"><h4 id="hn3-1-25">Definition 3.1.25 (Estimation techniques).</h4>
+<section class="box def" id="n3-1-27" aria-labelledby="hn3-1-27"><h4 id="hn3-1-27">Definition 3.1.27 (Estimation techniques).</h4>
 <ul><li><em>Rounding</em>: replace one or more numbers with rounded values, then compute.</li><li><em>Compatible numbers</em>: replace numbers with nearby numbers that are convenient to combine.</li><li><em>Front-end estimation</em>: compute with the leading (greatest place value) digits only, then optionally adjust using the next digits. This differs from rounding to the greatest place value, because the leading digits are truncated, not rounded.</li></ul>
 </section>
 
@@ -283,15 +293,30 @@ MathJax = {
 <p>$43-27=46-30=16$ (equal differences: add $3$ to both). For <span class="nw">$66-29$,</span> add up from <span class="nw">$29$:</span> $1$ more reaches $30$ and $36$ more reaches <span class="nw">$66$,</span> so <span class="nw">$66-29=37$.</span></p>
 </section>
 
+<section class="box thm" id="n3-2-10" aria-labelledby="hn3-2-10"><h4 id="hn3-2-10">Theorem 3.2.10 (All from 9 and the last from 10). <span class="gd" title="Added for MATH 141 Guiding Document standard 9">GD&nbsp;9</span></h4>
+<p>Let <span class="nw">$0&lt;n&lt;10^k$,</span> written with $k$ digits $d_{k-1}\cdots d_1d_0$ (leading zeros allowed), and suppose its last digit <span class="nw">$d_0\neq0$.</span> Then $10^k-n$ has digits
+\[(9-d_{k-1})\cdots(9-d_1)(10-d_0).\]</p>
+</section>
+
+<div class="proof"><p><em>Proof.</em> <span class="nw">$10^k-n=\big((10^k-1)-n\big)+1$.</span> Since <span class="nw">$10^k-1=99\cdots9$,</span> subtracting $n$ from it column by column never needs regrouping, and gives the digits <span class="nw">$9-d_i$.</span> Adding $1$ changes only the units digit, to <span class="nw">$(9-d_0)+1=10-d_0$,</span> which is at most $9$ because <span class="nw">$d_0\ge1$.</span> So there is no carry. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+
+<section class="box rem" id="n3-2-11" aria-labelledby="hn3-2-11"><h4 id="hn3-2-11">Remark 3.2.11. <span class="gd" title="Added for MATH 141 Guiding Document standard 9">GD&nbsp;9</span></h4>
+<p>The hypothesis $d_0\neq0$ matters: applied blindly, the rule gives $1000-360$ as <span class="nw">$6\,3\,10$.</span> When $n$ ends in zeros, factor them out first: $1000-360=10\times(100-36)=10\times64=640$. Examples: <span class="nw">$1000-367=633$,</span> <span class="nw">$1000-486=514$,</span> <span class="nw">$10{,}000-2804=7196$.</span></p>
+</section>
+
+<section class="box alg" id="n3-2-12" aria-labelledby="hn3-2-12"><h4 id="hn3-2-12">Strategy 3.2.12 (Subtracting by place value, allowing negatives). <span class="gd" title="Added for MATH 141 Guiding Document standard 9">GD&nbsp;9</span></h4>
+<p>Subtract each place value separately, even when a part comes out negative, and then combine: $725-342=(700-300)+(20-40)+(5-2)=400-20+3=383$, and <span class="nw">$812-597=300-80-5=215$.</span> This avoids regrouping entirely. It works because, with integers available (Section 3.4), $\big(\sum a_i10^i\big)-\big(\sum b_i10^i\big)=\sum(a_i-b_i)10^i$ by the commutative, associative, and distributive properties.</p>
+</section>
+
 <h3 id="s3-2-3"><span class="num">3.2.3</span> Estimation of Differences <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box rem" id="n3-2-10" aria-labelledby="hn3-2-10"><h4 id="hn3-2-10">Remark 3.2.10.</h4>
+<section class="box rem" id="n3-2-13" aria-labelledby="hn3-2-13"><h4 id="hn3-2-13">Remark 3.2.13.</h4>
 <p>The estimation techniques of Section&nbsp;3.1 (rounding, compatible numbers, front-end estimation) apply equally to differences.</p>
 </section>
 
 <h3 id="s3-2-4"><span class="num">3.2.4</span> Applications <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box ex" id="n3-2-11" aria-labelledby="hn3-2-11"><h4 id="hn3-2-11">Example 3.2.11 (Writing and solving whole-number problems). <span class="gd" title="Added for MATH 141 Guiding Document standard 18">GD&nbsp;18</span></h4>
+<section class="box ex" id="n3-2-14" aria-labelledby="hn3-2-14"><h4 id="hn3-2-14">Example 3.2.14 (Writing and solving whole-number problems). <span class="gd" title="Added for MATH 141 Guiding Document standard 18">GD&nbsp;18</span></h4>
 <p><em>Join, result unknown</em>: a library has $1{,}248$ books and receives $375$ more; it now has <span class="nw">$1248+375=1623$.</span> <em>Compare, difference unknown</em>: a school collected $1{,}205$ cans toward a goal of <span class="nw">$2{,}000$;</span> it needs $2000-1205=795$ more (adding up, $1205\to1300\to2000$ is <span class="nw">$95+700$).</span> <em>Part-part-whole, part unknown</em>: $56$ students go on a trip, $29$ on the first bus; the second bus has <span class="nw">$56-29=27$.</span> For each problem, students pose it, model it (for example with a bar model), solve it, and check the answer against the context.</p>
 </section>
 
@@ -307,7 +332,7 @@ MathJax = {
 <p>If $\frac ab=\frac{a'}{b'}$ and <span class="nw">$\frac cd=\frac{c'}{d'}$,</span> then $\frac{ad+bc}{bd}=\frac{a'd'+b'c'}{b'd'}$. Also, the general formula agrees with the common-denominator formula.</p>
 </section>
 
-<div class="proof"><p><em>Proof.</em> We need <span class="nw">$(ad+bc)b'd'=bd(a'd'+b'c')$.</span> Expand: $ab'\,dd'+cd'\,bb'=a'b\,dd'+c'd\,bb'$, which holds because $ab'=a'b$ and <span class="nw">$cd'=c'd$.</span> For the second claim: $\frac{ab+bc}{b\cdot b}=\frac{b(a+c)}{b\cdot b}=\frac{a+c}{b}$ by Theorem <a href="MATH141-Lecture-Notes.pdf#page=18" title="Opens the PDF notes">2.2.10</a>. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> We need <span class="nw">$(ad+bc)b'd'=bd(a'd'+b'c')$.</span> Expand: $ab'\,dd'+cd'\,bb'=a'b\,dd'+c'd\,bb'$, which holds because $ab'=a'b$ and <span class="nw">$cd'=c'd$.</span> For the second claim: $\frac{ab+bc}{b\cdot b}=\frac{b(a+c)}{b\cdot b}=\frac{a+c}{b}$ by Theorem <a href="chapter-2.html#n2-2-10">2.2.10</a>. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
 <section class="box model" id="n3-3-3" aria-labelledby="hn3-3-3"><h4 id="hn3-3-3">Model & Pedagogy Remark 3.3.3.</h4>
 <p>With Fraction Bars or region models, adding fractions means combining shaded parts. When the denominators differ, the parts are different sizes, and the bars must first be cut into a common size of part. This is the common denominator, and it shows why &ldquo;add the numerators and add the denominators&rdquo; is wrong. On a number line, add by joining lengths end to end.</p>
@@ -335,7 +360,7 @@ MathJax = {
 <p>The mixed-number method gives the correct sum or difference.</p>
 </section>
 
-<div class="proof"><p><em>Proof.</em> A mixed number $q\frac rb$ means <span class="nw">$q+\frac rb$.</span> By commutativity and associativity of fraction addition (Theorem <a href="MATH141-Lecture-Notes.pdf#page=53" title="Opens the PDF notes">4.3.13</a>), $(q+\frac rb)+(s+\frac tb)=(q+s)+\frac{r+t}b$, and similarly for subtraction. Regrouping rewrites $q+\frac rb$ as <span class="nw">$(q-1)+\frac{b+r}b$,</span> which is the same number. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> A mixed number $q\frac rb$ means <span class="nw">$q+\frac rb$.</span> By commutativity and associativity of fraction addition (Theorem <a href="chapter-4.html#n4-3-13">4.3.13</a>), $(q+\frac rb)+(s+\frac tb)=(q+s)+\frac{r+t}b$, and similarly for subtraction. Regrouping rewrites $q+\frac rb$ as <span class="nw">$(q-1)+\frac{b+r}b$,</span> which is the same number. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
 <section class="box model" id="n3-3-8" aria-labelledby="hn3-3-8"><h4 id="hn3-3-8">Model & Pedagogy Remark 3.3.8 (Modelling fraction addition and subtraction). <span class="gd" title="Added for MATH 141 Guiding Document standard 13">GD&nbsp;13</span></h4>
 <p>With fraction strips or circles, $2\frac13-1\frac23$ starts as two wholes and one third. Two thirds cannot be removed from one third, so one whole is cut into three thirds, leaving one whole and four thirds. Removing one whole and two thirds leaves two thirds. This is the regrouping step, and it is the same trade as &ldquo;borrowing&rdquo; with base-ten pieces. For <span class="nw">$\frac23+\frac16$,</span> the thirds are cut into sixths so the pieces are the same size: <span class="nw">$\frac46+\frac16=\frac56$.</span> For <span class="nw">$1-\frac35$,</span> cut the whole into fifths and remove three. On a number line, $\frac58+\frac18$ is a jump of five eighths followed by one more eighth.</p>

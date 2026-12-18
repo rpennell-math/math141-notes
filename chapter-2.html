@@ -108,7 +108,7 @@ MathJax = {
 <h2 id="s2-1"><span class="num">2.1</span> Whole Numbers</h2>
 
 <section class="box def" id="n2-1-1" aria-labelledby="hn2-1-1"><h4 id="hn2-1-1">Definition 2.1.1 (Whole numbers).</h4>
-<p>The <em>whole numbers</em> are the numbers of elements of finite sets: $\W=\{\card{A} : A \text{ a finite set}\}=\{0,1,2,3,\dots\}$ (Definition <a href="MATH141-Lecture-Notes.pdf" title="Opens the PDF notes">1.2.5</a>). The <em>natural</em> (counting) numbers are <span class="nw">$\N=\W\setminus\{0\}$.</span></p>
+<p>The <em>whole numbers</em> are the numbers of elements of finite sets: $\W=\{\card{A} : A \text{ a finite set}\}=\{0,1,2,3,\dots\}$ (Definition <a href="chapter-1.html#n1-2-5">1.2.5</a>). The <em>natural</em> (counting) numbers are <span class="nw">$\N=\W\setminus\{0\}$.</span></p>
 </section>
 
 <section class="box def" id="n2-1-2" aria-labelledby="hn2-1-2"><h4 id="hn2-1-2">Definition 2.1.2 (Number vs. numeral; numeration system).</h4>
@@ -136,7 +136,7 @@ The power $b^k$ attached to a position is its <em>place value</em>. In base ten 
 <p>Let <span class="nw">$b\ge2$.</span> Every $N\in\N$ has a unique representation $N=\sum_{k=0}^{n}d_kb^k$ with digits $0\le d_k\le b-1$ and <span class="nw">$d_n\neq0$.</span></p>
 </section>
 
-<div class="proof"><p><em>Proof.</em> <em>Existence</em> (strong induction on <span class="nw">$N$).</span> If <span class="nw">$N&lt;b$,</span> take <span class="nw">$d_0=N$.</span> Otherwise, by the Division Algorithm (Theorem <a href="MATH141-Lecture-Notes.pdf#page=46" title="Opens the PDF notes">4.2.8</a>), $N=bq+d_0$ with $0\le d_0&lt;b$ and <span class="nw">$1\le q&lt;N$.</span> By the induction hypothesis <span class="nw">$q=\sum_j e_jb^j$,</span> so <span class="nw">$N=\sum_j e_jb^{j+1}+d_0$.</span>
+<div class="proof"><p><em>Proof.</em> <em>Existence</em> (strong induction on <span class="nw">$N$).</span> If <span class="nw">$N&lt;b$,</span> take <span class="nw">$d_0=N$.</span> Otherwise, by the Division Algorithm (Theorem <a href="chapter-4.html#n4-2-11">4.2.11</a>), $N=bq+d_0$ with $0\le d_0&lt;b$ and <span class="nw">$1\le q&lt;N$.</span> By the induction hypothesis <span class="nw">$q=\sum_j e_jb^j$,</span> so <span class="nw">$N=\sum_j e_jb^{j+1}+d_0$.</span>
 <em>Uniqueness</em>. Suppose two representations of $N$ differ, and let $k$ be the least position where they differ, with <span class="nw">$d_k&gt;d'_k$.</span> Subtract the common lower terms and divide by <span class="nw">$b^k$.</span> The difference <span class="nw">$d_k-d'_k$,</span> which lies between $1$ and <span class="nw">$b-1$,</span> must then be a multiple of <span class="nw">$b$,</span> which is impossible. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
 <section class="box alg" id="n2-1-7" aria-labelledby="hn2-1-7"><h4 id="hn2-1-7">Algorithm 2.1.7 (Converting base ten to base $b$).</h4>
@@ -151,39 +151,43 @@ The power $b^k$ attached to a position is its <em>place value</em>. In base ten 
 <p>An abacus for base five has one column of beads for each place value: units, fives, twenty-fives, one-hundred-twenty-fives. At most four beads in a column are in use. A fifth bead in a column is traded for one bead in the next column to the left. This is regrouping in base five, and it shows why the only digits are $0$ to <span class="nw">$4$.</span> Students read the beads as a base-five numeral (<span class="nw">$2$,</span> <span class="nw">$1$,</span> $3$ beads gives <span class="nw">$213_{\text{five}}$)</span> and then give its base-ten value (<span class="nw">$58$)</span> by evaluating the expanded form.</p>
 </section>
 
+<section class="box model" id="n2-1-10" aria-labelledby="hn2-1-10"><h4 id="hn2-1-10">Model & Pedagogy Remark 2.1.10 (The soroban and the mental abacus). <span class="gd" title="Added for MATH 141 Guiding Document standard 2">GD&nbsp;2</span></h4>
+<p>The Japanese <em>soroban</em> (and the Chinese <em>suanpan</em>) is a base-ten abacus. Each rod is one place value, with one upper bead worth $5$ and four lower beads worth $1$ each, so a rod shows any digit from $0$ to <span class="nw">$9$.</span> Adding on a soroban leans on complements: to add $8$ to a rod showing <span class="nw">$6$,</span> the operator adds $1$ to the next rod and removes $2$ from this one, because <span class="nw">$8=10-2$.</span> With practice, students picture the beads and move them in their heads (the <em>mental abacus</em>), which lets them add long columns of numbers quickly. The soroban is the place-value model of Section 2.1 made into a calculating tool, and the complement moves are the strategies of Theorems <a href="chapter-3.html#n3-1-25">3.1.25</a> and <a href="chapter-3.html#n3-2-10">3.2.10</a>.</p>
+</section>
+
 <h3 id="s2-1-2"><span class="num">2.1.2</span> Ancient Numeration Systems <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box def" id="n2-1-10" aria-labelledby="hn2-1-10"><h4 id="hn2-1-10">Definition 2.1.10 (Additive numeration system).</h4>
+<section class="box def" id="n2-1-11" aria-labelledby="hn2-1-11"><h4 id="hn2-1-11">Definition 2.1.11 (Additive numeration system).</h4>
 <p>In an <em>additive</em> system, the number named by a numeral is the sum of the values of its symbols. Each symbol is repeated as many times as needed, and position carries no information.</p>
 </section>
 
-<section class="box rem" id="n2-1-11" aria-labelledby="hn2-1-11"><h4 id="hn2-1-11">Remark 2.1.11 (Systems studied in the text).</h4>
+<section class="box rem" id="n2-1-12" aria-labelledby="hn2-1-12"><h4 id="hn2-1-12">Remark 2.1.12 (Systems studied in the text).</h4>
 <ul><li><strong>Egyptian</strong> (hieroglyphic, c. 3400 <span class="sc">bce</span>): additive, base ten, with separate symbols for <span class="nw">$1,10,10^2,\dots,10^6$.</span></li><li><strong>Roman</strong>: additive, with symbols I, V, X, L, C, D, M (<span class="nw">$1,5,10,50,100,500,1000$).</span> It adds a <em>subtractive principle</em>: a smaller symbol to the left of certain larger ones is subtracted (IV <span class="nw">$=4$,</span> IX <span class="nw">$=9$,</span> XL <span class="nw">$=40$,</span> XC <span class="nw">$=90$,</span> CD <span class="nw">$=400$,</span> CM <span class="nw">$=900$).</span> A bar over a numeral multiplies it by <span class="nw">$1000$.</span></li><li><strong>Babylonian</strong> (cuneiform): positional, base sixty, with additive symbols for the digits $1$&ndash;<span class="nw">$59$.</span> Early on it had no zero symbol, so numerals were ambiguous.</li><li><strong>Mayan</strong>: positional, mostly base twenty, written vertically, with a shell symbol for zero. The third place value is <span class="nw">$18\cdot20=360$,</span> not <span class="nw">$20^2$,</span> to fit the calendar.</li><li><strong>Hindu&ndash;Arabic</strong>: positional, base ten, with ten digits including <span class="nw">$0$.</span> It is the system in use today.</li></ul>
 </section>
 
-<section class="box rem" id="n2-1-12" aria-labelledby="hn2-1-12"><h4 id="hn2-1-12">Remark 2.1.12.</h4>
+<section class="box rem" id="n2-1-13" aria-labelledby="hn2-1-13"><h4 id="hn2-1-13">Remark 2.1.13.</h4>
 <p>Positional notation with a zero symbol needs only finitely many symbols to name every whole number, and it makes algorithms (Chapters 3 and 4) possible, since operations act digit by digit on place values.</p>
 </section>
 
 <h3 id="s2-1-3"><span class="num">2.1.3</span> Reading and Writing Numbers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box def" id="n2-1-13" aria-labelledby="hn2-1-13"><h4 id="hn2-1-13">Definition 2.1.13 (Periods).</h4>
+<section class="box def" id="n2-1-14" aria-labelledby="hn2-1-14"><h4 id="hn2-1-14">Definition 2.1.14 (Periods).</h4>
 <p>Starting from the right, the digits of a base-ten numeral are grouped in threes called <em>periods</em>: units, thousands, millions, billions, trillions, and so on. A number is read by reading each three-digit period followed by its period name. The word &ldquo;and&rdquo; is reserved for the decimal point (Section 2.3).</p>
 </section>
 
 <h3 id="s2-1-4"><span class="num">2.1.4</span> Rounding Numbers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box def" id="n2-1-14" aria-labelledby="hn2-1-14"><h4 id="hn2-1-14">Definition 2.1.14 (Rounding).</h4>
+<section class="box def" id="n2-1-15" aria-labelledby="hn2-1-15"><h4 id="hn2-1-15">Definition 2.1.15 (Rounding).</h4>
 <p>To <em>round</em> $N$ to the nearest $10^k$ (nearest ten, hundred, million, &hellip;) means to replace $N$ by the multiple of $10^k$ that is closest to <span class="nw">$N$.</span> Under the usual convention, if $N$ is exactly halfway, it rounds up.</p>
 </section>
 
-<section class="box alg" id="n2-1-15" aria-labelledby="hn2-1-15"><h4 id="hn2-1-15">Algorithm 2.1.15 (Rounding to place value $10^k$).</h4>
+<section class="box alg" id="n2-1-16" aria-labelledby="hn2-1-16"><h4 id="hn2-1-16">Algorithm 2.1.16 (Rounding to place value $10^k$).</h4>
 <p>Look at the digit in position <span class="nw">$k-1$.</span> If it is $5$ or more, add $1$ to the digit in position $k$ (with regrouping if needed). In either case, replace all digits in positions $0,\dots,k-1$ with <span class="nw">$0$.</span></p>
 </section>
 
 <h3 id="s2-1-5"><span class="num">2.1.5</span> Models for Numeration <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
-<section class="box model" id="n2-1-16" aria-labelledby="hn2-1-16"><h4 id="hn2-1-16">Model & Pedagogy Remark 2.1.16 (Bundles of sticks and base-ten pieces).</h4>
+<section class="box model" id="n2-1-17" aria-labelledby="hn2-1-17"><h4 id="hn2-1-17">Model & Pedagogy Remark 2.1.17 (Bundles of sticks and base-ten pieces).</h4>
 <p>The <em>bundle-of-sticks</em> model groups single sticks into bundles of ten and bundles of bundles. The <em>base-ten pieces</em> (units, longs, flats, cubes) are proportional models: a long is ten units, a flat is ten longs, and so on. Base-$b$ pieces work the same way with $b$ in place of ten. <em>Regrouping</em> means replacing one collection of pieces with another collection that represents the same number (for example, trading 10 units for 1 long). It is the physical counterpart of Theorem <a href="#n2-1-6">2.1.6</a>, and the basis of every &ldquo;carry&rdquo; and &ldquo;borrow&rdquo; in the algorithms that follow. The number line (a linear model) can be marked using the edges of the pieces, which connects the region model to the linear model.</p>
 </section>
 
@@ -224,10 +228,10 @@ The power $b^k$ attached to a position is its <em>place value</em>. In base ten 
 \[\GCF(a,b)=\prod p_i^{\min(e_i,f_i)}.\]</p>
 </section>
 
-<div class="proof"><p><em>Proof.</em> By Theorem <a href="MATH141-Lecture-Notes.pdf#page=50" title="Opens the PDF notes">4.2.39</a>, a common factor has exponent at most $e_i$ and at most $f_i$ on each <span class="nw">$p_i$,</span> that is, at most <span class="nw">$\min(e_i,f_i)$.</span> The product with exactly these exponents is a common factor, and every other common factor divides it, so it is the greatest. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> By Theorem <a href="chapter-4.html#n4-2-54">4.2.54</a>, a common factor has exponent at most $e_i$ and at most $f_i$ on each <span class="nw">$p_i$,</span> that is, at most <span class="nw">$\min(e_i,f_i)$.</span> The product with exactly these exponents is a common factor, and every other common factor divides it, so it is the greatest. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
 <section class="box alg" id="n2-2-8" aria-labelledby="hn2-2-8"><h4 id="hn2-2-8">Algorithm 2.2.8 (Methods for the GCF).</h4>
-<p>(1) <em>Intersection-of-sets method</em>: list the factors of each number, intersect the lists, and take the largest. (2) <em>Prime factorization method</em>: Theorem <a href="#n2-2-7">2.2.7</a>. (3) <em>Euclidean algorithm</em><span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span>: replace $(a,b)$ with <span class="nw">$(b,r)$,</span> where <span class="nw">$a=bq+r$,</span> until the remainder is <span class="nw">$0$.</span> The last nonzero remainder is <span class="nw">$\GCF(a,b)$.</span> This works because the common factors of $a$ and $b$ are exactly those of $b$ and $r=a-bq$ (Theorem <a href="MATH141-Lecture-Notes.pdf#page=47" title="Opens the PDF notes">4.2.21</a>).</p>
+<p>(1) <em>Intersection-of-sets method</em>: list the factors of each number, intersect the lists, and take the largest. (2) <em>Prime factorization method</em>: Theorem <a href="#n2-2-7">2.2.7</a>. (3) <em>Euclidean algorithm</em><span class="supp" title="Supplementary: not in the textbook">&#9733;<span class="sr"> (supplementary)</span></span>: replace $(a,b)$ with <span class="nw">$(b,r)$,</span> where <span class="nw">$a=bq+r$,</span> until the remainder is <span class="nw">$0$.</span> The last nonzero remainder is <span class="nw">$\GCF(a,b)$.</span> This works because the common factors of $a$ and $b$ are exactly those of $b$ and $r=a-bq$ (Theorem <a href="chapter-4.html#n4-2-25">4.2.25</a>).</p>
 </section>
 
 <h3 id="s2-2-4"><span class="num">2.2.4</span> Equality of Fractions <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
@@ -246,7 +250,7 @@ The power $b^k$ attached to a position is its <em>place value</em>. In base ten 
 <p>Equality of fractions is reflexive, symmetric, and transitive. Hence every fraction belongs to a well-defined class of equal fractions, and that class is a <em>rational number</em> (Section 2.3).</p>
 </section>
 
-<div class="proof"><p><em>Proof.</em> Reflexivity and symmetry follow from <span class="nw">$ab=ba$.</span> For transitivity, suppose $ad=bc$ and <span class="nw">$cf=de$,</span> with <span class="nw">$b,d,f\neq0$.</span> Then $(af)d=f(ad)=f(bc)=b(cf)=b(de)=(be)d$. Since <span class="nw">$d\neq0$,</span> cancellation (the zero-product property, Theorem <a href="MATH141-Lecture-Notes.pdf#page=55" title="Opens the PDF notes">4.4.12</a>(e)) gives <span class="nw">$af=be$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> Reflexivity and symmetry follow from <span class="nw">$ab=ba$.</span> For transitivity, suppose $ad=bc$ and <span class="nw">$cf=de$,</span> with <span class="nw">$b,d,f\neq0$.</span> Then $(af)d=f(ad)=f(bc)=b(cf)=b(de)=(be)d$. Since <span class="nw">$d\neq0$,</span> cancellation (the zero-product property, Theorem <a href="chapter-4.html#n4-4-13">4.4.13</a>(e)) gives <span class="nw">$af=be$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
 <section class="box def" id="n2-2-12" aria-labelledby="hn2-2-12"><h4 id="hn2-2-12">Definition 2.2.12 (Simplest form).</h4>
 <p>A fraction $\frac ab$ with $b&gt;0$ is in <em>lowest terms</em> (<em>simplest form</em>) if <span class="nw">$\GCF(|a|,b)=1$.</span> To <em>simplify</em> <span class="nw">$\frac ab$,</span> divide the numerator and denominator by $\GCF(|a|,|b|)$ (and make the denominator positive).</p>
@@ -257,7 +261,7 @@ The power $b^k$ attached to a position is its <em>place value</em>. In base ten 
 </section>
 
 <div class="proof"><p><em>Proof.</em> <em>Existence</em>: let <span class="nw">$g=\GCF(|a|,|b|)$.</span> Then $\frac ab=\frac{a/g}{b/g}$ by Theorem <a href="#n2-2-10">2.2.10</a>, and <span class="nw">$\GCF(|a|/g,|b|/g)=1$.</span> (If a prime divided both quotients, then $pg$ would be a larger common factor of $|a|$ and <span class="nw">$|b|$.)</span>
-<em>Uniqueness</em>: suppose $\frac ab=\frac cd$ are both in lowest terms with <span class="nw">$b,d&gt;0$.</span> Then <span class="nw">$ad=bc$.</span> Every prime power dividing $b$ divides $ad$ but shares no prime with <span class="nw">$a$,</span> so it divides $d$ (Lemma <a href="MATH141-Lecture-Notes.pdf" title="Opens the PDF notes">4.2.35</a>). Hence <span class="nw">$b\mid d$,</span> and by symmetry <span class="nw">$d\mid b$,</span> so <span class="nw">$b=d$,</span> and then <span class="nw">$a=c$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<em>Uniqueness</em>: suppose $\frac ab=\frac cd$ are both in lowest terms with <span class="nw">$b,d&gt;0$.</span> Then <span class="nw">$ad=bc$.</span> Every prime power dividing $b$ divides $ad$ but shares no prime with <span class="nw">$a$,</span> so it divides $d$ (Lemma <a href="chapter-4.html#n4-2-50">4.2.50</a>). Hence <span class="nw">$b\mid d$,</span> and by symmetry <span class="nw">$d\mid b$,</span> so <span class="nw">$b=d$,</span> and then <span class="nw">$a=c$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
 <h3 id="s2-2-5"><span class="num">2.2.5</span> Least Common Multiple <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
@@ -269,7 +273,7 @@ The power $b^k$ attached to a position is its <em>place value</em>. In base ten 
 <p>With notation as in Theorem <a href="#n2-2-7">2.2.7</a>, $\LCM(a,b)=\prod p_i^{\max(e_i,f_i)}$. Moreover, every common multiple of $a$ and $b$ is a multiple of <span class="nw">$\LCM(a,b)$.</span></p>
 </section>
 
-<div class="proof"><p><em>Proof.</em> A nonzero number $m$ is a common multiple exactly when, for every <span class="nw">$i$,</span> its exponent on $p_i$ is at least $e_i$ and at least $f_i$ (Theorem <a href="MATH141-Lecture-Notes.pdf#page=50" title="Opens the PDF notes">4.2.39</a>). The least such number takes exactly $\max(e_i,f_i)$ on each $p_i$ and no other primes. It divides every common multiple. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> A nonzero number $m$ is a common multiple exactly when, for every <span class="nw">$i$,</span> its exponent on $p_i$ is at least $e_i$ and at least $f_i$ (Theorem <a href="chapter-4.html#n4-2-54">4.2.54</a>). The least such number takes exactly $\max(e_i,f_i)$ on each $p_i$ and no other primes. It divides every common multiple. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
 <section class="box thm" id="n2-2-16" aria-labelledby="hn2-2-16"><h4 id="hn2-2-16">Theorem 2.2.16 (GCF&ndash;LCM product).</h4>
 <p>For nonzero whole numbers <span class="nw">$a,b$:</span> &emsp; $\GCF(a,b)\cdot\LCM(a,b)=a\cdot b$.</p>
@@ -324,7 +328,7 @@ The power $b^k$ attached to a position is its <em>place value</em>. In base ten 
 <ol class="alpha"><li>$\frac ab&lt;\frac12\iff 2a&lt;b$,  and  <span class="nw">$\frac ab&lt;1\iff a&lt;b$.</span></li><li>(Same numerator) $\frac ab&lt;\frac ac\iff c&lt;b$.</li><li>(Benchmark comparison) If $\frac ab&lt;\frac12&lt;\frac cd$, then <span class="nw">$\frac ab&lt;\frac cd$.</span></li><li>(Distance from <span class="nw">$1$)</span> If $\frac ab,\frac cd&lt;1$ and <span class="nw">$1-\frac ab&lt;1-\frac cd$,</span> then <span class="nw">$\frac ab&gt;\frac cd$.</span></li></ol>
 </section>
 
-<div class="proof"><p><em>Proof.</em> (a) and (b) are Theorem <a href="#n2-2-24">2.2.24</a>: <span class="nw">$a\cdot2&lt;b\cdot1$,</span>  <span class="nw">$a\cdot1&lt;b\cdot1$,</span> and <span class="nw">$ac&lt;ba\iff c&lt;b$.</span> (c) is transitivity, which follows from Theorem <a href="#n2-2-24">2.2.24</a> and transitivity in <span class="nw">$\Z$.</span> (d) Subtracting both sides from $1$ reverses the inequality (Theorem <a href="MATH141-Lecture-Notes.pdf#page=64" title="Opens the PDF notes">6.2.8</a>). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> (a) and (b) are Theorem <a href="#n2-2-24">2.2.24</a>: <span class="nw">$a\cdot2&lt;b\cdot1$,</span>  <span class="nw">$a\cdot1&lt;b\cdot1$,</span> and <span class="nw">$ac&lt;ba\iff c&lt;b$.</span> (c) is transitivity, which follows from Theorem <a href="#n2-2-24">2.2.24</a> and transitivity in <span class="nw">$\Z$.</span> (d) Subtracting both sides from $1$ reverses the inequality (Theorem <a href="chapter-6.html#n6-2-8">6.2.8</a>). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
 <section class="box alg" id="n2-2-26" aria-labelledby="hn2-2-26"><h4 id="hn2-2-26">Strategy 2.2.26 (Comparing fractions by reasoning first). <span class="gd" title="Added for MATH 141 Guiding Document standard 12">GD&nbsp;12</span></h4>
 <p>Before computing, try these in order: (1) same denominator, compare the numerators (<span class="nw">$\frac58&lt;\frac78$);</span> (2) same numerator, the smaller denominator gives the larger fraction (<span class="nw">$\frac34&gt;\frac35$);</span> (3) the benchmarks $0,\frac12,1$ (<span class="nw">$\frac35&gt;\frac12&gt;\frac49$,</span> so <span class="nw">$\frac35&gt;\frac49$;</span> and $\frac49$ is closest to <span class="nw">$\frac12$);</span> (4) distance from $1$ ($\frac56$ is $\frac16$ from $1$ and $\frac45$ is $\frac15$ from <span class="nw">$1$,</span> and <span class="nw">$\frac16&lt;\frac15$,</span> so <span class="nw">$\frac56&gt;\frac45$).</span> Then confirm with common denominators or cross products (Theorem <a href="#n2-2-24">2.2.24</a>). For $\frac47$ and <span class="nw">$\frac59$:</span> <span class="nw">$4\cdot9=36&gt;35=7\cdot5$,</span> so <span class="nw">$\frac47&gt;\frac59$.</span> For $\frac23$ and <span class="nw">$\frac46$:</span> <span class="nw">$2\cdot6=12=3\cdot4$,</span> so they are equal.</p>
@@ -387,7 +391,7 @@ The <em>decimal point</em> separates the whole-number part from the fractional p
 <div class="proof"><p><em>Proof.</em> Multiply the expanded form by <span class="nw">$10^m/10^m$.</span> Each term $d_k10^k$ becomes <span class="nw">$d_k10^{k+m}/10^m$,</span> and the numerators $\sum d_k10^{k+m}$ form the base-ten expansion of <span class="nw">$N$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
 <section class="box rem" id="n2-3-3" aria-labelledby="hn2-3-3"><h4 id="hn2-3-3">Remark 2.3.3.</h4>
-<p>A decimal is read by reading $N$ followed by the place value of the last digit: $3.047$ is &ldquo;three <em>and</em> forty-seven thousandths&rdquo;. Negative powers satisfy the laws of exponents (Theorem <a href="MATH141-Lecture-Notes.pdf#page=45" title="Opens the PDF notes">4.1.30</a>) for all integer exponents when $10^{-k}$ is defined as <span class="nw">$1/10^k$.</span></p>
+<p>A decimal is read by reading $N$ followed by the place value of the last digit: $3.047$ is &ldquo;three <em>and</em> forty-seven thousandths&rdquo;. Negative powers satisfy the laws of exponents (Theorem <a href="chapter-4.html#n4-1-38">4.1.38</a>) for all integer exponents when $10^{-k}$ is defined as <span class="nw">$1/10^k$.</span></p>
 </section>
 
 <h3 id="s2-3-2"><span class="num">2.3.2</span> Models for Decimals <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
@@ -436,7 +440,7 @@ $\sum_{j\le k}e_j10^j&lt;e_k10^k+10^k\le d_k10^k\le\sum_{j\le k}d_j10^j$. <span 
 </section>
 
 <div class="proof"><p><em>Proof.</em> (<span class="nw">$\Leftarrow$)</span> If <span class="nw">$b=2^i5^j$,</span> let <span class="nw">$m=\max(i,j)$.</span> Then $\frac ab=\frac{a\cdot2^{m-i}5^{m-j}}{10^m}$, which is a terminating decimal by Theorem <a href="#n2-3-2">2.3.2</a>.
-(<span class="nw">$\Rightarrow$)</span> If <span class="nw">$\frac ab=\frac{N}{10^m}$,</span> then <span class="nw">$a\cdot10^m=bN$,</span> so <span class="nw">$b\mid a\cdot10^m$.</span> Since <span class="nw">$\GCF(a,b)=1$,</span> every prime factor of $b$ divides $10^m=2^m5^m$ (Lemma <a href="MATH141-Lecture-Notes.pdf" title="Opens the PDF notes">4.2.35</a>), so it is $2$ or <span class="nw">$5$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+(<span class="nw">$\Rightarrow$)</span> If <span class="nw">$\frac ab=\frac{N}{10^m}$,</span> then <span class="nw">$a\cdot10^m=bN$,</span> so <span class="nw">$b\mid a\cdot10^m$.</span> Since <span class="nw">$\GCF(a,b)=1$,</span> every prime factor of $b$ divides $10^m=2^m5^m$ (Lemma <a href="chapter-4.html#n4-2-50">4.2.50</a>), so it is $2$ or <span class="nw">$5$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
 <section class="box def" id="n2-3-12" aria-labelledby="hn2-3-12"><h4 id="hn2-3-12">Definition 2.3.12 (Repeating decimal; repetend).</h4>
 <p>An infinite decimal is <em>repeating</em> (<em>periodic</em>) if, from some point on, a block of digits repeats forever. The repeating block is the <em>repetend</em>, and its length is the <em>period</em>. We write $0.1\overline{36}=0.1363636\ldots$.</p>
@@ -446,7 +450,7 @@ $\sum_{j\le k}e_j10^j&lt;e_k10^k+10^k\le d_k10^k\le\sum_{j\le k}d_j10^j$. <span 
 <p>Every rational number has a decimal expansion that either terminates or repeats. If $\frac ab$ is in lowest terms with <span class="nw">$b&gt;0$,</span> the period is at most <span class="nw">$b-1$.</span></p>
 </section>
 
-<div class="proof"><p><em>Proof.</em> Long division of $a$ by $b$ produces, at each step after the decimal point, a remainder $r$ with $0\le r&lt;b$ (Theorem <a href="MATH141-Lecture-Notes.pdf#page=46" title="Opens the PDF notes">4.2.8</a>). The next digit and remainder are determined by <span class="nw">$10r=bq+r'$.</span> If some remainder is <span class="nw">$0$,</span> the expansion terminates. Otherwise only the $b-1$ values $1,\dots,b-1$ are possible, so by the pigeonhole principle some remainder recurs within $b$ steps. From then on the digits repeat, with period at most <span class="nw">$b-1$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
+<div class="proof"><p><em>Proof.</em> Long division of $a$ by $b$ produces, at each step after the decimal point, a remainder $r$ with $0\le r&lt;b$ (Theorem <a href="chapter-4.html#n4-2-11">4.2.11</a>). The next digit and remainder are determined by <span class="nw">$10r=bq+r'$.</span> If some remainder is <span class="nw">$0$,</span> the expansion terminates. Otherwise only the $b-1$ values $1,\dots,b-1$ are possible, so by the pigeonhole principle some remainder recurs within $b$ steps. From then on the digits repeat, with period at most <span class="nw">$b-1$.</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p></div>
 
 <h3 id="s2-3-6"><span class="num">2.3.6</span> Density of Rational Numbers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
@@ -628,7 +632,7 @@ closure; commutativity and associativity of $+$ and <span class="nw">$\times$;</
 <h3 id="s2-3-16"><span class="num">2.3.16</span> Properties of Real Numbers <a class="up" href="#contents" aria-label="Back to contents">&uarr;</a></h3>
 
 <section class="box ax" id="n2-3-46" aria-labelledby="hn2-3-46"><h4 id="hn2-3-46">Axiom 2.3.46 (Real number properties).</h4>
-<p>$\R$ satisfies the eleven field properties of Theorem <a href="MATH141-Lecture-Notes.pdf#page=56" title="Opens the PDF notes">4.4.19</a>, and it is ordered. In addition, it has the <strong>Completeness Property</strong>: every line segment can be measured by a real number. Equivalently, every nonempty set of reals that is bounded above has a least upper bound. With completeness, every point on the number line corresponds to a real number, and every real number corresponds to a point.</p>
+<p>$\R$ satisfies the eleven field properties of Theorem <a href="chapter-4.html#n4-4-20">4.4.20</a>, and it is ordered. In addition, it has the <strong>Completeness Property</strong>: every line segment can be measured by a real number. Equivalently, every nonempty set of reals that is bounded above has a least upper bound. With completeness, every point on the number line corresponds to a real number, and every real number corresponds to a point.</p>
 </section>
 
 <section class="box rem" id="n2-3-47" aria-labelledby="hn2-3-47"><h4 id="hn2-3-47">Remark 2.3.47.</h4>
